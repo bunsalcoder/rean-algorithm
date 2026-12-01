@@ -379,6 +379,13 @@ export function GraphTraversalVisualization() {
         >
           topological sorting
         </Link>
+        . Cycle rules for directed and undirected graphs continue in{' '}
+        <Link
+          to="/learn/cycle-detection"
+          className="font-medium underline underline-offset-2"
+        >
+          Cycle Detection
+        </Link>
         .
       </p>
 

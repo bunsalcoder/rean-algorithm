@@ -530,8 +530,16 @@ export function TopologicalSortVisualization() {
           BFS
         </Link>
         . The DFS version records a vertex after its outgoing edges, then
-        reverses that finishing list. Use the step controls to move backward
-        and forward. The graph itself is never edited by the algorithm.
+        reverses that finishing list. Directed and undirected cycle detectors
+        continue in{' '}
+        <Link
+          to="/learn/cycle-detection"
+          className="font-medium underline underline-offset-2"
+        >
+          Cycle Detection
+        </Link>
+        . Use the step controls to move backward and forward. The graph itself
+        is never edited by the algorithm.
       </p>
 
       <div

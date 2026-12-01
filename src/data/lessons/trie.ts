@@ -615,8 +615,8 @@ console.log(trie.getAllWords())
   ],
 
   previousLesson: {
-    title: 'Topological Sorting',
-    href: '/learn/topological-sort',
+    title: 'Cycle Detection in Graphs',
+    href: '/learn/cycle-detection',
   },
 
   nextLesson: {

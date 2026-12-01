@@ -36,6 +36,7 @@ import { dijkstra } from './dijkstra'
 import { bellmanFord } from './bellman-ford'
 import { floydWarshall } from './floyd-warshall'
 import { topologicalSort } from './topological-sort'
+import { cycleDetection } from './cycle-detection'
 import { trie } from './trie'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
@@ -102,6 +103,7 @@ export const lessons: Lesson[] = [
   bellmanFord,
   floydWarshall,
   topologicalSort,
+  cycleDetection,
   trie,
 ]
 

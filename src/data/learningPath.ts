@@ -83,6 +83,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'bellman-ford',
   'floyd-warshall',
   'topological-sort',
+  'cycle-detection',
   'trie',
 ] as const
 
@@ -288,6 +289,24 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
       'Kahn’s algorithm keeps zero-indegree vertices in a FIFO queue.',
   },
   {
+    lessonSlug: 'cycle-detection',
+    prerequisiteSlug: 'graph',
+    reason:
+      'Cycle detection reads the same directed and undirected adjacency lists from the Graph lesson.',
+  },
+  {
+    lessonSlug: 'cycle-detection',
+    prerequisiteSlug: 'graph-traversal',
+    reason:
+      'Directed DFS reuses recursion-stack coloring. Undirected DFS and BFS reuse traversal order with parent tracking.',
+  },
+  {
+    lessonSlug: 'cycle-detection',
+    prerequisiteSlug: 'topological-sort',
+    reason:
+      'A directed graph has a topological order if and only if it is acyclic. Cycle detection is the boolean side of that fact.',
+  },
+  {
     lessonSlug: 'trie',
     prerequisiteSlug: 'binary-search-tree',
     reason:
@@ -420,6 +439,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'bellman-ford',
       'floyd-warshall',
       'topological-sort',
+      'cycle-detection',
     ],
     practiceSlugs: [],
     hubHref: '/data-structures',

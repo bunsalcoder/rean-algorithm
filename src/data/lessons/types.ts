@@ -50,6 +50,7 @@ export type LessonVisualizationType =
   | 'bellman-ford'
   | 'floyd-warshall'
   | 'topological-sort'
+  | 'cycle-detection'
   | 'trie'
 
 export type LessonVisualization = {

@@ -463,6 +463,17 @@ export const algorithms: AlgorithmItem[] = [
     difficulty: 'Intermediate',
     status: 'available',
   },
+  {
+    id: 'cycle-detection',
+    title: 'Cycle Detection',
+    description:
+      'Detect cycles in directed and undirected graphs with DFS, BFS, and Union-Find, including cycle-path reconstruction.',
+    href: '/learn/cycle-detection',
+    lessonSlug: 'cycle-detection',
+    categoryId: 'tree-graph',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
 ]
 
 const algorithmsByCategory = new Map<AlgorithmCategoryId, AlgorithmItem[]>()

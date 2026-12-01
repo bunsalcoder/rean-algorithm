@@ -33,7 +33,7 @@ export const topologicalSort: Lesson = {
     'Topological sorting lines up the vertices of a directed graph so that every arrow points forward. If the graph has an edge A → B, A appears before B in the order. That is the whole definition. The arrow is a dependency, not a distance.',
     'The order exists only when the graph is a directed acyclic graph, a DAG. A directed cycle means some vertex is still waiting on a vertex that is waiting on it. A self-loop is a cycle of length one. An undirected edge does not say which end comes first, so this lesson rejects undirected input instead of guessing a direction.',
     'Two algorithms produce a valid order when one exists. Kahn’s algorithm counts indegree and keeps a FIFO queue of vertices with indegree 0. The DFS version explores outgoing edges first, writes a vertex down when it backtracks, and reverses that finishing list. Both are O(V + E) on an adjacency list. On the course sample they disagree — Calc, Prog, Data, Phys, Algo versus Prog, Calc, Phys, Data, Algo — and both orders are correct.',
-    'The playground uses the directed graphs from the Graph lesson (/learn/graph) and the same sorted neighbor order as Graph Traversal (/learn/graph-traversal). Step backward and forward through indegrees, the queue, the recursion path, and the order. The algorithm modules do not import React and do not edit the graph.',
+    'The playground uses the directed graphs from the Graph lesson (/learn/graph) and the same sorted neighbor order as Graph Traversal (/learn/graph-traversal). Step backward and forward through indegrees, the queue, the recursion path, and the order. The algorithm modules do not import React and do not edit the graph. Cycle Detection (/learn/cycle-detection) studies the same directed back-edge rule in isolation, plus undirected DFS/BFS and Union-Find.',
   ],
 
   whyItMatters: [
@@ -413,7 +413,7 @@ export function topologicalSortDfs(
   whenNotToUse: [
     'You need a shortest path. Equal edge costs use BFS on /learn/graph-traversal. Non-negative weights use Dijkstra (/learn/dijkstra). Negative weights use Bellman-Ford (/learn/bellman-ford). Every pair uses Floyd-Warshall (/learn/floyd-warshall).',
     'The graph is undirected. A topological order is not defined until you replace each edge with a real precedence.',
-    'The constraints contain a directed cycle. There is no order to compute. Fix the cycle, or report it.',
+    'The constraints contain a directed cycle. There is no order to compute. Fix the cycle, or report it. Cycle Detection (/learn/cycle-detection) reconstructs the cycle path with DFS, BFS, or Union-Find.',
     'You need every valid order, not one of them. Both algorithms return a single order determined by insertion order and sorted neighbor ids.',
   ],
 
@@ -433,8 +433,8 @@ export function topologicalSortDfs(
   },
 
   nextLesson: {
-    title: 'Trie (Prefix Tree)',
-    href: '/learn/trie',
+    title: 'Cycle Detection in Graphs',
+    href: '/learn/cycle-detection',
   },
 
   categoryHref: '/data-structures',

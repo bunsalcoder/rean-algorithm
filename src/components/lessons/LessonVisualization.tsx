@@ -12,6 +12,7 @@ import { DijkstraVisualization } from '../visualizations/DijkstraVisualization'
 import { BellmanFordVisualization } from '../visualizations/BellmanFordVisualization'
 import { FloydWarshallVisualization } from '../visualizations/FloydWarshallVisualization'
 import { TopologicalSortVisualization } from '../visualizations/TopologicalSortVisualization'
+import { CycleDetectionVisualization } from '../visualizations/CycleDetectionVisualization'
 import { TrieVisualization } from '../visualizations/TrieVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
@@ -271,6 +272,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <TopologicalSortVisualization />
   }
 
+  if (visualization.type === 'cycle-detection') {
+    return <CycleDetectionVisualization />
+  }
+
   if (visualization.type === 'trie') {
     return <TrieVisualization />
   }
@@ -320,6 +325,7 @@ export function LessonVisualizationPanel({
     visualization.type === 'bellman-ford' ||
     visualization.type === 'floyd-warshall' ||
     visualization.type === 'topological-sort' ||
+    visualization.type === 'cycle-detection' ||
     visualization.type === 'trie'
 
   return (
