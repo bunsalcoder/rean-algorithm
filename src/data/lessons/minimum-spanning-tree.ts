@@ -98,7 +98,7 @@ export const minimumSpanningTree: Lesson = {
     {
       title: 'Union-Find Integration',
       description:
-        'Kruskal reuses the Union-Find structure from Cycle Detection (/learn/cycle-detection): find with path compression, union by rank, and a components counter. Accepting an edge decreases the component count by one. When one component remains and V − 1 edges are selected, the MST is complete. The parent/rank table in the visualization is the live DSU snapshot for that step.',
+        'Kruskal reuses the Union-Find structure from Cycle Detection (/learn/cycle-detection): find with path compression, union by rank, and a components counter. Accepting an edge decreases the component count by one. When one component remains and V − 1 edges are selected, the MST is complete. The parent/rank table in the visualization is the live DSU snapshot for that step. For a full DSU lesson — naive trees, path compression demos, and union by size — see /learn/union-find.',
     },
     {
       title: 'Priority Queue Integration',
@@ -489,8 +489,8 @@ export function prim(
   },
 
   nextLesson: {
-    title: 'Trie (Prefix Tree)',
-    href: '/learn/trie',
+    title: 'Disjoint Set Union (Union-Find)',
+    href: '/learn/union-find',
   },
 
   categoryHref: '/data-structures',

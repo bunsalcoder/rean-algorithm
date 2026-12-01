@@ -485,6 +485,17 @@ export const algorithms: AlgorithmItem[] = [
     difficulty: 'Intermediate',
     status: 'available',
   },
+  {
+    id: 'union-find',
+    title: 'Disjoint Set Union (Union-Find)',
+    description:
+      'Maintain disjoint sets with find, union, and connected. Learn path compression, union by rank/size, and α(n) complexity.',
+    href: '/learn/union-find',
+    lessonSlug: 'union-find',
+    categoryId: 'tree-graph',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
 ]
 
 const algorithmsByCategory = new Map<AlgorithmCategoryId, AlgorithmItem[]>()

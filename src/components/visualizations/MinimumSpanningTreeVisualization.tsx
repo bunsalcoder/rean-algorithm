@@ -556,8 +556,15 @@ export function MinimumSpanningTreeVisualization() {
           className="font-medium underline underline-offset-2"
         >
           Union-Find cycle prevention
+        </Link>{' '}
+        (deep dive:{' '}
+        <Link
+          to="/learn/union-find"
+          className="font-medium underline underline-offset-2"
+        >
+          Disjoint Set Union
         </Link>
-        ; Prim uses a{' '}
+        ); Prim uses a{' '}
         <Link
           to="/learn/priority-queue"
           className="font-medium underline underline-offset-2"

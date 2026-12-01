@@ -18,6 +18,7 @@ export type DataStructureId =
   | 'heaps'
   | 'priority-queues'
   | 'graphs'
+  | 'union-find'
   | 'tries'
 
 export type DataStructureOperation = {
@@ -569,6 +570,53 @@ export const dataStructures: DataStructure[] = [
     accent: 'teal',
   },
   {
+    id: 'union-find',
+    name: 'Disjoint Set Union (Union-Find)',
+    description:
+      'A partition of elements into non-overlapping sets with near-constant find, union, and connected queries after path compression and union by rank or size.',
+    organization:
+      'A forest of trees: each element stores a parent pointer; roots represent components. Optional rank or size metadata guides merges.',
+    useCase: 'Online connectivity and set merges',
+    useCases: [
+      'Network and social connectivity under streaming merges',
+      'Undirected cycle checks and Kruskal’s MST',
+      'Equivalence classes and dynamic grouping',
+    ],
+    operations: [
+      {
+        name: 'Find (with path compression)',
+        complexity: 'O(α(n)) amortized',
+        note: 'α is the inverse Ackermann function — practically constant',
+      },
+      {
+        name: 'Union (by rank or size)',
+        complexity: 'O(α(n)) amortized',
+        note: 'Merges two components when roots differ',
+      },
+      {
+        name: 'Connected',
+        complexity: 'O(α(n)) amortized',
+        note: 'Compares find(a) and find(b)',
+      },
+    ],
+    advantages: [
+      'Extremely fast merge and same-set queries after optimizations',
+      'Simple parent-array mental model for forests of components',
+      'Powers Kruskal and undirected cycle detection in this platform',
+    ],
+    limitations: [
+      'Classic DSU is merge-only — splitting sets is not supported',
+      'Not a substitute for directed cycle detection',
+      'Naive implementations without compression/balancing can degrade to O(n)',
+    ],
+    complexityNote:
+      'With path compression and union by rank or size, a sequence of operations is O(m · α(n)). Without optimizations, trees can become chains and finds cost O(n). Space is O(n).',
+    availability: 'available',
+    href: '/learn/union-find',
+    hrefLabel: 'Learn Union-Find',
+    accent: 'teal',
+  },
+  {
     id: 'tries',
     name: 'Tries',
     description:
@@ -709,6 +757,14 @@ export const structureScenarios: StructureScenario[] = [
     rationale:
       'Shared prefix paths make autocomplete-style queries proportional to key length.',
   },
+  {
+    id: 'online-connectivity',
+    need: 'Need online “same group?” queries after merges',
+    structureId: 'union-find',
+    structureName: 'Union-Find',
+    rationale:
+      'Disjoint sets answer connectivity after a stream of unions in nearly constant amortized time.',
+  },
 ]
 
 export const dataStructureLearningPath: DataStructureLearningStep[] = [
@@ -764,7 +820,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'graphs',
     title: 'Graphs',
     description:
-      'Model relationships with vertices and edges, then continue to BFS, DFS, Dijkstra, Bellman-Ford, Floyd-Warshall, and topological sorting.',
+      'Model relationships with vertices and edges, then continue to BFS, DFS, Dijkstra, Bellman-Ford, Floyd-Warshall, topological sorting, cycle detection, MST, and Union-Find.',
     availability: 'available',
     href: '/learn/graph',
   },
@@ -772,7 +828,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'specialized',
     title: 'Specialized Structures such as Tries',
     description:
-      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click.',
+      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST.',
     availability: 'available',
     href: '/learn/trie',
   },
