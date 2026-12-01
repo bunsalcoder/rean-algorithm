@@ -185,7 +185,10 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('bellman-ford')?.slug).toBe('floyd-warshall')
     expect(getNextLessonInOrder('floyd-warshall')?.slug).toBe('topological-sort')
     expect(getNextLessonInOrder('topological-sort')?.slug).toBe('cycle-detection')
-    expect(getNextLessonInOrder('cycle-detection')?.slug).toBe('trie')
+    expect(getNextLessonInOrder('cycle-detection')?.slug).toBe(
+      'minimum-spanning-tree',
+    )
+    expect(getNextLessonInOrder('minimum-spanning-tree')?.slug).toBe('trie')
     expect(getNextLessonInOrder('trie')).toBeUndefined()
   })
 
@@ -446,7 +449,12 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('topological-sort')?.href).toBe(
       '/learn/cycle-detection',
     )
-    expect(getNextLessonInOrder('cycle-detection')?.href).toBe('/learn/trie')
+    expect(getNextLessonInOrder('cycle-detection')?.href).toBe(
+      '/learn/minimum-spanning-tree',
+    )
+    expect(getNextLessonInOrder('minimum-spanning-tree')?.href).toBe(
+      '/learn/trie',
+    )
 
     const afterAvl = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -497,7 +505,12 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('topological-sort')?.href).toBe(
       '/learn/cycle-detection',
     )
-    expect(getNextLessonInOrder('cycle-detection')?.href).toBe('/learn/trie')
+    expect(getNextLessonInOrder('cycle-detection')?.href).toBe(
+      '/learn/minimum-spanning-tree',
+    )
+    expect(getNextLessonInOrder('minimum-spanning-tree')?.href).toBe(
+      '/learn/trie',
+    )
 
     const afterGraph = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),

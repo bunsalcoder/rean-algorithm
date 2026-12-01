@@ -13,6 +13,7 @@ import { BellmanFordVisualization } from '../visualizations/BellmanFordVisualiza
 import { FloydWarshallVisualization } from '../visualizations/FloydWarshallVisualization'
 import { TopologicalSortVisualization } from '../visualizations/TopologicalSortVisualization'
 import { CycleDetectionVisualization } from '../visualizations/CycleDetectionVisualization'
+import { MinimumSpanningTreeVisualization } from '../visualizations/MinimumSpanningTreeVisualization'
 import { TrieVisualization } from '../visualizations/TrieVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
@@ -276,6 +277,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <CycleDetectionVisualization />
   }
 
+  if (visualization.type === 'minimum-spanning-tree') {
+    return <MinimumSpanningTreeVisualization />
+  }
+
   if (visualization.type === 'trie') {
     return <TrieVisualization />
   }
@@ -326,6 +331,7 @@ export function LessonVisualizationPanel({
     visualization.type === 'floyd-warshall' ||
     visualization.type === 'topological-sort' ||
     visualization.type === 'cycle-detection' ||
+    visualization.type === 'minimum-spanning-tree' ||
     visualization.type === 'trie'
 
   return (

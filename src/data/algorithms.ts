@@ -474,6 +474,17 @@ export const algorithms: AlgorithmItem[] = [
     difficulty: 'Intermediate',
     status: 'available',
   },
+  {
+    id: 'minimum-spanning-tree',
+    title: 'Minimum Spanning Tree',
+    description:
+      'Build a minimum spanning tree or forest with Kruskal’s and Prim’s algorithms, Union-Find cycle checks, and a priority-queue frontier.',
+    href: '/learn/minimum-spanning-tree',
+    lessonSlug: 'minimum-spanning-tree',
+    categoryId: 'tree-graph',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
 ]
 
 const algorithmsByCategory = new Map<AlgorithmCategoryId, AlgorithmItem[]>()

@@ -37,6 +37,7 @@ import { bellmanFord } from './bellman-ford'
 import { floydWarshall } from './floyd-warshall'
 import { topologicalSort } from './topological-sort'
 import { cycleDetection } from './cycle-detection'
+import { minimumSpanningTree } from './minimum-spanning-tree'
 import { trie } from './trie'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
@@ -104,6 +105,7 @@ export const lessons: Lesson[] = [
   floydWarshall,
   topologicalSort,
   cycleDetection,
+  minimumSpanningTree,
   trie,
 ]
 

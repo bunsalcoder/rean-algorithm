@@ -615,8 +615,8 @@ console.log(trie.getAllWords())
   ],
 
   previousLesson: {
-    title: 'Cycle Detection in Graphs',
-    href: '/learn/cycle-detection',
+    title: 'Minimum Spanning Tree: Kruskal & Prim',
+    href: '/learn/minimum-spanning-tree',
   },
 
   nextLesson: {

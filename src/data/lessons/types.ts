@@ -51,6 +51,7 @@ export type LessonVisualizationType =
   | 'floyd-warshall'
   | 'topological-sort'
   | 'cycle-detection'
+  | 'minimum-spanning-tree'
   | 'trie'
 
 export type LessonVisualization = {
