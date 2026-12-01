@@ -15,6 +15,7 @@ export type DataStructureId =
   | 'hash-tables'
   | 'trees'
   | 'avl-trees'
+  | 'red-black-trees'
   | 'heaps'
   | 'priority-queues'
   | 'graphs'
@@ -431,6 +432,43 @@ export const dataStructures: DataStructure[] = [
     accent: 'teal',
   },
   {
+    id: 'red-black-trees',
+    name: 'Red-Black Trees',
+    description:
+      'A self-balancing binary search tree that keeps height O(log n) using red/black node colors, recoloring, and rotations after updates.',
+    organization:
+      'Same left < node < right ordering as a BST, plus a color on each node. NIL leaves are conceptual black sentinels. Insert and delete fix-up restore the five Red-Black properties.',
+    useCase: 'Ordered maps and sets with reliable logarithmic updates',
+    useCases: [
+      'Language runtime ordered maps/sets (TreeMap-style structures)',
+      'Teaching color invariants, black-height, and deletion fix-up',
+      'Update-friendly ordered dictionaries when AVL-style strict balance is not required',
+    ],
+    operations: [
+      { name: 'Search', complexity: 'O(log n)' },
+      { name: 'Insert (with fix-up)', complexity: 'O(log n)' },
+      { name: 'Delete (with fix-up)', complexity: 'O(log n)' },
+      { name: 'Find min / max', complexity: 'O(log n)' },
+      { name: 'Traverse all nodes', complexity: 'O(n)' },
+    ],
+    advantages: [
+      'Height stays O(log n), so search and update worst cases stay logarithmic',
+      'Preserves BST ordering and inorder sorted traversal',
+      'Insert uses a bounded number of rotations; common choice for library ordered maps',
+    ],
+    limitations: [
+      'Color fix-up and parent-pointer maintenance are more intricate than an ordinary BST',
+      'Usually less strictly balanced than AVL (slightly taller trees possible)',
+      'More complex than a hash table for unordered keys',
+    ],
+    complexityNote:
+      'Search, insert, and delete are O(log n) because Red-Black height is O(log n). Traversals are O(n). Compared with AVL, Red-Black often rotates less on updates but may be slightly taller.',
+    availability: 'available',
+    href: '/learn/red-black-tree',
+    hrefLabel: 'Learn Red-Black trees',
+    accent: 'red',
+  },
+  {
     id: 'heaps',
     name: 'Heaps',
     description:
@@ -734,6 +772,14 @@ export const structureScenarios: StructureScenario[] = [
       'AVL rotations keep |balance factor| ≤ 1 so search and updates stay O(log n) even for adversarial insert orders.',
   },
   {
+    id: 'ordered-map-library',
+    need: 'Need an ordered map/set like many language libraries',
+    structureId: 'red-black-trees',
+    structureName: 'Red-Black Tree',
+    rationale:
+      'Red-Black color invariants keep height O(log n) with a bounded number of rotations — a common backbone for ordered maps and sets.',
+  },
+  {
     id: 'priority',
     need: 'Need priority-based retrieval',
     structureId: 'priority-queues',
@@ -812,7 +858,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'trees-heaps',
     title: 'Trees, Heaps, and Priority Queues',
     description:
-      'Start with Binary Search Tree, continue to AVL, then Heap mechanics, and finish with the Priority Queue ADT (optionally Heap Sort for sorting).',
+      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, and finish with the Priority Queue ADT (optionally Heap Sort for sorting).',
     availability: 'available',
     href: '/learn/binary-search-tree',
   },

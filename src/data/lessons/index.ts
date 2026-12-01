@@ -25,6 +25,7 @@ import { circularQueue } from './circular-queue'
 import { deque } from './deque'
 import { avlTree } from './avl-tree'
 import { binarySearchTree } from './binary-search-tree'
+import { redBlackTree } from './red-black-tree'
 import { hashTable } from './hash-table'
 import { heap } from './heap'
 import { priorityQueue } from './priority-queue'
@@ -97,6 +98,7 @@ export const lessons: Lesson[] = [
   hashTable,
   binarySearchTree,
   avlTree,
+  redBlackTree,
   heap,
   priorityQueue,
   graph,

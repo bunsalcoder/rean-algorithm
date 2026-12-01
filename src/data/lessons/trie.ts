@@ -602,7 +602,7 @@ console.log(trie.getAllWords())
     'You only need exact key membership or key→value maps — a hash table is usually simpler and faster on average (/learn/hash-table).',
     'The dataset is tiny and a linear scan of strings is clear enough.',
     'Memory is tight and the alphabet/branching would create many sparse nodes.',
-    'You need ordered numeric search trees — use a BST/AVL (/learn/binary-search-tree, /learn/avl-tree) instead.',
+    'You need ordered numeric search trees — use a BST/AVL/Red-Black (/learn/binary-search-tree, /learn/avl-tree, /learn/red-black-tree) instead.',
   ],
 
   keyTakeaways: [

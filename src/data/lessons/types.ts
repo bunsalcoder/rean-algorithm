@@ -42,6 +42,7 @@ export type LessonVisualizationType =
   | 'hash-table'
   | 'binary-search-tree'
   | 'avl-tree'
+  | 'red-black-tree'
   | 'heap'
   | 'priority-queue'
   | 'graph'

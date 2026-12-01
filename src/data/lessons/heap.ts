@@ -633,8 +633,8 @@ console.log(h.extract()) // 0`,
   ],
 
   previousLesson: {
-    title: 'AVL Tree',
-    href: '/learn/avl-tree',
+    title: 'Red-Black Tree',
+    href: '/learn/red-black-tree',
   },
 
   nextLesson: {

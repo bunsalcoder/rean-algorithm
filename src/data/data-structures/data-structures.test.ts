@@ -45,6 +45,7 @@ describe('data structures catalog', () => {
       'hash-tables',
       'trees',
       'avl-trees',
+      'red-black-trees',
       'heaps',
       'priority-queues',
       'graphs',
@@ -84,6 +85,7 @@ describe('data structures catalog', () => {
         'linked-lists',
         'priority-queues',
         'queues',
+        'red-black-trees',
         'stacks',
         'trees',
         'tries',
@@ -135,6 +137,9 @@ describe('data structures catalog', () => {
       '/learn/binary-search-tree',
     )
     expect(getDataStructureById('avl-trees')?.href).toBe('/learn/avl-tree')
+    expect(getDataStructureById('red-black-trees')?.href).toBe(
+      '/learn/red-black-tree',
+    )
     expect(getDataStructureById('heaps')?.href).toBe('/learn/heap')
     expect(getDataStructureById('priority-queues')?.href).toBe(
       '/learn/priority-queue',
@@ -145,6 +150,7 @@ describe('data structures catalog', () => {
     expect(getLesson('hash-table')).toBeDefined()
     expect(getLesson('binary-search-tree')).toBeDefined()
     expect(getLesson('avl-tree')).toBeDefined()
+    expect(getLesson('red-black-tree')).toBeDefined()
     expect(getLesson('heap')).toBeDefined()
     expect(getLesson('priority-queue')).toBeDefined()
     expect(getLesson('graph')).toBeDefined()
@@ -182,7 +188,7 @@ describe('data structures catalog', () => {
   })
 
   it('keeps choosing-guide scenarios aligned with catalog ids', () => {
-    expect(structureScenarios.length).toBe(13) // includes union-find connectivity scenario
+    expect(structureScenarios.length).toBe(14) // includes union-find + red-black scenarios
     for (const scenario of structureScenarios) {
       const structure = getDataStructureById(scenario.structureId)
       expect(structure, scenario.id).toBeDefined()
