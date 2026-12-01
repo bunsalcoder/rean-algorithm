@@ -520,6 +520,13 @@ export function CycleDetectionVisualization() {
         >
           Graph Traversal
         </Link>
+        . Kruskal reuses the same Union-Find test in{' '}
+        <Link
+          to="/learn/minimum-spanning-tree"
+          className="font-medium underline underline-offset-2"
+        >
+          Minimum Spanning Tree
+        </Link>
         .
       </p>
 

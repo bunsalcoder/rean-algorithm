@@ -34,7 +34,7 @@ export const cycleDetection: Lesson = {
     'A cycle is a walk that returns to a vertex it already used. On a directed graph the walk must follow arrows. On an undirected graph each edge can be traveled either way, so the single edge back to your parent is not a cycle — you need another route home.',
     'This lesson covers four practical detectors. Directed DFS colors vertices unvisited, visiting, and visited; an edge into a visiting vertex is a directed cycle. Undirected DFS and BFS remember the parent of each vertex and treat a visited non-parent neighbor as a cycle. Union-Find starts every vertex alone, unites the ends of each undirected edge, and reports a cycle when both ends already share a set.',
     'The playground reuses the Graph lesson’s adjacency lists (/learn/graph) and the same sorted neighbor order as Graph Traversal (/learn/graph-traversal). Step through the recursion stack, the BFS queue, parent maps, and DSU parent/rank arrays. Algorithm modules do not import React and do not edit the graph.',
-    'A directed acyclic graph is exactly the graph that Topological Sorting (/learn/topological-sort) can order. Union-Find will return in Minimum Spanning Tree lessons, where the same “same set means a cycle” test keeps Kruskal’s forest acyclic.',
+    'A directed acyclic graph is exactly the graph that Topological Sorting (/learn/topological-sort) can order. Union-Find returns in Minimum Spanning Tree (/learn/minimum-spanning-tree), where the same “same set means a cycle” test keeps Kruskal’s forest acyclic.',
   ],
 
   whyItMatters: [
@@ -114,7 +114,7 @@ export const cycleDetection: Lesson = {
     {
       title: 'Real-world Applications',
       description:
-        'Dependency cycle detection refuses a build or package install when A needs B and B needs A. Deadlock sketches look for circular wait. Network loop detection finds undirected cycles in a topology. Circular references appear in object graphs and document links. Course prerequisite validation is a directed cycle check on the same arrows Topological Sorting orders. Detecting redundant connections is the undirected Union-Find / Kruskal idea: an edge whose ends are already connected does not grow a forest. Upcoming Minimum Spanning Tree lessons reuse that test; this lesson does not invent a completed MST page.',
+        'Dependency cycle detection refuses a build or package install when A needs B and B needs A. Deadlock sketches look for circular wait. Network loop detection finds undirected cycles in a topology. Circular references appear in object graphs and document links. Course prerequisite validation is a directed cycle check on the same arrows Topological Sorting orders. Detecting redundant connections is the undirected Union-Find / Kruskal idea: an edge whose ends are already connected does not grow a forest. Minimum Spanning Tree (/learn/minimum-spanning-tree) reuses that test in Kruskal’s Algorithm.',
     },
   ],
 
@@ -477,9 +477,9 @@ export function hasUndirectedCycleUF(
           'Parent-tracking DFS/BFS and Union-Find answer undirected redundancy. They do not replace directed cycle detection for dependency arrows.',
       },
       {
-        title: 'Union-Find ahead',
+        title: 'Union-Find and MSTs',
         description:
-          'Kruskal’s MST algorithm rejects an undirected edge when both ends are already connected — the same same-set test taught here. MST lessons are upcoming; this page does not mark them complete.',
+          'Kruskal’s MST algorithm rejects an undirected edge when both ends are already connected — the same same-set test taught here. Continue in Minimum Spanning Tree (/learn/minimum-spanning-tree).',
       },
     ],
   },
@@ -545,8 +545,8 @@ export function hasUndirectedCycleUF(
   },
 
   nextLesson: {
-    title: 'Trie (Prefix Tree)',
-    href: '/learn/trie',
+    title: 'Minimum Spanning Tree: Kruskal & Prim',
+    href: '/learn/minimum-spanning-tree',
   },
 
   categoryHref: '/data-structures',

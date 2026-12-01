@@ -84,6 +84,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'floyd-warshall',
   'topological-sort',
   'cycle-detection',
+  'minimum-spanning-tree',
   'trie',
 ] as const
 
@@ -307,6 +308,24 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
       'A directed graph has a topological order if and only if it is acyclic. Cycle detection is the boolean side of that fact.',
   },
   {
+    lessonSlug: 'minimum-spanning-tree',
+    prerequisiteSlug: 'graph',
+    reason:
+      'MST algorithms read undirected weighted adjacency lists from the Graph lesson.',
+  },
+  {
+    lessonSlug: 'minimum-spanning-tree',
+    prerequisiteSlug: 'cycle-detection',
+    reason:
+      'Kruskal reuses the Union-Find same-set test taught in Cycle Detection to reject cycle-forming edges.',
+  },
+  {
+    lessonSlug: 'minimum-spanning-tree',
+    prerequisiteSlug: 'priority-queue',
+    reason:
+      'Prim repeatedly selects the lightest frontier edge with a min priority queue.',
+  },
+  {
     lessonSlug: 'trie',
     prerequisiteSlug: 'binary-search-tree',
     reason:
@@ -440,6 +459,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'floyd-warshall',
       'topological-sort',
       'cycle-detection',
+      'minimum-spanning-tree',
     ],
     practiceSlugs: [],
     hubHref: '/data-structures',
