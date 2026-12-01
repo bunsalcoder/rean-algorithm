@@ -178,6 +178,7 @@ export const roadmapStages: RoadmapStage[] = [
       'Tree Traversal',
       'Binary Search Tree',
       'AVL Tree',
+      'Red-Black Tree',
       'Heap',
       'Trie',
     ],

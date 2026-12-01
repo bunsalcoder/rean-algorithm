@@ -176,7 +176,8 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('deque')?.slug).toBe('hash-table')
     expect(getNextLessonInOrder('hash-table')?.slug).toBe('binary-search-tree')
     expect(getNextLessonInOrder('binary-search-tree')?.slug).toBe('avl-tree')
-    expect(getNextLessonInOrder('avl-tree')?.slug).toBe('heap')
+    expect(getNextLessonInOrder('avl-tree')?.slug).toBe('red-black-tree')
+    expect(getNextLessonInOrder('red-black-tree')?.slug).toBe('heap')
     expect(getNextLessonInOrder('heap')?.slug).toBe('priority-queue')
     expect(getNextLessonInOrder('priority-queue')?.slug).toBe('graph')
     expect(getNextLessonInOrder('graph')?.slug).toBe('graph-traversal')
@@ -439,7 +440,8 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('binary-search-tree')?.href).toBe(
       '/learn/avl-tree',
     )
-    expect(getNextLessonInOrder('avl-tree')?.href).toBe('/learn/heap')
+    expect(getNextLessonInOrder('avl-tree')?.href).toBe('/learn/red-black-tree')
+    expect(getNextLessonInOrder('red-black-tree')?.href).toBe('/learn/heap')
     expect(getNextLessonInOrder('heap')?.href).toBe('/learn/priority-queue')
     expect(getNextLessonInOrder('priority-queue')?.href).toBe('/learn/graph')
     expect(getNextLessonInOrder('graph')?.href).toBe('/learn/graph-traversal')
@@ -469,9 +471,24 @@ describe('recommendNextLearningAction', () => {
       return
     }
     // AVL lists BST as a soft prerequisite, so the recommend tip
-    // prefers a non-blocking review. Lesson order still continues to Heap.
+    // prefers a non-blocking review. Lesson order still continues to Red-Black.
     expect(afterAvl.kind).toBe('review_prerequisite')
     expect(afterAvl.href).toBe('/learn/binary-search-tree')
+
+    const afterRedBlack = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'red-black-tree',
+    })
+    expect(afterRedBlack.status).toBe('recommend')
+    if (afterRedBlack.status !== 'recommend') {
+      return
+    }
+    // Red-Black lists AVL (and BST) as soft prerequisites, so the recommend tip
+    // prefers a non-blocking review. Lesson order still continues to Heap.
+    expect(afterRedBlack.kind).toBe('review_prerequisite')
+    expect(['/learn/avl-tree', '/learn/binary-search-tree']).toContain(
+      afterRedBlack.href,
+    )
 
     const afterHeapLesson = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -481,10 +498,10 @@ describe('recommendNextLearningAction', () => {
     if (afterHeapLesson.status !== 'recommend') {
       return
     }
-    // Heap lists AVL as a soft prerequisite, so the recommend tip
+    // Heap lists Red-Black as a soft prerequisite, so the recommend tip
     // prefers a non-blocking review. Lesson order still continues to Priority Queue.
     expect(afterHeapLesson.kind).toBe('review_prerequisite')
-    expect(afterHeapLesson.href).toBe('/learn/avl-tree')
+    expect(afterHeapLesson.href).toBe('/learn/red-black-tree')
 
     const afterPriority = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),

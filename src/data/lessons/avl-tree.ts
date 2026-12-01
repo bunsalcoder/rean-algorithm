@@ -651,7 +651,7 @@ console.log(avl.isBalanced()) // true`,
     'You only need unordered key → value lookup — a hash table is usually simpler and faster on average.',
     'You want the absolute simplest teaching BST without rotations — start with the ordinary BST lesson first.',
     'Your workload is read-heavy with rare updates and you already keep the tree balanced by construction.',
-    'You specifically need Red-Black trees (common in language standard libraries) — similar goals, different balance rules (not covered in this step).',
+    'You specifically need Red-Black trees (common in language standard libraries) — similar goals, different balance rules (/learn/red-black-tree).',
   ],
 
   keyTakeaways: [
@@ -669,8 +669,8 @@ console.log(avl.isBalanced()) // true`,
   },
 
   nextLesson: {
-    title: 'Heap',
-    href: '/learn/heap',
+    title: 'Red-Black Tree',
+    href: '/learn/red-black-tree',
   },
 
   categoryHref: '/data-structures',

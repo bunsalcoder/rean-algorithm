@@ -39,6 +39,7 @@ import { CircularQueueVisualization } from '../visualizations/CircularQueueVisua
 import { DequeVisualization } from '../visualizations/DequeVisualization'
 import { AVLTreeVisualization } from '../visualizations/AVLTreeVisualization'
 import { BinarySearchTreeVisualization } from '../visualizations/BinarySearchTreeVisualization'
+import { RedBlackTreeVisualization } from '../visualizations/RedBlackTreeVisualization'
 import { HashTableVisualization } from '../visualizations/HashTableVisualization'
 import { QueueVisualization } from '../visualizations/QueueVisualization'
 import { StackVisualization } from '../visualizations/StackVisualization'
@@ -242,6 +243,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <AVLTreeVisualization />
   }
 
+  if (visualization.type === 'red-black-tree') {
+    return <RedBlackTreeVisualization />
+  }
+
   if (visualization.type === 'heap') {
     return <HeapVisualization />
   }
@@ -327,6 +332,7 @@ export function LessonVisualizationPanel({
     visualization.type === 'hash-table' ||
     visualization.type === 'binary-search-tree' ||
     visualization.type === 'avl-tree' ||
+    visualization.type === 'red-black-tree' ||
     visualization.type === 'heap' ||
     visualization.type === 'priority-queue' ||
     visualization.type === 'graph' ||

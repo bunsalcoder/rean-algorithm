@@ -75,6 +75,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'hash-table',
   'binary-search-tree',
   'avl-tree',
+  'red-black-tree',
   'heap',
   'priority-queue',
   'graph',
@@ -183,8 +184,20 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
       'AVL trees extend ordinary BSTs with heights, balance factors, and rotations to keep the tree balanced.',
   },
   {
-    lessonSlug: 'heap',
+    lessonSlug: 'red-black-tree',
     prerequisiteSlug: 'avl-tree',
+    reason:
+      'Red-Black trees continue self-balancing BSTs with color invariants, recoloring, and deletion fix-up after AVL rotations.',
+  },
+  {
+    lessonSlug: 'red-black-tree',
+    prerequisiteSlug: 'binary-search-tree',
+    reason:
+      'Red-Black insert and delete start from ordinary BST placement and ordering.',
+  },
+  {
+    lessonSlug: 'heap',
+    prerequisiteSlug: 'red-black-tree',
     reason:
       'Heaps continue the trees path with a complete binary tree used for priorities rather than ordered search.',
   },
@@ -455,6 +468,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
     lessonSlugs: [
       'binary-search-tree',
       'avl-tree',
+      'red-black-tree',
       'heap',
       'priority-queue',
       'trie',
