@@ -31,7 +31,7 @@ export const graph: Lesson = {
     'A graph models relationships: entities are vertices (nodes), and connections are edges. Unlike trees, graphs may have cycles, multiple parents, and disconnected pieces.',
     'Edges can be one-way (directed) or two-way (undirected), and may carry a weight such as distance, cost, or latency. Many algorithms later — BFS, DFS, shortest paths — operate on this same structure.',
     'How you store the graph matters. An adjacency list is usually compact for sparse graphs; an adjacency matrix makes “is there an edge?” fast but uses O(V²) space. An edge list is a simple list of pairs (and optional weights).',
-    'This lesson’s playground lets you add and remove vertices and edges, switch modes, drag nodes, load sample networks, and watch all three representations stay in sync. When you are ready to walk the graph, continue to Graph Traversal: BFS & DFS (/learn/graph-traversal). Weighted shortest paths with non-negative costs continue in Dijkstra’s Algorithm (/learn/dijkstra). Negative weights and reachable negative cycles continue in Bellman-Ford (/learn/bellman-ford). All-pairs distances continue in Floyd-Warshall (/learn/floyd-warshall). A directed acyclic graph can also be ordered so every arrow points forward — that is Topological Sorting (/learn/topological-sort), used for course prerequisites, builds, and task schedules.',
+    'This lesson’s playground lets you add and remove vertices and edges, switch modes, drag nodes, load sample networks, and watch all three representations stay in sync. When you are ready to walk the graph, continue to Graph Traversal: BFS & DFS (/learn/graph-traversal). Weighted shortest paths with non-negative costs continue in Dijkstra’s Algorithm (/learn/dijkstra). Negative weights and reachable negative cycles continue in Bellman-Ford (/learn/bellman-ford). All-pairs distances continue in Floyd-Warshall (/learn/floyd-warshall). A directed acyclic graph can also be ordered so every arrow points forward — that is Topological Sorting (/learn/topological-sort), used for course prerequisites, builds, and task schedules. Asking whether a directed or undirected walk can return continues in Cycle Detection (/learn/cycle-detection).',
   ],
 
   whyItMatters: [
@@ -694,7 +694,7 @@ console.log(g.getEdges())
     'Undirected edges are symmetric; directed edges are one-way unless both directions exist.',
     'Removing a vertex must remove all incident edges to keep the graph consistent.',
     'Degree, paths, cycles, and connectivity are the vocabulary for BFS/DFS in Graph Traversal.',
-    'Equal edge costs use BFS for shortest paths. Non-negative unequal weights use Dijkstra (/learn/dijkstra). A directed acyclic graph of prerequisites uses topological sorting (/learn/topological-sort).',
+    'Equal edge costs use BFS for shortest paths. Non-negative unequal weights use Dijkstra (/learn/dijkstra). A directed acyclic graph of prerequisites uses topological sorting (/learn/topological-sort). Cycle Detection (/learn/cycle-detection) decides whether directed or undirected walks can return.',
     'Real systems: social networks, roads, computer networks, flights, and website links.',
   ],
 

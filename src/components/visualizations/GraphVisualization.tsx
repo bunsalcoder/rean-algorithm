@@ -265,6 +265,13 @@ export function GraphVisualization() {
         >
           Topological Sorting
         </Link>
+        . For directed and undirected cycle detection, open{' '}
+        <Link
+          to="/learn/cycle-detection"
+          className="font-medium text-sky-800 underline underline-offset-2 dark:text-sky-200"
+        >
+          Cycle Detection
+        </Link>
         .
       </p>
 
