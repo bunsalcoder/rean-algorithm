@@ -85,6 +85,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'topological-sort',
   'cycle-detection',
   'minimum-spanning-tree',
+  'union-find',
   'trie',
 ] as const
 
@@ -326,6 +327,18 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
       'Prim repeatedly selects the lightest frontier edge with a min priority queue.',
   },
   {
+    lessonSlug: 'union-find',
+    prerequisiteSlug: 'cycle-detection',
+    reason:
+      'Cycle Detection introduces Union-Find for undirected redundancy; this lesson is the deep dive on the same structure.',
+  },
+  {
+    lessonSlug: 'union-find',
+    prerequisiteSlug: 'minimum-spanning-tree',
+    reason:
+      'Kruskal’s MST shows DSU under edge selection; the Union-Find lesson then unpacks optimizations in isolation.',
+  },
+  {
     lessonSlug: 'trie',
     prerequisiteSlug: 'binary-search-tree',
     reason:
@@ -460,6 +473,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'topological-sort',
       'cycle-detection',
       'minimum-spanning-tree',
+      'union-find',
     ],
     practiceSlugs: [],
     hubHref: '/data-structures',

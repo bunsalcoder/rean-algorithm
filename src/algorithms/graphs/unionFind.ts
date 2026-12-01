@@ -1,12 +1,19 @@
 /**
- * Disjoint Set Union (Union-Find) with path compression and union by rank.
+ * Disjoint Set Union (Union-Find) with configurable optimizations.
+ *
+ * Default configuration matches the classic production setup used by
+ * Cycle Detection and Kruskal: path compression + union by rank.
+ *
+ * Educational modes can disable path compression and switch the union
+ * strategy to naive attach or union by size — without changing the default
+ * API that existing algorithms already call.
  *
  * Standard Union-Find cycle detection is for undirected graphs: walk each
  * undirected edge once; if both endpoints already share a root, that edge
  * closes a cycle; otherwise unite the sets.
  *
  * Directed cycle detection needs DFS with a recursion stack — Union-Find does
- * not replace that. Path compression and union by rank make a sequence of
+ * not replace that. Path compression and union by rank/size make a sequence of
  * operations nearly O(α(V)), where α is the inverse Ackermann function.
  *
  * Independent of React. Does not mutate the input graph.
@@ -30,10 +37,31 @@ import { serializeGraphSnapshot, type TraversalEdge } from './traversalShared'
 
 const ALGORITHM = 'union-find' as const
 
+/** How roots are chosen when two sets merge. */
+export type UnionStrategy = 'rank' | 'size' | 'naive'
+
+export type UnionFindOptions = {
+  /**
+   * When true (default), `find` flattens parent pointers toward the root.
+   * Disable to demonstrate tall trees and path compression contrasts.
+   */
+  readonly pathCompression?: boolean
+  /**
+   * Merge policy. Default `'rank'` preserves Cycle Detection / Kruskal behavior.
+   * `'size'` attaches the smaller component under the larger.
+   * `'naive'` always attaches the second root under the first (no balancing).
+   */
+  readonly unionStrategy?: UnionStrategy
+}
+
 export type UnionFindSnapshot = {
   readonly parents: Readonly<Record<string, string>>
   readonly ranks: Readonly<Record<string, number>>
+  readonly sizes: Readonly<Record<string, number>>
   readonly components: number
+  readonly pathCompression: boolean
+  readonly unionStrategy: UnionStrategy
+  readonly elements: readonly string[]
 }
 
 /**
@@ -42,17 +70,40 @@ export type UnionFindSnapshot = {
 export class UnionFind {
   private readonly parent = new Map<VertexId, VertexId>()
   private readonly rank = new Map<VertexId, number>()
+  private readonly size = new Map<VertexId, number>()
+  private readonly elements: VertexId[]
   private components: number
+  private readonly pathCompression: boolean
+  private readonly unionStrategy: UnionStrategy
 
-  constructor(vertices: readonly VertexId[]) {
+  constructor(
+    vertices: readonly VertexId[],
+    options: UnionFindOptions = {},
+  ) {
+    this.pathCompression = options.pathCompression ?? true
+    this.unionStrategy = options.unionStrategy ?? 'rank'
+    this.elements = [...vertices]
     this.components = vertices.length
     for (const vertex of vertices) {
       this.parent.set(vertex, vertex)
       this.rank.set(vertex, 0)
+      this.size.set(vertex, 1)
     }
   }
 
-  /** Root of `vertex`, with path compression. */
+  getPathCompression(): boolean {
+    return this.pathCompression
+  }
+
+  getUnionStrategy(): UnionStrategy {
+    return this.unionStrategy
+  }
+
+  getElements(): readonly VertexId[] {
+    return this.elements
+  }
+
+  /** Root of `vertex`. Applies path compression when enabled. */
   find(vertex: VertexId): VertexId {
     const parent = this.parent.get(vertex)
     if (parent === undefined) {
@@ -60,7 +111,9 @@ export class UnionFind {
     }
     if (parent === vertex) return vertex
     const root = this.find(parent)
-    this.parent.set(vertex, root)
+    if (this.pathCompression) {
+      this.parent.set(vertex, root)
+    }
     return root
   }
 
@@ -87,22 +140,47 @@ export class UnionFind {
     }
   }
 
-  /** Unite the sets of `a` and `b` by rank. Returns true when a merge happened. */
+  /**
+   * Unite the sets of `a` and `b`. Returns true when a merge happened.
+   * Strategy depends on constructor options (default: union by rank).
+   */
   union(a: VertexId, b: VertexId): boolean {
     const rootA = this.find(a)
     const rootB = this.find(b)
     if (rootA === rootB) return false
 
-    const rankA = this.rank.get(rootA) ?? 0
-    const rankB = this.rank.get(rootB) ?? 0
-    if (rankA < rankB) {
-      this.parent.set(rootA, rootB)
-    } else if (rankA > rankB) {
+    const sizeA = this.size.get(rootA) ?? 1
+    const sizeB = this.size.get(rootB) ?? 1
+
+    if (this.unionStrategy === 'naive') {
+      // Always attach the second root under the first — can build tall chains.
       this.parent.set(rootB, rootA)
+      this.size.set(rootA, sizeA + sizeB)
+    } else if (this.unionStrategy === 'size') {
+      if (sizeA < sizeB) {
+        this.parent.set(rootA, rootB)
+        this.size.set(rootB, sizeA + sizeB)
+      } else {
+        this.parent.set(rootB, rootA)
+        this.size.set(rootA, sizeA + sizeB)
+      }
     } else {
-      this.parent.set(rootB, rootA)
-      this.rank.set(rootA, rankA + 1)
+      // Union by rank (default). Size is kept in sync for educational snapshots.
+      const rankA = this.rank.get(rootA) ?? 0
+      const rankB = this.rank.get(rootB) ?? 0
+      if (rankA < rankB) {
+        this.parent.set(rootA, rootB)
+        this.size.set(rootB, sizeA + sizeB)
+      } else if (rankA > rankB) {
+        this.parent.set(rootB, rootA)
+        this.size.set(rootA, sizeA + sizeB)
+      } else {
+        this.parent.set(rootB, rootA)
+        this.rank.set(rootA, rankA + 1)
+        this.size.set(rootA, sizeA + sizeB)
+      }
     }
+
     this.components -= 1
     return true
   }
@@ -127,16 +205,91 @@ export class UnionFind {
     return record
   }
 
+  /** Component sizes keyed by element. Meaningful at roots; children keep stale leaf sizes. */
+  getSizeArray(): Readonly<Record<string, number>> {
+    const record: Record<string, number> = {}
+    for (const [vertex, value] of this.size) {
+      record[vertex] = value
+    }
+    return record
+  }
+
+  /** Size of the component containing `vertex` (looks up the root’s size). */
+  getComponentSize(vertex: VertexId): number {
+    const root = this.findWithoutCompression(vertex).root
+    return this.size.get(root) ?? 1
+  }
+
   getComponentsCount(): number {
     return this.components
+  }
+
+  /** Current root representatives (one per component). */
+  getRoots(): VertexId[] {
+    const roots: VertexId[] = []
+    for (const vertex of this.elements) {
+      const { root } = this.findWithoutCompression(vertex)
+      if (root === vertex) roots.push(vertex)
+    }
+    return roots
+  }
+
+  /** All members of the component that contains `vertex`. */
+  getComponentMembers(vertex: VertexId): VertexId[] {
+    const { root } = this.findWithoutCompression(vertex)
+    const members: VertexId[] = []
+    for (const element of this.elements) {
+      if (this.findWithoutCompression(element).root === root) {
+        members.push(element)
+      }
+    }
+    return members
+  }
+
+  /** Restore every element to its own set without reallocating the instance. */
+  reset(): void {
+    this.components = this.elements.length
+    for (const vertex of this.elements) {
+      this.parent.set(vertex, vertex)
+      this.rank.set(vertex, 0)
+      this.size.set(vertex, 1)
+    }
   }
 
   snapshot(): UnionFindSnapshot {
     return {
       parents: this.getParentArray(),
       ranks: this.getRankArray(),
+      sizes: this.getSizeArray(),
       components: this.components,
+      pathCompression: this.pathCompression,
+      unionStrategy: this.unionStrategy,
+      elements: [...this.elements],
     }
+  }
+
+  /** Rebuild a mutable structure from an immutable educational snapshot. */
+  static fromSnapshot(snapshot: UnionFindSnapshot): UnionFind {
+    const dsu = new UnionFind(snapshot.elements, {
+      pathCompression: snapshot.pathCompression,
+      unionStrategy: snapshot.unionStrategy,
+    })
+    for (const element of snapshot.elements) {
+      const parent = snapshot.parents[element]
+      if (parent !== undefined) {
+        dsu.parent.set(element, parent)
+      }
+      const rank = snapshot.ranks[element]
+      if (rank !== undefined) {
+        dsu.rank.set(element, rank)
+      }
+      const size = snapshot.sizes[element]
+      if (size !== undefined) {
+        dsu.size.set(element, size)
+      }
+    }
+    dsu.components = snapshot.components
+    return dsu
   }
 }
 
@@ -394,6 +547,7 @@ export function buildUnionFindCycleSteps(
       id: nextId('find'),
       title: `Find(${edge.to})`,
       explanation: `Climb parents from ${edge.to}: ${beforeB.path.join(' → ')}. Root is ${beforeB.root}.`,
+      detail: 'Path compression will point every node on this climb at the root on the live find.',
       algorithm: ALGORITHM,
       phase: 'find',
       status: 'running',

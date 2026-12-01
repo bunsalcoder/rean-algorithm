@@ -527,6 +527,14 @@ export function CycleDetectionVisualization() {
         >
           Minimum Spanning Tree
         </Link>
+        . For path compression, union by rank/size, and a dedicated forest
+        playground, see{' '}
+        <Link
+          to="/learn/union-find"
+          className="font-medium underline underline-offset-2"
+        >
+          Disjoint Set Union
+        </Link>
         .
       </p>
 

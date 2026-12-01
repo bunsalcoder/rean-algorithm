@@ -48,6 +48,7 @@ describe('data structures catalog', () => {
       'heaps',
       'priority-queues',
       'graphs',
+      'union-find',
       'tries',
     ]
 
@@ -86,6 +87,7 @@ describe('data structures catalog', () => {
         'stacks',
         'trees',
         'tries',
+        'union-find',
       ].sort(),
     )
     expect(comingSoon.length).toBe(0)
@@ -180,7 +182,7 @@ describe('data structures catalog', () => {
   })
 
   it('keeps choosing-guide scenarios aligned with catalog ids', () => {
-    expect(structureScenarios.length).toBe(12) // includes priority-queues scenario
+    expect(structureScenarios.length).toBe(13) // includes union-find connectivity scenario
     for (const scenario of structureScenarios) {
       const structure = getDataStructureById(scenario.structureId)
       expect(structure, scenario.id).toBeDefined()

@@ -34,7 +34,7 @@ export const cycleDetection: Lesson = {
     'A cycle is a walk that returns to a vertex it already used. On a directed graph the walk must follow arrows. On an undirected graph each edge can be traveled either way, so the single edge back to your parent is not a cycle — you need another route home.',
     'This lesson covers four practical detectors. Directed DFS colors vertices unvisited, visiting, and visited; an edge into a visiting vertex is a directed cycle. Undirected DFS and BFS remember the parent of each vertex and treat a visited non-parent neighbor as a cycle. Union-Find starts every vertex alone, unites the ends of each undirected edge, and reports a cycle when both ends already share a set.',
     'The playground reuses the Graph lesson’s adjacency lists (/learn/graph) and the same sorted neighbor order as Graph Traversal (/learn/graph-traversal). Step through the recursion stack, the BFS queue, parent maps, and DSU parent/rank arrays. Algorithm modules do not import React and do not edit the graph.',
-    'A directed acyclic graph is exactly the graph that Topological Sorting (/learn/topological-sort) can order. Union-Find returns in Minimum Spanning Tree (/learn/minimum-spanning-tree), where the same “same set means a cycle” test keeps Kruskal’s forest acyclic.',
+    'A directed acyclic graph is exactly the graph that Topological Sorting (/learn/topological-sort) can order. Union-Find returns in Minimum Spanning Tree (/learn/minimum-spanning-tree), where the same “same set means a cycle” test keeps Kruskal’s forest acyclic. For a dedicated deep dive on parents, path compression, and union by rank or size, continue to Disjoint Set Union (/learn/union-find).',
   ],
 
   whyItMatters: [
@@ -480,6 +480,11 @@ export function hasUndirectedCycleUF(
         title: 'Union-Find and MSTs',
         description:
           'Kruskal’s MST algorithm rejects an undirected edge when both ends are already connected — the same same-set test taught here. Continue in Minimum Spanning Tree (/learn/minimum-spanning-tree).',
+      },
+      {
+        title: 'Union-Find deep dive',
+        description:
+          'Path compression, union by rank or size, α(n) complexity, and an interactive forest playground live in Disjoint Set Union (/learn/union-find).',
       },
     ],
   },

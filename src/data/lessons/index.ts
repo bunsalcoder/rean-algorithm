@@ -38,6 +38,7 @@ import { floydWarshall } from './floyd-warshall'
 import { topologicalSort } from './topological-sort'
 import { cycleDetection } from './cycle-detection'
 import { minimumSpanningTree } from './minimum-spanning-tree'
+import { unionFind } from './union-find'
 import { trie } from './trie'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
@@ -106,6 +107,7 @@ export const lessons: Lesson[] = [
   topologicalSort,
   cycleDetection,
   minimumSpanningTree,
+  unionFind,
   trie,
 ]
 

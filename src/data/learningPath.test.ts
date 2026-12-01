@@ -188,7 +188,10 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('cycle-detection')?.slug).toBe(
       'minimum-spanning-tree',
     )
-    expect(getNextLessonInOrder('minimum-spanning-tree')?.slug).toBe('trie')
+    expect(getNextLessonInOrder('minimum-spanning-tree')?.slug).toBe(
+      'union-find',
+    )
+    expect(getNextLessonInOrder('union-find')?.slug).toBe('trie')
     expect(getNextLessonInOrder('trie')).toBeUndefined()
   })
 
@@ -453,8 +456,9 @@ describe('recommendNextLearningAction', () => {
       '/learn/minimum-spanning-tree',
     )
     expect(getNextLessonInOrder('minimum-spanning-tree')?.href).toBe(
-      '/learn/trie',
+      '/learn/union-find',
     )
+    expect(getNextLessonInOrder('union-find')?.href).toBe('/learn/trie')
 
     const afterAvl = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -509,8 +513,9 @@ describe('recommendNextLearningAction', () => {
       '/learn/minimum-spanning-tree',
     )
     expect(getNextLessonInOrder('minimum-spanning-tree')?.href).toBe(
-      '/learn/trie',
+      '/learn/union-find',
     )
+    expect(getNextLessonInOrder('union-find')?.href).toBe('/learn/trie')
 
     const afterGraph = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),

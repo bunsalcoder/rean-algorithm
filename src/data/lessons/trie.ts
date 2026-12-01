@@ -615,8 +615,8 @@ console.log(trie.getAllWords())
   ],
 
   previousLesson: {
-    title: 'Minimum Spanning Tree: Kruskal & Prim',
-    href: '/learn/minimum-spanning-tree',
+    title: 'Disjoint Set Union (Union-Find)',
+    href: '/learn/union-find',
   },
 
   nextLesson: {

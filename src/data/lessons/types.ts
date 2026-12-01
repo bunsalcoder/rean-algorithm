@@ -52,6 +52,7 @@ export type LessonVisualizationType =
   | 'topological-sort'
   | 'cycle-detection'
   | 'minimum-spanning-tree'
+  | 'union-find'
   | 'trie'
 
 export type LessonVisualization = {
