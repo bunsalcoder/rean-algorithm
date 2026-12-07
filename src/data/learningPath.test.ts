@@ -196,7 +196,8 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('trie')?.slug).toBe('fenwick-tree')
     expect(getNextLessonInOrder('fenwick-tree')?.slug).toBe('segment-tree')
     expect(getNextLessonInOrder('segment-tree')?.slug).toBe('lazy-propagation')
-    expect(getNextLessonInOrder('lazy-propagation')).toBeUndefined()
+    expect(getNextLessonInOrder('lazy-propagation')?.slug).toBe('sparse-table')
+    expect(getNextLessonInOrder('sparse-table')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -471,6 +472,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('segment-tree')?.href).toBe(
       '/learn/lazy-propagation',
     )
+    expect(getNextLessonInOrder('lazy-propagation')?.href).toBe(
+      '/learn/sparse-table',
+    )
 
     const afterAvl = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -550,6 +554,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('segment-tree')?.href).toBe(
       '/learn/lazy-propagation',
     )
+    expect(getNextLessonInOrder('lazy-propagation')?.href).toBe(
+      '/learn/sparse-table',
+    )
 
     const afterGraph = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -606,18 +613,31 @@ describe('recommendNextLearningAction', () => {
       '/learn/heap',
     ]).toContain(afterSegmentTree.href)
 
-    const atEnd = recommendNextLearningAction({
+    const afterLazy = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'lazy-propagation',
+    })
+    expect(afterLazy.status).toBe('recommend')
+    if (afterLazy.status !== 'recommend') {
+      return
+    }
+    // Lazy Propagation lists Segment Tree as a soft prerequisite, so the
+    // recommend tip prefers a non-blocking review. Order continues to Sparse Table.
+    expect(afterLazy.kind).toBe('review_prerequisite')
+    expect(afterLazy.href).toBe('/learn/segment-tree')
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'sparse-table',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Lazy Propagation lists Segment Tree as a soft prerequisite, so the
+    // Sparse Table lists Segment Tree / Prefix Sum as soft prerequisites, so the
     // end-of-order action prefers a non-blocking review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
-    expect(atEnd.href).toBe('/learn/segment-tree')
+    expect(['/learn/segment-tree', '/learn/prefix-sum']).toContain(atEnd.href)
   })
 
   it('treats prerequisites as review guidance when their practice is incomplete', () => {

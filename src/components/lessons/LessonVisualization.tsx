@@ -19,6 +19,7 @@ import { TrieVisualization } from '../visualizations/TrieVisualization'
 import { FenwickTreeVisualization } from '../visualizations/FenwickTreeVisualization'
 import { SegmentTreeVisualization } from '../visualizations/SegmentTreeVisualization'
 import { LazyPropagationVisualization } from '../visualizations/LazyPropagationVisualization'
+import { SparseTableVisualization } from '../visualizations/SparseTableVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -310,6 +311,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <LazyPropagationVisualization />
   }
 
+  if (visualization.type === 'sparse-table') {
+    return <SparseTableVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -362,7 +367,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'trie' ||
     visualization.type === 'fenwick-tree' ||
     visualization.type === 'segment-tree' ||
-    visualization.type === 'lazy-propagation'
+    visualization.type === 'lazy-propagation' ||
+    visualization.type === 'sparse-table'
 
   return (
     <LessonSection id="visualization">

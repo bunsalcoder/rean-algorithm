@@ -58,6 +58,7 @@ export type LessonVisualizationType =
   | 'fenwick-tree'
   | 'segment-tree'
   | 'lazy-propagation'
+  | 'sparse-table'
 
 export type LessonVisualization = {
   title: string

@@ -54,6 +54,7 @@ describe('data structures catalog', () => {
       'fenwick-trees',
       'segment-trees',
       'lazy-propagation',
+      'sparse-tables',
     ]
 
     expect(dataStructures.map((s) => s.id)).toEqual(expectedIds)
@@ -94,6 +95,7 @@ describe('data structures catalog', () => {
         'fenwick-trees',
         'lazy-propagation',
         'segment-trees',
+        'sparse-tables',
         'tries',
         'union-find',
       ].sort(),
@@ -173,6 +175,10 @@ describe('data structures catalog', () => {
       '/learn/lazy-propagation',
     )
     expect(getLesson('lazy-propagation')).toBeDefined()
+    expect(getDataStructureById('sparse-tables')?.href).toBe(
+      '/learn/sparse-table',
+    )
+    expect(getLesson('sparse-table')).toBeDefined()
     expect(getLesson('heap-sort')).toBeDefined()
     expect(getLesson('singly-linked-list')).toBeDefined()
     expect(getLesson('doubly-linked-list')).toBeDefined()
@@ -206,7 +212,7 @@ describe('data structures catalog', () => {
   })
 
   it('keeps choosing-guide scenarios aligned with catalog ids', () => {
-    expect(structureScenarios.length).toBe(17) // includes fenwick-trees, segment-trees, lazy-propagation
+    expect(structureScenarios.length).toBe(18) // includes fenwick-trees, segment-trees, lazy-propagation, sparse-tables
     for (const scenario of structureScenarios) {
       const structure = getDataStructureById(scenario.structureId)
       expect(structure, scenario.id).toBeDefined()

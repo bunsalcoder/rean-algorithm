@@ -91,6 +91,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'fenwick-tree',
   'segment-tree',
   'lazy-propagation',
+  'sparse-table',
 ] as const
 
 /**
@@ -396,6 +397,18 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Lazy Propagation extends Segment Trees with deferred range updates — learn point-update trees first.',
   },
+  {
+    lessonSlug: 'sparse-table',
+    prerequisiteSlug: 'segment-tree',
+    reason:
+      'Segment Trees introduce interval aggregates; Sparse Tables specialize in static idempotent queries with O(1) overlapping intervals.',
+  },
+  {
+    lessonSlug: 'sparse-table',
+    prerequisiteSlug: 'prefix-sum',
+    reason:
+      'Prefix Sum covers static range sums; Sparse Tables cover static min / max / GCD with power-of-two preprocessing.',
+  },
 ] as const
 
 /**
@@ -508,6 +521,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'fenwick-tree',
       'segment-tree',
       'lazy-propagation',
+      'sparse-table',
     ],
     practiceSlugs: [],
     hubHref: '/data-structures',

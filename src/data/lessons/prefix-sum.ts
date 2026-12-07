@@ -191,6 +191,7 @@ console.log(rangeSum(prefix, 1, 4)); // 14`,
     'Extra O(n) memory is undesirable.',
     'A different data structure is better for frequent updates and queries.',
     'Problems with frequent updates may need a Fenwick Tree (/learn/fenwick-tree) or Segment Tree (/learn/segment-tree) for range queries with point updates, then /learn/lazy-propagation for range updates.',
+    'Static range minimum / maximum / GCD (not sum) is a better fit for a Sparse Table (/learn/sparse-table).',
   ],
 
   keyTakeaways: [

@@ -501,7 +501,7 @@ console.log(st.rangeSum(2, 5)) // 30`,
 
   whenNotToUse: [
     'Only point updates — the plain Segment Tree lesson is enough (/learn/segment-tree).',
-    'Static arrays with no updates — Prefix Sum or a sparse table may be simpler.',
+    'Static arrays with no updates — Prefix Sum or a Sparse Table (/learn/sparse-table) may be simpler.',
     'Single scan problems that never repeat the same range work.',
     'When a Fenwick tree with difference arrays covers your add-only needs with less code.',
   ],
@@ -601,8 +601,8 @@ console.log(st.rangeSum(2, 5)) // 30`,
   },
 
   nextLesson: {
-    title: 'Segment Tree',
-    href: '/learn/segment-tree',
+    title: 'Sparse Table',
+    href: '/learn/sparse-table',
   },
 
   categoryHref: '/data-structures',
