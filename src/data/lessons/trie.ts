@@ -620,8 +620,8 @@ console.log(trie.getAllWords())
   },
 
   nextLesson: {
-    title: 'Hash Table',
-    href: '/learn/hash-table',
+    title: 'Segment Tree',
+    href: '/learn/segment-tree',
   },
 
   categoryHref: '/data-structures',

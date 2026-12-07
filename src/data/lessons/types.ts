@@ -55,6 +55,7 @@ export type LessonVisualizationType =
   | 'minimum-spanning-tree'
   | 'union-find'
   | 'trie'
+  | 'segment-tree'
 
 export type LessonVisualization = {
   title: string

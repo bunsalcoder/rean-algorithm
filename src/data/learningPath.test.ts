@@ -193,7 +193,8 @@ describe('learning path content integrity', () => {
       'union-find',
     )
     expect(getNextLessonInOrder('union-find')?.slug).toBe('trie')
-    expect(getNextLessonInOrder('trie')).toBeUndefined()
+    expect(getNextLessonInOrder('trie')?.slug).toBe('segment-tree')
+    expect(getNextLessonInOrder('segment-tree')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -461,6 +462,7 @@ describe('recommendNextLearningAction', () => {
       '/learn/union-find',
     )
     expect(getNextLessonInOrder('union-find')?.href).toBe('/learn/trie')
+    expect(getNextLessonInOrder('trie')?.href).toBe('/learn/segment-tree')
 
     const afterAvl = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -533,6 +535,7 @@ describe('recommendNextLearningAction', () => {
       '/learn/union-find',
     )
     expect(getNextLessonInOrder('union-find')?.href).toBe('/learn/trie')
+    expect(getNextLessonInOrder('trie')?.href).toBe('/learn/segment-tree')
 
     const afterGraph = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -559,18 +562,31 @@ describe('recommendNextLearningAction', () => {
     expect(afterTraversal.kind).toBe('review_prerequisite')
     expect(afterTraversal.href).toBe('/learn/graph')
 
-    const atEnd = recommendNextLearningAction({
+    const afterTrie = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'trie',
+    })
+    expect(afterTrie.status).toBe('recommend')
+    if (afterTrie.status !== 'recommend') {
+      return
+    }
+    // Trie lists BST as a soft prerequisite, so the recommend tip
+    // prefers a non-blocking review. Lesson order still continues to Segment Tree.
+    expect(afterTrie.kind).toBe('review_prerequisite')
+    expect(afterTrie.href).toBe('/learn/binary-search-tree')
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'segment-tree',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Trie lists BST as a soft prerequisite, so the end-of-order
-    // action prefers a non-blocking review tip over the cold-start fallback.
+    // Segment Tree lists Prefix Sum / Heap as soft prerequisites, so the
+    // end-of-order action prefers a non-blocking review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
-    expect(atEnd.href).toBe('/learn/binary-search-tree')
+    expect(['/learn/prefix-sum', '/learn/heap']).toContain(atEnd.href)
   })
 
   it('treats prerequisites as review guidance when their practice is incomplete', () => {

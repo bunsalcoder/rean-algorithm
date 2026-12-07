@@ -88,6 +88,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'minimum-spanning-tree',
   'union-find',
   'trie',
+  'segment-tree',
 ] as const
 
 /**
@@ -363,6 +364,18 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Hash tables cover exact key lookup; Tries add efficient prefix search for string dictionaries.',
   },
+  {
+    lessonSlug: 'segment-tree',
+    prerequisiteSlug: 'prefix-sum',
+    reason:
+      'Prefix Sum covers static range sums; Segment Trees add O(log n) point updates alongside range queries.',
+  },
+  {
+    lessonSlug: 'segment-tree',
+    prerequisiteSlug: 'heap',
+    reason:
+      'Heaps introduce array-backed binary trees; Segment Trees use a similar layout over intervals instead of priorities.',
+  },
 ] as const
 
 /**
@@ -472,6 +485,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'heap',
       'priority-queue',
       'trie',
+      'segment-tree',
     ],
     practiceSlugs: [],
     hubHref: '/data-structures',

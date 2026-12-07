@@ -21,6 +21,7 @@ export type DataStructureId =
   | 'graphs'
   | 'union-find'
   | 'tries'
+  | 'segment-trees'
 
 export type DataStructureOperation = {
   name: string
@@ -696,6 +697,53 @@ export const dataStructures: DataStructure[] = [
     hrefLabel: 'Learn tries',
     accent: 'blue',
   },
+  {
+    id: 'segment-trees',
+    name: 'Segment Trees',
+    description:
+      'A binary tree over array intervals that stores aggregates for fast range queries and point updates.',
+    organization:
+      'Each node covers an inclusive segment [L, R]. Leaves hold single elements; parents merge children (sum, min, or max).',
+    useCase: 'Range queries with point updates',
+    useCases: [
+      'Repeated range sum / min / max queries on a changing array',
+      'Competitive programming interval problems',
+      'Teaching canonical segment covers for ranges',
+    ],
+    operations: [
+      {
+        name: 'Build',
+        complexity: 'O(n)',
+        note: 'Recursively split intervals and merge children',
+      },
+      {
+        name: 'Range query',
+        complexity: 'O(log n)',
+        note: 'Complete / no / partial overlap cases',
+      },
+      {
+        name: 'Point update',
+        complexity: 'O(log n)',
+        note: 'Recompute one leaf and its ancestors',
+      },
+    ],
+    advantages: [
+      'Balances range queries and updates at O(log n)',
+      'Same shape supports sum, min, and max via merge choice',
+      'Clear interval semantics for teaching and debugging',
+    ],
+    limitations: [
+      'More complex than Prefix Sum for static range sums',
+      'Uses O(n) extra memory (often ~4n array slots)',
+      'Overkill when you only need a single scan or static RMQ',
+    ],
+    complexityNote:
+      'Build is O(n). Inclusive range queries and point updates are O(log n). Space is O(n). Naive arrays assign in O(1) but scan ranges in O(n).',
+    availability: 'available',
+    href: '/learn/segment-tree',
+    hrefLabel: 'Learn Segment Trees',
+    accent: 'teal',
+  },
 ]
 
 export const structureScenarios: StructureScenario[] = [
@@ -811,6 +859,14 @@ export const structureScenarios: StructureScenario[] = [
     rationale:
       'Disjoint sets answer connectivity after a stream of unions in nearly constant amortized time.',
   },
+  {
+    id: 'range-updates',
+    need: 'Need range queries with point updates',
+    structureId: 'segment-trees',
+    structureName: 'Segment Trees',
+    rationale:
+      'Interval nodes answer sum/min/max over ranges in O(log n) while point updates refresh only one root-to-leaf path.',
+  },
 ]
 
 export const dataStructureLearningPath: DataStructureLearningStep[] = [
@@ -858,7 +914,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'trees-heaps',
     title: 'Trees, Heaps, and Priority Queues',
     description:
-      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, and finish with the Priority Queue ADT (optionally Heap Sort for sorting).',
+      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, and Segment Tree for range queries with updates.',
     availability: 'available',
     href: '/learn/binary-search-tree',
   },
@@ -874,7 +930,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'specialized',
     title: 'Specialized Structures such as Tries',
     description:
-      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST.',
+      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Segment Trees cover range queries with updates.',
     availability: 'available',
     href: '/learn/trie',
   },

@@ -16,6 +16,7 @@ import { CycleDetectionVisualization } from '../visualizations/CycleDetectionVis
 import { MinimumSpanningTreeVisualization } from '../visualizations/MinimumSpanningTreeVisualization'
 import { UnionFindVisualization } from '../visualizations/UnionFindVisualization'
 import { TrieVisualization } from '../visualizations/TrieVisualization'
+import { SegmentTreeVisualization } from '../visualizations/SegmentTreeVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -295,6 +296,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <TrieVisualization />
   }
 
+  if (visualization.type === 'segment-tree') {
+    return <SegmentTreeVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -344,7 +349,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'cycle-detection' ||
     visualization.type === 'minimum-spanning-tree' ||
     visualization.type === 'union-find' ||
-    visualization.type === 'trie'
+    visualization.type === 'trie' ||
+    visualization.type === 'segment-tree'
 
   return (
     <LessonSection id="visualization">
