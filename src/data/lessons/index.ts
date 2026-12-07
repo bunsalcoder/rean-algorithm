@@ -44,6 +44,7 @@ import { trie } from './trie'
 import { fenwickTree } from './fenwick-tree'
 import { segmentTree } from './segment-tree'
 import { lazyPropagation } from './lazy-propagation'
+import { sparseTable } from './sparse-table'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
 
@@ -117,6 +118,7 @@ export const lessons: Lesson[] = [
   fenwickTree,
   segmentTree,
   lazyPropagation,
+  sparseTable,
 ]
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]))

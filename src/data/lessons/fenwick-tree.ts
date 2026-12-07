@@ -321,7 +321,7 @@ console.log(ft.getValues()) // [2, 1, 6, 4, 5, 2, 1, 6]`,
 
   whenNotToUse: [
     'Static arrays with no updates — a plain Prefix Sum array (/learn/prefix-sum) is enough.',
-    'Range minimum / maximum or other non-invertible aggregates — use a Segment Tree (/learn/segment-tree).',
+    'Range minimum / maximum or other non-invertible aggregates — use a Segment Tree (/learn/segment-tree), or a Sparse Table (/learn/sparse-table) when the array is static.',
     'Range additions or assignments — continue to Lazy Propagation (/learn/lazy-propagation).',
     'Tiny inputs where a linear scan is clearer and fast enough.',
   ],

@@ -24,6 +24,7 @@ export type DataStructureId =
   | 'fenwick-trees'
   | 'segment-trees'
   | 'lazy-propagation'
+  | 'sparse-tables'
 
 export type DataStructureOperation = {
   name: string
@@ -848,6 +849,54 @@ export const dataStructures: DataStructure[] = [
     hrefLabel: 'Learn Lazy Propagation',
     accent: 'teal',
   },
+  {
+    id: 'sparse-tables',
+    name: 'Sparse Tables',
+    description:
+      'A static range-query table that precomputes power-of-two intervals for O(1) idempotent aggregates such as min, max, and GCD.',
+    organization:
+      'Levels st[k][i] store the aggregate of [i, i + 2^k − 1]. Queries merge two overlapping intervals of length 2^k after a log2 lookup.',
+    useCase: 'Static range minimum / maximum / GCD',
+    useCases: [
+      'Repeated RMQ on a fixed array',
+      'Static range maximum and range GCD',
+      'Teaching idempotent merges and overlapping covers',
+      'Contrasting static O(1) queries with updatable Segment / Fenwick Trees',
+    ],
+    operations: [
+      {
+        name: 'Build',
+        complexity: 'O(n log n)',
+        note: 'Fill each power-of-two level from the previous level',
+      },
+      {
+        name: 'Min / max / GCD query',
+        complexity: 'O(1)',
+        note: 'Two overlapping intervals of length 2^k',
+      },
+      {
+        name: 'Point / range update',
+        complexity: 'Rebuild',
+        note: 'Structure is static — changing values requires a full rebuild',
+      },
+    ],
+    advantages: [
+      'True O(1) queries for supported idempotent merges',
+      'Simple recurrence and clear power-of-two visualization',
+      'Same shape supports min, max, and GCD',
+    ],
+    limitations: [
+      'No efficient updates — rebuild after any change',
+      'Standard overlapping query does not support range sum',
+      'Uses O(n log n) memory versus O(n) for Segment / Fenwick Trees',
+    ],
+    complexityNote:
+      'Build is O(n log n). Inclusive min / max / GCD queries are O(1) via overlapping intervals. Space is O(n log n). Prefer Segment Trees or Fenwick Trees when updates matter; prefer Prefix Sum for static range sums.',
+    availability: 'available',
+    href: '/learn/sparse-table',
+    hrefLabel: 'Learn Sparse Tables',
+    accent: 'teal',
+  },
 ]
 
 export const structureScenarios: StructureScenario[] = [
@@ -987,6 +1036,14 @@ export const structureScenarios: StructureScenario[] = [
     rationale:
       'Pending tags on fully covered nodes keep range addition and assignment at O(log n) without visiting every leaf.',
   },
+  {
+    id: 'static-rmq',
+    need: 'Need static range minimum / maximum / GCD in O(1)',
+    structureId: 'sparse-tables',
+    structureName: 'Sparse Tables',
+    rationale:
+      'Power-of-two preprocessing answers idempotent range queries with two overlapping intervals after O(n log n) build — ideal when the array never changes.',
+  },
 ]
 
 export const dataStructureLearningPath: DataStructureLearningStep[] = [
@@ -1034,7 +1091,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'trees-heaps',
     title: 'Trees, Heaps, and Priority Queues',
     description:
-      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, and Lazy Propagation for range updates.',
+      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, Lazy Propagation for range updates, and Sparse Table for static O(1) idempotent queries.',
     availability: 'available',
     href: '/learn/binary-search-tree',
   },
@@ -1050,7 +1107,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'specialized',
     title: 'Specialized Structures such as Tries',
     description:
-      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates.',
+      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1).',
     availability: 'available',
     href: '/learn/trie',
   },

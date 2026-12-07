@@ -392,7 +392,7 @@ console.log(st.query(1, 4)) // 29`,
   whenNotToUse: [
     'Only static range sums are needed — Prefix Sum answers those in O(1) after O(n) prep (see /learn/prefix-sum).',
     'You only ever update and never query ranges — a plain array assignment is O(1).',
-    'You need only static RMQ and can afford O(n log n) prep — a sparse table may be simpler.',
+    'You need only static RMQ and can afford O(n log n) prep — a Sparse Table may be simpler (/learn/sparse-table).',
     'Memory is extremely tight and a Fenwick (Binary Indexed) Tree covers the needed sum operations — see /learn/fenwick-tree.',
     'The workload is a single trivial scan — building a tree adds unnecessary complexity.',
     'You need range (not point) updates — continue to Lazy Propagation (/learn/lazy-propagation).',
