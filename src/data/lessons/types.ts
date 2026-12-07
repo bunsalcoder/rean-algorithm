@@ -56,6 +56,7 @@ export type LessonVisualizationType =
   | 'union-find'
   | 'trie'
   | 'segment-tree'
+  | 'lazy-propagation'
 
 export type LessonVisualization = {
   title: string

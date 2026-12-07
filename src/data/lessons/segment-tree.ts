@@ -395,6 +395,7 @@ console.log(st.query(1, 4)) // 29`,
     'You need only static RMQ and can afford O(n log n) prep — a sparse table may be simpler.',
     'Memory is extremely tight and a Fenwick (Binary Indexed) Tree covers the needed operations.',
     'The workload is a single trivial scan — building a tree adds unnecessary complexity.',
+    'You need range (not point) updates — continue to Lazy Propagation (/learn/lazy-propagation).',
   ],
 
   keyTakeaways: [
@@ -405,6 +406,7 @@ console.log(st.query(1, 4)) // 29`,
     'Build O(n), query/update O(log n), space O(n).',
     'Naive arrays win on single assignments but lose on repeated range queries.',
     'Indices are zero-based; ranges in this lesson are inclusive on both ends.',
+    'Need range updates (add/assign) instead of point updates? Continue to Lazy Propagation (/learn/lazy-propagation).',
   ],
 
   thinkingGuide: {
@@ -492,8 +494,8 @@ console.log(st.query(1, 4)) // 29`,
   },
 
   nextLesson: {
-    title: 'Trie (Prefix Tree)',
-    href: '/learn/trie',
+    title: 'Lazy Propagation',
+    href: '/learn/lazy-propagation',
   },
 
   categoryHref: '/data-structures',
