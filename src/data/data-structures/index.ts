@@ -22,6 +22,7 @@ export type DataStructureId =
   | 'union-find'
   | 'tries'
   | 'segment-trees'
+  | 'lazy-propagation'
 
 export type DataStructureOperation = {
   name: string
@@ -736,12 +737,66 @@ export const dataStructures: DataStructure[] = [
       'More complex than Prefix Sum for static range sums',
       'Uses O(n) extra memory (often ~4n array slots)',
       'Overkill when you only need a single scan or static RMQ',
+      'Plain point-update trees make range updates O(n) without Lazy Propagation',
     ],
     complexityNote:
-      'Build is O(n). Inclusive range queries and point updates are O(log n). Space is O(n). Naive arrays assign in O(1) but scan ranges in O(n).',
+      'Build is O(n). Inclusive range queries and point updates are O(log n). Space is O(n). Naive arrays assign in O(1) but scan ranges in O(n). Continue to Lazy Propagation for O(log n) range updates.',
     availability: 'available',
     href: '/learn/segment-tree',
     hrefLabel: 'Learn Segment Trees',
+    accent: 'teal',
+  },
+  {
+    id: 'lazy-propagation',
+    name: 'Lazy Propagation',
+    description:
+      'An advanced Segment Tree technique that stores pending range updates on internal nodes so range addition and assignment stay O(log n).',
+    organization:
+      'Same interval tree as a Segment Tree, plus a typed lazy tag (none / add / assign) on each node. Fully covered nodes apply immediately and defer children until push.',
+    useCase: 'Range updates with range queries',
+    useCases: [
+      'Range addition mixed with range sum queries',
+      'Range assignment (set all values in an interval)',
+      'Overlapping updates that must compose in order',
+      'Teaching apply / push / pull deferred-update patterns',
+    ],
+    operations: [
+      {
+        name: 'Build',
+        complexity: 'O(n)',
+        note: 'Same construction as a Segment Tree; lazy tags start as none',
+      },
+      {
+        name: 'Range addition',
+        complexity: 'O(log n)',
+        note: 'Fully covered nodes: sum += delta × length + pending add tag',
+      },
+      {
+        name: 'Range assignment',
+        complexity: 'O(log n)',
+        note: 'Replace aggregate and store assign tag (clears prior adds)',
+      },
+      {
+        name: 'Range query',
+        complexity: 'O(log n)',
+        note: 'Push pending tags before partial child descent',
+      },
+    ],
+    advantages: [
+      'Keeps range updates at O(log n) instead of touching every leaf',
+      'Typed lazy tags compose add and assign safely without sentinels',
+      'Same tree shape supports sum, min, and max aggregates',
+    ],
+    limitations: [
+      'Requires understanding Segment Trees first',
+      'More moving parts than point-update trees (apply / push / pull)',
+      'Overkill when you only need point updates or static ranges',
+    ],
+    complexityNote:
+      'Build O(n). Range add, range assign, and range sum/min/max are O(log n) because fully covered intervals stop recursion. Space remains O(n).',
+    availability: 'available',
+    href: '/learn/lazy-propagation',
+    hrefLabel: 'Learn Lazy Propagation',
     accent: 'teal',
   },
 ]
@@ -867,6 +922,14 @@ export const structureScenarios: StructureScenario[] = [
     rationale:
       'Interval nodes answer sum/min/max over ranges in O(log n) while point updates refresh only one root-to-leaf path.',
   },
+  {
+    id: 'range-range-updates',
+    need: 'Need range updates (add/assign) with range queries',
+    structureId: 'lazy-propagation',
+    structureName: 'Lazy Propagation',
+    rationale:
+      'Pending tags on fully covered nodes keep range addition and assignment at O(log n) without visiting every leaf.',
+  },
 ]
 
 export const dataStructureLearningPath: DataStructureLearningStep[] = [
@@ -914,7 +977,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'trees-heaps',
     title: 'Trees, Heaps, and Priority Queues',
     description:
-      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, and Segment Tree for range queries with updates.',
+      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Segment Tree for range queries with point updates, and Lazy Propagation for range updates.',
     availability: 'available',
     href: '/learn/binary-search-tree',
   },
@@ -930,7 +993,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'specialized',
     title: 'Specialized Structures such as Tries',
     description:
-      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Segment Trees cover range queries with updates.',
+      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Segment Trees cover range queries with point updates; Lazy Propagation extends them to range updates.',
     availability: 'available',
     href: '/learn/trie',
   },

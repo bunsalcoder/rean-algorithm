@@ -42,6 +42,7 @@ import { minimumSpanningTree } from './minimum-spanning-tree'
 import { unionFind } from './union-find'
 import { trie } from './trie'
 import { segmentTree } from './segment-tree'
+import { lazyPropagation } from './lazy-propagation'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
 
@@ -113,6 +114,7 @@ export const lessons: Lesson[] = [
   unionFind,
   trie,
   segmentTree,
+  lazyPropagation,
 ]
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]))

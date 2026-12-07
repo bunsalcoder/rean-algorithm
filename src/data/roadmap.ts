@@ -182,6 +182,7 @@ export const roadmapStages: RoadmapStage[] = [
       'Heap',
       'Trie',
       'Segment Tree',
+      'Lazy Propagation',
     ],
     icon: 'trees',
     href: '/roadmap/trees',

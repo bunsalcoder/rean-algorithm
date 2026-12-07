@@ -17,6 +17,7 @@ import { MinimumSpanningTreeVisualization } from '../visualizations/MinimumSpann
 import { UnionFindVisualization } from '../visualizations/UnionFindVisualization'
 import { TrieVisualization } from '../visualizations/TrieVisualization'
 import { SegmentTreeVisualization } from '../visualizations/SegmentTreeVisualization'
+import { LazyPropagationVisualization } from '../visualizations/LazyPropagationVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -300,6 +301,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <SegmentTreeVisualization />
   }
 
+  if (visualization.type === 'lazy-propagation') {
+    return <LazyPropagationVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -350,7 +355,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'minimum-spanning-tree' ||
     visualization.type === 'union-find' ||
     visualization.type === 'trie' ||
-    visualization.type === 'segment-tree'
+    visualization.type === 'segment-tree' ||
+    visualization.type === 'lazy-propagation'
 
   return (
     <LessonSection id="visualization">

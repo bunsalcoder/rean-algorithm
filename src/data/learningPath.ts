@@ -89,6 +89,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'union-find',
   'trie',
   'segment-tree',
+  'lazy-propagation',
 ] as const
 
 /**
@@ -376,6 +377,12 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Heaps introduce array-backed binary trees; Segment Trees use a similar layout over intervals instead of priorities.',
   },
+  {
+    lessonSlug: 'lazy-propagation',
+    prerequisiteSlug: 'segment-tree',
+    reason:
+      'Lazy Propagation extends Segment Trees with deferred range updates — learn point-update trees first.',
+  },
 ] as const
 
 /**
@@ -486,6 +493,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'priority-queue',
       'trie',
       'segment-tree',
+      'lazy-propagation',
     ],
     practiceSlugs: [],
     hubHref: '/data-structures',
