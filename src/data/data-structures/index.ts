@@ -21,6 +21,7 @@ export type DataStructureId =
   | 'graphs'
   | 'union-find'
   | 'tries'
+  | 'fenwick-trees'
   | 'segment-trees'
   | 'lazy-propagation'
 
@@ -699,6 +700,54 @@ export const dataStructures: DataStructure[] = [
     accent: 'blue',
   },
   {
+    id: 'fenwick-trees',
+    name: 'Fenwick Trees',
+    description:
+      'A Binary Indexed Tree that stores partial sums for fast prefix queries and point updates using lowbit navigation.',
+    organization:
+      'One-based BIT array where position i stores the sum of [i − lowbit(i) + 1, i]. Public APIs stay zero-based.',
+    useCase: 'Dynamic prefix and range sums',
+    useCases: [
+      'Prefix sums and cumulative frequency tables with updates',
+      'Inclusive range sums via two prefixes',
+      'Inversion counting after coordinate compression',
+      'Teaching binary index manipulation with lowbit',
+    ],
+    operations: [
+      {
+        name: 'Build',
+        complexity: 'O(n)',
+        note: 'Linear seed + parent propagation with lowbit',
+      },
+      {
+        name: 'Prefix / range sum',
+        complexity: 'O(log n)',
+        note: 'Walk i −= lowbit(i); range = two prefixes',
+      },
+      {
+        name: 'Point update / set',
+        complexity: 'O(log n)',
+        note: 'Walk i += lowbit(i) adding a delta',
+      },
+    ],
+    advantages: [
+      'Simpler than a Segment Tree for sum-only workloads',
+      'O(n) space with a compact BIT array',
+      'Natural fit for frequencies and inversion counting',
+    ],
+    limitations: [
+      'Classic form does not support range min/max cleanly',
+      'Lazy range updates are not standard — use Segment Trees',
+      'Overkill when the array is static (plain Prefix Sum is enough)',
+    ],
+    complexityNote:
+      'Build is O(n) with linear construction. Prefix sums, range sums, and point updates are O(log n). Space is O(n). Prefer Segment Trees for general aggregates and Lazy Propagation for range updates.',
+    availability: 'available',
+    href: '/learn/fenwick-tree',
+    hrefLabel: 'Learn Fenwick Trees',
+    accent: 'teal',
+  },
+  {
     id: 'segment-trees',
     name: 'Segment Trees',
     description:
@@ -915,6 +964,14 @@ export const structureScenarios: StructureScenario[] = [
       'Disjoint sets answer connectivity after a stream of unions in nearly constant amortized time.',
   },
   {
+    id: 'dynamic-prefix-sums',
+    need: 'Need prefix / range sums with point updates',
+    structureId: 'fenwick-trees',
+    structureName: 'Fenwick Trees',
+    rationale:
+      'Binary Indexed Trees answer prefix and range sums in O(log n) after point updates using lowbit walks — ideal for frequency tables.',
+  },
+  {
     id: 'range-updates',
     need: 'Need range queries with point updates',
     structureId: 'segment-trees',
@@ -977,7 +1034,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'trees-heaps',
     title: 'Trees, Heaps, and Priority Queues',
     description:
-      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Segment Tree for range queries with point updates, and Lazy Propagation for range updates.',
+      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, and Lazy Propagation for range updates.',
     availability: 'available',
     href: '/learn/binary-search-tree',
   },
@@ -993,7 +1050,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'specialized',
     title: 'Specialized Structures such as Tries',
     description:
-      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Segment Trees cover range queries with point updates; Lazy Propagation extends them to range updates.',
+      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates.',
     availability: 'available',
     href: '/learn/trie',
   },

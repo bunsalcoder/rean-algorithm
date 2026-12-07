@@ -193,7 +193,8 @@ describe('learning path content integrity', () => {
       'union-find',
     )
     expect(getNextLessonInOrder('union-find')?.slug).toBe('trie')
-    expect(getNextLessonInOrder('trie')?.slug).toBe('segment-tree')
+    expect(getNextLessonInOrder('trie')?.slug).toBe('fenwick-tree')
+    expect(getNextLessonInOrder('fenwick-tree')?.slug).toBe('segment-tree')
     expect(getNextLessonInOrder('segment-tree')?.slug).toBe('lazy-propagation')
     expect(getNextLessonInOrder('lazy-propagation')).toBeUndefined()
   })
@@ -463,7 +464,10 @@ describe('recommendNextLearningAction', () => {
       '/learn/union-find',
     )
     expect(getNextLessonInOrder('union-find')?.href).toBe('/learn/trie')
-    expect(getNextLessonInOrder('trie')?.href).toBe('/learn/segment-tree')
+    expect(getNextLessonInOrder('trie')?.href).toBe('/learn/fenwick-tree')
+    expect(getNextLessonInOrder('fenwick-tree')?.href).toBe(
+      '/learn/segment-tree',
+    )
     expect(getNextLessonInOrder('segment-tree')?.href).toBe(
       '/learn/lazy-propagation',
     )
@@ -539,7 +543,10 @@ describe('recommendNextLearningAction', () => {
       '/learn/union-find',
     )
     expect(getNextLessonInOrder('union-find')?.href).toBe('/learn/trie')
-    expect(getNextLessonInOrder('trie')?.href).toBe('/learn/segment-tree')
+    expect(getNextLessonInOrder('trie')?.href).toBe('/learn/fenwick-tree')
+    expect(getNextLessonInOrder('fenwick-tree')?.href).toBe(
+      '/learn/segment-tree',
+    )
     expect(getNextLessonInOrder('segment-tree')?.href).toBe(
       '/learn/lazy-propagation',
     )
@@ -578,7 +585,7 @@ describe('recommendNextLearningAction', () => {
       return
     }
     // Trie lists BST as a soft prerequisite, so the recommend tip
-    // prefers a non-blocking review. Lesson order still continues to Segment Tree.
+    // prefers a non-blocking review. Lesson order still continues to Fenwick Tree.
     expect(afterTrie.kind).toBe('review_prerequisite')
     expect(afterTrie.href).toBe('/learn/binary-search-tree')
 
@@ -590,10 +597,14 @@ describe('recommendNextLearningAction', () => {
     if (afterSegmentTree.status !== 'recommend') {
       return
     }
-    // Segment Tree lists Prefix Sum / Heap as soft prerequisites, so the
+    // Segment Tree lists Fenwick / Prefix Sum / Heap as soft prerequisites, so the
     // recommend tip prefers a non-blocking review. Order continues to Lazy Propagation.
     expect(afterSegmentTree.kind).toBe('review_prerequisite')
-    expect(['/learn/prefix-sum', '/learn/heap']).toContain(afterSegmentTree.href)
+    expect([
+      '/learn/fenwick-tree',
+      '/learn/prefix-sum',
+      '/learn/heap',
+    ]).toContain(afterSegmentTree.href)
 
     const atEnd = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),

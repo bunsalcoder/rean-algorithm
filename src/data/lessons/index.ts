@@ -41,6 +41,7 @@ import { cycleDetection } from './cycle-detection'
 import { minimumSpanningTree } from './minimum-spanning-tree'
 import { unionFind } from './union-find'
 import { trie } from './trie'
+import { fenwickTree } from './fenwick-tree'
 import { segmentTree } from './segment-tree'
 import { lazyPropagation } from './lazy-propagation'
 import { validAnagram } from './valid-anagram'
@@ -113,6 +114,7 @@ export const lessons: Lesson[] = [
   minimumSpanningTree,
   unionFind,
   trie,
+  fenwickTree,
   segmentTree,
   lazyPropagation,
 ]

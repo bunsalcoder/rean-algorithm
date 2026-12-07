@@ -88,6 +88,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'minimum-spanning-tree',
   'union-find',
   'trie',
+  'fenwick-tree',
   'segment-tree',
   'lazy-propagation',
 ] as const
@@ -366,6 +367,18 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
       'Hash tables cover exact key lookup; Tries add efficient prefix search for string dictionaries.',
   },
   {
+    lessonSlug: 'fenwick-tree',
+    prerequisiteSlug: 'prefix-sum',
+    reason:
+      'Prefix Sum covers static range sums; Fenwick Trees keep prefix and range sums fast after point updates.',
+  },
+  {
+    lessonSlug: 'segment-tree',
+    prerequisiteSlug: 'fenwick-tree',
+    reason:
+      'Fenwick Trees introduce dynamic range sums; Segment Trees generalize to min/max and richer interval merges.',
+  },
+  {
     lessonSlug: 'segment-tree',
     prerequisiteSlug: 'prefix-sum',
     reason:
@@ -492,6 +505,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'heap',
       'priority-queue',
       'trie',
+      'fenwick-tree',
       'segment-tree',
       'lazy-propagation',
     ],

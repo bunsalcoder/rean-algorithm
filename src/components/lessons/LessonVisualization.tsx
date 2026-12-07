@@ -16,6 +16,7 @@ import { CycleDetectionVisualization } from '../visualizations/CycleDetectionVis
 import { MinimumSpanningTreeVisualization } from '../visualizations/MinimumSpanningTreeVisualization'
 import { UnionFindVisualization } from '../visualizations/UnionFindVisualization'
 import { TrieVisualization } from '../visualizations/TrieVisualization'
+import { FenwickTreeVisualization } from '../visualizations/FenwickTreeVisualization'
 import { SegmentTreeVisualization } from '../visualizations/SegmentTreeVisualization'
 import { LazyPropagationVisualization } from '../visualizations/LazyPropagationVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
@@ -297,6 +298,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <TrieVisualization />
   }
 
+  if (visualization.type === 'fenwick-tree') {
+    return <FenwickTreeVisualization />
+  }
+
   if (visualization.type === 'segment-tree') {
     return <SegmentTreeVisualization />
   }
@@ -355,6 +360,7 @@ export function LessonVisualizationPanel({
     visualization.type === 'minimum-spanning-tree' ||
     visualization.type === 'union-find' ||
     visualization.type === 'trie' ||
+    visualization.type === 'fenwick-tree' ||
     visualization.type === 'segment-tree' ||
     visualization.type === 'lazy-propagation'
 

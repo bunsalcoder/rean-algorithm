@@ -55,6 +55,7 @@ export type LessonVisualizationType =
   | 'minimum-spanning-tree'
   | 'union-find'
   | 'trie'
+  | 'fenwick-tree'
   | 'segment-tree'
   | 'lazy-propagation'
 
