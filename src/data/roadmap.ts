@@ -181,6 +181,7 @@ export const roadmapStages: RoadmapStage[] = [
       'Red-Black Tree',
       'Heap',
       'Trie',
+      'Segment Tree',
     ],
     icon: 'trees',
     href: '/roadmap/trees',

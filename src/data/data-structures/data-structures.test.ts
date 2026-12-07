@@ -51,6 +51,7 @@ describe('data structures catalog', () => {
       'graphs',
       'union-find',
       'tries',
+      'segment-trees',
     ]
 
     expect(dataStructures.map((s) => s.id)).toEqual(expectedIds)
@@ -88,6 +89,7 @@ describe('data structures catalog', () => {
         'red-black-trees',
         'stacks',
         'trees',
+        'segment-trees',
         'tries',
         'union-find',
       ].sort(),
@@ -155,6 +157,10 @@ describe('data structures catalog', () => {
     expect(getLesson('priority-queue')).toBeDefined()
     expect(getLesson('graph')).toBeDefined()
     expect(getLesson('trie')).toBeDefined()
+    expect(getDataStructureById('segment-trees')?.href).toBe(
+      '/learn/segment-tree',
+    )
+    expect(getLesson('segment-tree')).toBeDefined()
     expect(getLesson('heap-sort')).toBeDefined()
     expect(getLesson('singly-linked-list')).toBeDefined()
     expect(getLesson('doubly-linked-list')).toBeDefined()
@@ -188,7 +194,7 @@ describe('data structures catalog', () => {
   })
 
   it('keeps choosing-guide scenarios aligned with catalog ids', () => {
-    expect(structureScenarios.length).toBe(14) // includes union-find + red-black scenarios
+    expect(structureScenarios.length).toBe(15) // includes union-find, red-black, segment-trees
     for (const scenario of structureScenarios) {
       const structure = getDataStructureById(scenario.structureId)
       expect(structure, scenario.id).toBeDefined()
