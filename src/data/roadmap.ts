@@ -181,6 +181,7 @@ export const roadmapStages: RoadmapStage[] = [
       'Red-Black Tree',
       'Heap',
       'Trie',
+      'Fenwick Tree',
       'Segment Tree',
       'Lazy Propagation',
     ],

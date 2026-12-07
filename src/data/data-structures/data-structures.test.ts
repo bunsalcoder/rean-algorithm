@@ -51,6 +51,7 @@ describe('data structures catalog', () => {
       'graphs',
       'union-find',
       'tries',
+      'fenwick-trees',
       'segment-trees',
       'lazy-propagation',
     ]
@@ -90,6 +91,7 @@ describe('data structures catalog', () => {
         'red-black-trees',
         'stacks',
         'trees',
+        'fenwick-trees',
         'lazy-propagation',
         'segment-trees',
         'tries',
@@ -159,6 +161,10 @@ describe('data structures catalog', () => {
     expect(getLesson('priority-queue')).toBeDefined()
     expect(getLesson('graph')).toBeDefined()
     expect(getLesson('trie')).toBeDefined()
+    expect(getDataStructureById('fenwick-trees')?.href).toBe(
+      '/learn/fenwick-tree',
+    )
+    expect(getLesson('fenwick-tree')).toBeDefined()
     expect(getDataStructureById('segment-trees')?.href).toBe(
       '/learn/segment-tree',
     )
@@ -200,7 +206,7 @@ describe('data structures catalog', () => {
   })
 
   it('keeps choosing-guide scenarios aligned with catalog ids', () => {
-    expect(structureScenarios.length).toBe(16) // includes union-find, red-black, segment-trees, lazy-propagation
+    expect(structureScenarios.length).toBe(17) // includes fenwick-trees, segment-trees, lazy-propagation
     for (const scenario of structureScenarios) {
       const structure = getDataStructureById(scenario.structureId)
       expect(structure, scenario.id).toBeDefined()

@@ -620,8 +620,8 @@ console.log(trie.getAllWords())
   },
 
   nextLesson: {
-    title: 'Segment Tree',
-    href: '/learn/segment-tree',
+    title: 'Fenwick Tree',
+    href: '/learn/fenwick-tree',
   },
 
   categoryHref: '/data-structures',
