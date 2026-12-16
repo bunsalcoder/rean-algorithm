@@ -20,6 +20,7 @@ import { FenwickTreeVisualization } from '../visualizations/FenwickTreeVisualiza
 import { SegmentTreeVisualization } from '../visualizations/SegmentTreeVisualization'
 import { LazyPropagationVisualization } from '../visualizations/LazyPropagationVisualization'
 import { SparseTableVisualization } from '../visualizations/SparseTableVisualization'
+import { SqrtDecompositionVisualization } from '../visualizations/SqrtDecompositionVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -315,6 +316,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <SparseTableVisualization />
   }
 
+  if (visualization.type === 'sqrt-decomposition') {
+    return <SqrtDecompositionVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -368,7 +373,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'fenwick-tree' ||
     visualization.type === 'segment-tree' ||
     visualization.type === 'lazy-propagation' ||
-    visualization.type === 'sparse-table'
+    visualization.type === 'sparse-table' ||
+    visualization.type === 'sqrt-decomposition'
 
   return (
     <LessonSection id="visualization">

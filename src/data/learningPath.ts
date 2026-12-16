@@ -92,6 +92,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'segment-tree',
   'lazy-propagation',
   'sparse-table',
+  'sqrt-decomposition',
 ] as const
 
 /**
@@ -409,6 +410,24 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Prefix Sum covers static range sums; Sparse Tables cover static min / max / GCD with power-of-two preprocessing.',
   },
+  {
+    lessonSlug: 'sqrt-decomposition',
+    prerequisiteSlug: 'segment-tree',
+    reason:
+      'Segment Trees show logarithmic range trees; Square Root Decomposition is the simpler O(√n) block alternative for sums and minima.',
+  },
+  {
+    lessonSlug: 'sqrt-decomposition',
+    prerequisiteSlug: 'prefix-sum',
+    reason:
+      'Prefix Sum introduces static range sums; Square Root Decomposition adds blocks and point updates at O(√n).',
+  },
+  {
+    lessonSlug: 'sqrt-decomposition',
+    prerequisiteSlug: 'sparse-table',
+    reason:
+      'Sparse Tables cover static O(1) RMQ; Square Root Decomposition handles updates with block aggregates at O(√n).',
+  },
 ] as const
 
 /**
@@ -522,6 +541,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'segment-tree',
       'lazy-propagation',
       'sparse-table',
+      'sqrt-decomposition',
     ],
     practiceSlugs: [],
     hubHref: '/data-structures',

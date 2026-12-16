@@ -184,6 +184,8 @@ export const roadmapStages: RoadmapStage[] = [
       'Fenwick Tree',
       'Segment Tree',
       'Lazy Propagation',
+      'Sparse Table',
+      'Square Root Decomposition',
     ],
     icon: 'trees',
     href: '/roadmap/trees',

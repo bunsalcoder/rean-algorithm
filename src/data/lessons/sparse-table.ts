@@ -318,8 +318,8 @@ console.log(st.getLevels()) // 4`,
   ],
 
   whenNotToUse: [
-    'The array receives updates — rebuild is required; prefer a Segment Tree (/learn/segment-tree) or Fenwick Tree (/learn/fenwick-tree).',
-    'You need range sums — overlapping intervals double-count; use Prefix Sum, Fenwick, or Segment Tree.',
+    'The array receives updates — rebuild is required; prefer a Segment Tree (/learn/segment-tree), Fenwick Tree (/learn/fenwick-tree), or Square Root Decomposition (/learn/sqrt-decomposition).',
+    'You need range sums — overlapping intervals double-count; use Prefix Sum, Fenwick, Segment Tree, or Square Root Decomposition.',
     'You need range updates — continue to Lazy Propagation (/learn/lazy-propagation).',
     'A single scan or a handful of queries — building the table adds unnecessary work.',
   ],
@@ -424,8 +424,8 @@ console.log(st.getLevels()) // 4`,
   },
 
   nextLesson: {
-    title: 'Segment Tree',
-    href: '/learn/segment-tree',
+    title: 'Square Root Decomposition',
+    href: '/learn/sqrt-decomposition',
   },
 
   categoryHref: '/data-structures',

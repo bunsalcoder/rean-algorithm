@@ -59,6 +59,7 @@ export type LessonVisualizationType =
   | 'segment-tree'
   | 'lazy-propagation'
   | 'sparse-table'
+  | 'sqrt-decomposition'
 
 export type LessonVisualization = {
   title: string

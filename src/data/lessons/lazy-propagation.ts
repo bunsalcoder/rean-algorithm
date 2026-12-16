@@ -502,6 +502,7 @@ console.log(st.rangeSum(2, 5)) // 30`,
   whenNotToUse: [
     'Only point updates — the plain Segment Tree lesson is enough (/learn/segment-tree).',
     'Static arrays with no updates — Prefix Sum or a Sparse Table (/learn/sparse-table) may be simpler.',
+    'Only point updates and O(√n) is fine — Square Root Decomposition is simpler (/learn/sqrt-decomposition).',
     'Single scan problems that never repeat the same range work.',
     'When a Fenwick tree with difference arrays covers your add-only needs with less code.',
   ],

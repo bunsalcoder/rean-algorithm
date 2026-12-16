@@ -25,6 +25,7 @@ export type DataStructureId =
   | 'segment-trees'
   | 'lazy-propagation'
   | 'sparse-tables'
+  | 'sqrt-decomposition'
 
 export type DataStructureOperation = {
   name: string
@@ -897,6 +898,54 @@ export const dataStructures: DataStructure[] = [
     hrefLabel: 'Learn Sparse Tables',
     accent: 'teal',
   },
+  {
+    id: 'sqrt-decomposition',
+    name: 'Square Root Decomposition',
+    description:
+      'A block-based range-query technique that divides an array into segments of size ≈ √n and stores per-block aggregates for efficient sums and minima.',
+    organization:
+      'Contiguous blocks of length B store sum and minimum. Inclusive queries scan leftover elements and combine fully covered block aggregates in O(1) each.',
+    useCase: 'Range sum / min with point updates at O(√n)',
+    useCases: [
+      'Range sum and range minimum with occasional updates',
+      'Teaching the B vs n/B block-size tradeoff',
+      'Problems where O(√n) is acceptable and code should stay simple',
+      'Foundation for Mo’s algorithm and other √n techniques',
+    ],
+    operations: [
+      {
+        name: 'Build',
+        complexity: 'O(n)',
+        note: 'Scan each block once to store sum and minimum',
+      },
+      {
+        name: 'Range sum / min query',
+        complexity: 'O(√n)',
+        note: 'With B ≈ √n: leftover scans plus full-block lookups',
+      },
+      {
+        name: 'Point update',
+        complexity: 'O(√n)',
+        note: 'Sum via delta in O(1); minimum rescans the affected block',
+      },
+    ],
+    advantages: [
+      'Relatively simple arrays — no tree navigation required',
+      'Supports both sum and minimum with the same block layout',
+      'Custom block sizes make the √n tradeoff interactive',
+    ],
+    limitations: [
+      'Asymptotically slower than Fenwick / Segment Trees (O(√n) vs O(log n))',
+      'Minimum updates require a block rescan',
+      'Not ideal when static O(1) RMQ is available via Sparse Table',
+    ],
+    complexityNote:
+      'Build is O(n). With B ≈ √n, inclusive range queries are O(√n). Point updates are O(1) for sum with a delta and O(B) when refreshing a block minimum. Space is O(n). Prefer Fenwick or Segment Trees for tighter bounds; prefer Sparse Tables for static O(1) idempotent RMQ.',
+    availability: 'available',
+    href: '/learn/sqrt-decomposition',
+    hrefLabel: 'Learn Square Root Decomposition',
+    accent: 'teal',
+  },
 ]
 
 export const structureScenarios: StructureScenario[] = [
@@ -1044,6 +1093,14 @@ export const structureScenarios: StructureScenario[] = [
     rationale:
       'Power-of-two preprocessing answers idempotent range queries with two overlapping intervals after O(n log n) build — ideal when the array never changes.',
   },
+  {
+    id: 'sqrt-range-queries',
+    need: 'Need simple O(√n) range sums / minima with point updates',
+    structureId: 'sqrt-decomposition',
+    structureName: 'Square Root Decomposition',
+    rationale:
+      'Block aggregates answer inclusive range queries in about O(√n) and keep point updates local — a practical middle ground when Segment Trees feel heavy.',
+  },
 ]
 
 export const dataStructureLearningPath: DataStructureLearningStep[] = [
@@ -1091,7 +1148,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'trees-heaps',
     title: 'Trees, Heaps, and Priority Queues',
     description:
-      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, Lazy Propagation for range updates, and Sparse Table for static O(1) idempotent queries.',
+      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, Lazy Propagation for range updates, Sparse Table for static O(1) idempotent queries, and Square Root Decomposition for simple O(√n) block-based range work.',
     availability: 'available',
     href: '/learn/binary-search-tree',
   },
@@ -1107,7 +1164,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'specialized',
     title: 'Specialized Structures such as Tries',
     description:
-      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1).',
+      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1); Square Root Decomposition offers simple O(√n) block queries with updates.',
     availability: 'available',
     href: '/learn/trie',
   },
