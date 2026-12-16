@@ -46,6 +46,7 @@ import { segmentTree } from './segment-tree'
 import { lazyPropagation } from './lazy-propagation'
 import { sparseTable } from './sparse-table'
 import { sqrtDecomposition } from './sqrt-decomposition'
+import { mosAlgorithm } from './mos-algorithm'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
 
@@ -121,6 +122,7 @@ export const lessons: Lesson[] = [
   lazyPropagation,
   sparseTable,
   sqrtDecomposition,
+  mosAlgorithm,
 ]
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]))

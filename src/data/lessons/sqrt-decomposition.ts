@@ -475,8 +475,8 @@ console.log(sd.rangeSum(2, 9)) // 48`,
   },
 
   nextLesson: {
-    title: 'Segment Tree',
-    href: '/learn/segment-tree',
+    title: "Mo's Algorithm",
+    href: '/learn/mos-algorithm',
   },
 
   categoryHref: '/data-structures',
