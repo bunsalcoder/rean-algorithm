@@ -61,6 +61,7 @@ export type LessonVisualizationType =
   | 'sparse-table'
   | 'sqrt-decomposition'
   | 'mos-algorithm'
+  | 'coordinate-compression'
 
 export type LessonVisualization = {
   title: string

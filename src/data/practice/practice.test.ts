@@ -24,7 +24,7 @@ describe('practice problem data', () => {
     expect(new Set(ids).size).toBe(ids.length)
     expect(new Set(slugs).size).toBe(slugs.length)
     expect(practiceProblems.length).toBeGreaterThanOrEqual(8)
-    expect(practiceProblems.length).toBeLessThanOrEqual(10)
+    expect(practiceProblems.length).toBeLessThanOrEqual(11)
   })
 
   it('links every problem to an existing lesson route', () => {

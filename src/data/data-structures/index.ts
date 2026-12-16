@@ -27,6 +27,7 @@ export type DataStructureId =
   | 'sparse-tables'
   | 'sqrt-decomposition'
   | 'mos-algorithm'
+  | 'coordinate-compression'
 
 export type DataStructureOperation = {
   name: string
@@ -990,6 +991,54 @@ export const dataStructures: DataStructure[] = [
     hrefLabel: "Learn Mo's Algorithm",
     accent: 'teal',
   },
+  {
+    id: 'coordinate-compression',
+    name: 'Coordinate Compression',
+    description:
+      'A ranking technique that maps large or sparse values to compact integer indices while preserving order and duplicate equality.',
+    organization:
+      'Collect coordinates offline, sort ascending, drop duplicates, assign zero-based ranks, and rewrite the original array via a Map (with sortedUnique for reverse mapping).',
+    useCase: 'Shrink value universes for trees and frequency tables',
+    useCases: [
+      'Indexing Fenwick / Segment Trees when values are up to 10^9',
+      'Inversion counting and “count smaller to the right” after ranking',
+      'Offline frequency and range problems on sparse coordinates',
+      'Teaching lowerBound / upperBound versus exact Map lookup',
+    ],
+    operations: [
+      {
+        name: 'Compress',
+        complexity: 'O(n log n)',
+        note: 'Sort + unique + Map rewrite; dominated by sorting',
+      },
+      {
+        name: 'Exact lookup',
+        complexity: 'O(1) avg',
+        note: 'Map from value to rank; binary search alternative O(log n)',
+      },
+      {
+        name: 'Lower / upper bound',
+        complexity: 'O(log n)',
+        note: 'First ≥ target / first > target on sorted unique values',
+      },
+    ],
+    advantages: [
+      'Turns size-max-value structures into size-distinct-count structures',
+      'Preserves order and duplicate equality for ranking-based algorithms',
+      'Pairs naturally with Fenwick Trees, Segment Trees, and offline queries',
+    ],
+    limitations: [
+      'Does not preserve numerical distances between values',
+      'Ordinary offline compression needs the full coordinate set in advance',
+      'Unseen values may require rebuilding the ranking',
+    ],
+    complexityNote:
+      'Total compression is O(n log n) from sorting. Deduping and Map construction are O(n) after sorting. Exact Map lookup is O(1) average; binary search is O(log n). Space is O(n). Prefer this when the distinct count is far smaller than the value universe.',
+    availability: 'available',
+    href: '/learn/coordinate-compression',
+    hrefLabel: 'Learn Coordinate Compression',
+    accent: 'violet',
+  },
 ]
 
 export const structureScenarios: StructureScenario[] = [
@@ -1153,6 +1202,14 @@ export const structureScenarios: StructureScenario[] = [
     rationale:
       'Sorting queries by block order and moving pointers incrementally answers q static queries in about O((n+q)√n) when add/remove is cheap.',
   },
+  {
+    id: 'sparse-value-ranks',
+    need: 'Need compact ranks for large or sparse coordinates',
+    structureId: 'coordinate-compression',
+    structureName: 'Coordinate Compression',
+    rationale:
+      'Sorting unique values and assigning dense indices shrinks Fenwick / Segment Tree universes from max-value size down to distinct-count size.',
+  },
 ]
 
 export const dataStructureLearningPath: DataStructureLearningStep[] = [
@@ -1200,7 +1257,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'trees-heaps',
     title: 'Trees, Heaps, and Priority Queues',
     description:
-      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, Lazy Propagation for range updates, Sparse Table for static O(1) idempotent queries, and Square Root Decomposition for simple O(√n) block-based range work.',
+      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, Lazy Propagation for range updates, Sparse Table for static O(1) idempotent queries, Square Root Decomposition for simple O(√n) block-based range work, Mo’s Algorithm for offline queries, and Coordinate Compression for ranking sparse values.',
     availability: 'available',
     href: '/learn/binary-search-tree',
   },
@@ -1216,7 +1273,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'specialized',
     title: 'Specialized Structures such as Tries',
     description:
-      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1); Square Root Decomposition offers simple O(√n) block queries with updates; Mo’s Algorithm reorders offline queries with the same √n block idea.',
+      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1); Square Root Decomposition offers simple O(√n) block queries with updates; Mo’s Algorithm reorders offline queries with the same √n block idea; Coordinate Compression ranks sparse values for those structures.',
     availability: 'available',
     href: '/learn/trie',
   },
