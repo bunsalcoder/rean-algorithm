@@ -197,7 +197,8 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('fenwick-tree')?.slug).toBe('segment-tree')
     expect(getNextLessonInOrder('segment-tree')?.slug).toBe('lazy-propagation')
     expect(getNextLessonInOrder('lazy-propagation')?.slug).toBe('sparse-table')
-    expect(getNextLessonInOrder('sparse-table')).toBeUndefined()
+    expect(getNextLessonInOrder('sparse-table')?.slug).toBe('sqrt-decomposition')
+    expect(getNextLessonInOrder('sqrt-decomposition')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -475,6 +476,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('lazy-propagation')?.href).toBe(
       '/learn/sparse-table',
     )
+    expect(getNextLessonInOrder('sparse-table')?.href).toBe(
+      '/learn/sqrt-decomposition',
+    )
 
     const afterAvl = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -557,6 +561,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('lazy-propagation')?.href).toBe(
       '/learn/sparse-table',
     )
+    expect(getNextLessonInOrder('sparse-table')?.href).toBe(
+      '/learn/sqrt-decomposition',
+    )
 
     const afterGraph = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -626,18 +633,37 @@ describe('recommendNextLearningAction', () => {
     expect(afterLazy.kind).toBe('review_prerequisite')
     expect(afterLazy.href).toBe('/learn/segment-tree')
 
-    const atEnd = recommendNextLearningAction({
+    const afterSparse = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'sparse-table',
+    })
+    expect(afterSparse.status).toBe('recommend')
+    if (afterSparse.status !== 'recommend') {
+      return
+    }
+    // Sparse Table lists Segment Tree / Prefix Sum as soft prerequisites, so the
+    // recommend tip prefers a non-blocking review. Order continues to √decomp.
+    expect(afterSparse.kind).toBe('review_prerequisite')
+    expect(['/learn/segment-tree', '/learn/prefix-sum']).toContain(
+      afterSparse.href,
+    )
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'sqrt-decomposition',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Sparse Table lists Segment Tree / Prefix Sum as soft prerequisites, so the
-    // end-of-order action prefers a non-blocking review tip.
+    // Square Root Decomposition lists Segment Tree / Prefix Sum / Sparse Table
+    // as soft prerequisites, so the end-of-order action prefers a review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
-    expect(['/learn/segment-tree', '/learn/prefix-sum']).toContain(atEnd.href)
+    expect([
+      '/learn/segment-tree',
+      '/learn/prefix-sum',
+      '/learn/sparse-table',
+    ]).toContain(atEnd.href)
   })
 
   it('treats prerequisites as review guidance when their practice is incomplete', () => {
