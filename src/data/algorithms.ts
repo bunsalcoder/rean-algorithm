@@ -147,6 +147,17 @@ export const algorithms: AlgorithmItem[] = [
     status: 'available',
   },
   {
+    id: 'inversion-count',
+    title: 'Counting Inversions',
+    description:
+      'Count out-of-order pairs with brute force, Merge Sort, or Fenwick Tree + compression.',
+    href: '/learn/inversion-count',
+    lessonSlug: 'inversion-count',
+    categoryId: 'sorting',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
+  {
     id: 'quick-sort',
     title: 'Quick Sort',
     description:

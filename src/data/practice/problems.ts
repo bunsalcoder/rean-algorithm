@@ -1296,4 +1296,207 @@ function upperBound(sortedValues: readonly number[], target: number): number {
       'segment-tree',
     ],
   },
+  {
+    id: 'practice-count-inversions',
+    slug: 'count-inversions',
+    title: 'Count Inversions',
+    difficulty: 'Intermediate',
+    category: 'Data Structures',
+    description:
+      'Given an array of integers, count the number of inversions: pairs of indices (i, j) with i < j and arr[i] > arr[j]. Equal values are not inversions. You may use brute force for tiny inputs, or Merge Sort / Fenwick Tree + coordinate compression for O(n log n). Do not mutate the input.',
+    examples: [
+      {
+        input: 'arr = [3, 1, 2]',
+        output: '2',
+        explanation: 'Inversions: (3,1) and (3,2).',
+      },
+      {
+        input: 'arr = [2, 4, 1, 3, 5]',
+        output: '3',
+        explanation: 'Inversions: (2,1), (4,1), (4,3).',
+      },
+      {
+        input: 'arr = [5, 4, 3, 2, 1]',
+        output: '10',
+        explanation: 'Reverse-sorted: every pair is an inversion (n(n−1)/2).',
+      },
+      {
+        input: 'arr = [1, 2, 3, 4, 5]',
+        output: '0',
+        explanation: 'Already sorted — no inversions.',
+      },
+      {
+        input: 'Why do duplicate values not form inversions?',
+        output:
+          'An inversion requires arr[i] > arr[j] (strictly greater). Equals fail that test.',
+        explanation:
+          'Merge Sort uses ≤ when taking from the left; Fenwick queries strictly smaller ranks.',
+      },
+      {
+        input:
+          'During a Merge Sort merge of left [2, 4] and right [1] (mid = 1, leftPointer = 0), what contribution is added when taking 1 from the right?',
+        output: '2',
+        explanation:
+          'mid − leftPointer + 1 = 1 − 0 + 1 = 2. One comparison represents two inversions: (2,1) and (4,1).',
+      },
+      {
+        input:
+          'For Fenwick ranks, which prefix query counts strictly smaller already-seen values for rank r (r > 0)?',
+        output: 'prefixSum(r - 1)',
+        explanation:
+          'Querying up to r − 1 excludes the current rank, so equals do not contribute.',
+      },
+      {
+        input: 'Why does processing right to left make Fenwick inversion counting easier?',
+        output:
+          'Elements already in the tree sit to the right of the current index, so “smaller already seen” means “smaller with a larger index” — an inversion.',
+        explanation:
+          'Left-to-right needs a different query (count larger on the left) and is easier to get wrong.',
+      },
+    ],
+    constraints: [
+      '0 ≤ arr.length ≤ 10^5 for the O(n log n) methods',
+      'Values are safe integers when using JavaScript number',
+      'Do not mutate the input array',
+      'Equal values must not contribute to the inversion count',
+    ],
+    hints: [
+      'Brute force: nested loops with i < j and arr[i] > arr[j].',
+      'Merge Sort: when taking from the right, add mid − leftPointer + 1.',
+      'Fenwick: compress → walk right to left → query strictly smaller → update.',
+      'Cross-check all three approaches on small arrays.',
+    ],
+    approach: [
+      'Start from the definition: count pairs that are out of sorted order.',
+      'For O(n log n), either extend Merge Sort’s merge or maintain a Fenwick frequency tree over ranks.',
+      'Keep merges stable (≤) and Fenwick queries strictly smaller so duplicates never count.',
+      'Work on copies / immutable snapshots so the original input is unchanged.',
+    ],
+    complexity: {
+      time: 'O(n log n) optimized · O(n²) brute force',
+      space: 'O(n) optimized · O(1) brute force',
+      notes: [
+        'Compression for Fenwick is O(n log n). Each query/update is O(log n).',
+      ],
+    },
+    solutions: {
+      python: `def count_inversions(arr):
+    def merge_and_count(a, buf, lo, mid, hi):
+        left, right, write, inv = lo, mid + 1, lo, 0
+        while left <= mid and right <= hi:
+            if a[left] <= a[right]:
+                buf[write] = a[left]
+                left += 1
+            else:
+                inv += mid - left + 1
+                buf[write] = a[right]
+                right += 1
+            write += 1
+        while left <= mid:
+            buf[write] = a[left]
+            left += 1
+            write += 1
+        while right <= hi:
+            buf[write] = a[right]
+            right += 1
+            write += 1
+        for i in range(lo, hi + 1):
+            a[i] = buf[i]
+        return inv
+
+    def sort_and_count(a, buf, lo, hi):
+        if lo >= hi:
+            return 0
+        mid = (lo + hi) // 2
+        return (
+            sort_and_count(a, buf, lo, mid)
+            + sort_and_count(a, buf, mid + 1, hi)
+            + merge_and_count(a, buf, lo, mid, hi)
+        )
+
+    working = list(arr)
+    buf = [0] * len(arr)
+    if not working:
+        return 0
+    return sort_and_count(working, buf, 0, len(working) - 1)`,
+      javascript: `function countInversions(arr) {
+  const working = [...arr];
+  const buffer = new Array(arr.length);
+
+  function mergeAndCount(lo, mid, hi) {
+    let left = lo, right = mid + 1, write = lo, inv = 0;
+    while (left <= mid && right <= hi) {
+      if (working[left] <= working[right]) {
+        buffer[write++] = working[left++];
+      } else {
+        inv += mid - left + 1;
+        buffer[write++] = working[right++];
+      }
+    }
+    while (left <= mid) buffer[write++] = working[left++];
+    while (right <= hi) buffer[write++] = working[right++];
+    for (let i = lo; i <= hi; i++) working[i] = buffer[i];
+    return inv;
+  }
+
+  function sortAndCount(lo, hi) {
+    if (lo >= hi) return 0;
+    const mid = (lo + hi) >> 1;
+    return (
+      sortAndCount(lo, mid) +
+      sortAndCount(mid + 1, hi) +
+      mergeAndCount(lo, mid, hi)
+    );
+  }
+
+  if (working.length === 0) return 0;
+  return sortAndCount(0, working.length - 1);
+}`,
+      typescript: `function countInversions(arr: readonly number[]): number {
+  const working = [...arr]
+  const buffer = new Array<number>(arr.length)
+
+  function mergeAndCount(lo: number, mid: number, hi: number): number {
+    let left = lo
+    let right = mid + 1
+    let write = lo
+    let inv = 0
+    while (left <= mid && right <= hi) {
+      if (working[left]! <= working[right]!) {
+        buffer[write++] = working[left++]!
+      } else {
+        inv += mid - left + 1
+        buffer[write++] = working[right++]!
+      }
+    }
+    while (left <= mid) buffer[write++] = working[left++]!
+    while (right <= hi) buffer[write++] = working[right++]!
+    for (let i = lo; i <= hi; i += 1) working[i] = buffer[i]!
+    return inv
+  }
+
+  function sortAndCount(lo: number, hi: number): number {
+    if (lo >= hi) return 0
+    const mid = (lo + hi) >> 1
+    return (
+      sortAndCount(lo, mid) +
+      sortAndCount(mid + 1, hi) +
+      mergeAndCount(lo, mid, hi)
+    )
+  }
+
+  if (working.length === 0) return 0
+  return sortAndCount(0, working.length - 1)
+}`,
+    },
+    relatedLessonSlug: 'inversion-count',
+    relatedLessonHref: '/learn/inversion-count',
+    tags: [
+      'inversion-count',
+      'merge-sort',
+      'fenwick-tree',
+      'coordinate-compression',
+      'divide-and-conquer',
+    ],
+  },
 ]

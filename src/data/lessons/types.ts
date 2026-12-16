@@ -62,6 +62,7 @@ export type LessonVisualizationType =
   | 'sqrt-decomposition'
   | 'mos-algorithm'
   | 'coordinate-compression'
+  | 'inversion-count'
 
 export type LessonVisualization = {
   title: string

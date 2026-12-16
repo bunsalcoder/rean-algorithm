@@ -58,6 +58,7 @@ describe('data structures catalog', () => {
       'sqrt-decomposition',
       'mos-algorithm',
       'coordinate-compression',
+      'inversion-count',
     ]
 
     expect(dataStructures.map((s) => s.id)).toEqual(expectedIds)
@@ -102,6 +103,7 @@ describe('data structures catalog', () => {
         'sqrt-decomposition',
         'mos-algorithm',
         'coordinate-compression',
+        'inversion-count',
         'tries',
         'union-find',
       ].sort(),
@@ -197,6 +199,10 @@ describe('data structures catalog', () => {
       '/learn/coordinate-compression',
     )
     expect(getLesson('coordinate-compression')).toBeDefined()
+    expect(getDataStructureById('inversion-count')?.href).toBe(
+      '/learn/inversion-count',
+    )
+    expect(getLesson('inversion-count')).toBeDefined()
     expect(getLesson('heap-sort')).toBeDefined()
     expect(getLesson('singly-linked-list')).toBeDefined()
     expect(getLesson('doubly-linked-list')).toBeDefined()
@@ -230,7 +236,7 @@ describe('data structures catalog', () => {
   })
 
   it('keeps choosing-guide scenarios aligned with catalog ids', () => {
-    expect(structureScenarios.length).toBe(21) // includes fenwick-trees, segment-trees, lazy-propagation, sparse-tables, sqrt-decomposition, mos-algorithm, coordinate-compression
+    expect(structureScenarios.length).toBe(22) // includes fenwick-trees, segment-trees, lazy-propagation, sparse-tables, sqrt-decomposition, mos-algorithm, coordinate-compression, inversion-count
     for (const scenario of structureScenarios) {
       const structure = getDataStructureById(scenario.structureId)
       expect(structure, scenario.id).toBeDefined()

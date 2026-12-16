@@ -23,6 +23,7 @@ import { SparseTableVisualization } from '../visualizations/SparseTableVisualiza
 import { SqrtDecompositionVisualization } from '../visualizations/SqrtDecompositionVisualization'
 import { MosAlgorithmVisualization } from '../visualizations/MosAlgorithmVisualization'
 import { CoordinateCompressionVisualization } from '../visualizations/CoordinateCompressionVisualization'
+import { InversionCountVisualization } from '../visualizations/InversionCountVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -330,6 +331,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <CoordinateCompressionVisualization />
   }
 
+  if (visualization.type === 'inversion-count') {
+    return <InversionCountVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -386,7 +391,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'sparse-table' ||
     visualization.type === 'sqrt-decomposition' ||
     visualization.type === 'mos-algorithm' ||
-    visualization.type === 'coordinate-compression'
+    visualization.type === 'coordinate-compression' ||
+    visualization.type === 'inversion-count'
 
   return (
     <LessonSection id="visualization">

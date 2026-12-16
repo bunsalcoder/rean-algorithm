@@ -456,6 +456,92 @@ export const practiceTestCases: PracticeTestCase[] = [
     expected: [['a'], ['A']],
     orderIndependent: true,
   },
+
+  // —— Compress Coordinates (exploration / reference only) ——
+  {
+    id: 'compress-coordinates-sample',
+    problemSlug: 'compress-coordinates',
+    kind: 'sample',
+    description: 'Lesson example with large values and a duplicate.',
+    input: { values: [1_000_000_000, -50, 500, 1_000_000_000, 7] },
+    expected: [3, 0, 2, 3, 1],
+  },
+  {
+    id: 'compress-coordinates-normal-duplicates',
+    problemSlug: 'compress-coordinates',
+    kind: 'normal',
+    description: 'Duplicates share ranks.',
+    input: { values: [5, 1, 5, 3, 1] },
+    expected: [2, 0, 2, 1, 0],
+  },
+  {
+    id: 'compress-coordinates-normal-negatives',
+    problemSlug: 'compress-coordinates',
+    kind: 'normal',
+    description: 'Negatives and zero.',
+    input: { values: [-100, 0, 50, -100, 7] },
+    expected: [0, 1, 3, 0, 2],
+  },
+  {
+    id: 'compress-coordinates-edge-empty',
+    problemSlug: 'compress-coordinates',
+    kind: 'edge',
+    description: 'Empty array.',
+    input: { values: [] },
+    expected: [],
+  },
+  {
+    id: 'compress-coordinates-edge-single',
+    problemSlug: 'compress-coordinates',
+    kind: 'edge',
+    description: 'Single value.',
+    input: { values: [42] },
+    expected: [0],
+  },
+
+  // —— Count Inversions ——
+  {
+    id: 'count-inversions-sample',
+    problemSlug: 'count-inversions',
+    kind: 'sample',
+    description: 'Lesson example [2, 4, 1, 3, 5].',
+    input: { arr: [2, 4, 1, 3, 5] },
+    expected: 3,
+    feedback: 'Inversions: (2,1), (4,1), (4,3).',
+  },
+  {
+    id: 'count-inversions-normal-small',
+    problemSlug: 'count-inversions',
+    kind: 'normal',
+    description: 'Small array [3, 1, 2].',
+    input: { arr: [3, 1, 2] },
+    expected: 2,
+  },
+  {
+    id: 'count-inversions-normal-reversed',
+    problemSlug: 'count-inversions',
+    kind: 'normal',
+    description: 'Reverse-sorted array.',
+    input: { arr: [5, 4, 3, 2, 1] },
+    expected: 10,
+  },
+  {
+    id: 'count-inversions-edge-sorted',
+    problemSlug: 'count-inversions',
+    kind: 'edge',
+    description: 'Already sorted — zero inversions.',
+    input: { arr: [1, 2, 3, 4, 5] },
+    expected: 0,
+  },
+  {
+    id: 'count-inversions-edge-duplicates',
+    problemSlug: 'count-inversions',
+    kind: 'edge',
+    description: 'Duplicates are not inversions among equals.',
+    input: { arr: [2, 2, 2] },
+    expected: 0,
+    feedback: 'Strict > is required; equal values contribute nothing.',
+  },
 ]
 
 const casesBySlug = new Map<string, PracticeTestCase[]>()

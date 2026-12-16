@@ -102,6 +102,26 @@ const SUPPORT_BY_SLUG: Record<string, ProblemValidationSupport> = {
     conceptHint:
       'Words that share a character multiset belong together. Group order is not unique, so this page offers reference exploration only.',
   },
+  'compress-coordinates': {
+    slug: 'compress-coordinates',
+    candidateMode: 'exploration_only',
+    referenceSupported: true,
+    answerKind: 'none',
+    answerLabel: 'Structured answer not available',
+    answerPlaceholder: '',
+    conceptHint:
+      'Sort unique values and assign dense ranks. Conceptual restore/bound questions are explored via the lesson playground; reference checks cover compression arrays.',
+  },
+  'count-inversions': {
+    slug: 'count-inversions',
+    candidateMode: 'check_example_answer',
+    referenceSupported: true,
+    answerKind: 'number',
+    answerLabel: 'Inversion count',
+    answerPlaceholder: 'e.g. 3',
+    conceptHint:
+      'Count pairs (i, j) with i < j and arr[i] > arr[j]. Equals are not inversions. Use Merge Sort or Fenwick + compression for O(n log n).',
+  },
 }
 
 export const VALIDATION_MODE_LABEL =

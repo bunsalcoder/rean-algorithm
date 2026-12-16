@@ -202,7 +202,10 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('mos-algorithm')?.slug).toBe(
       'coordinate-compression',
     )
-    expect(getNextLessonInOrder('coordinate-compression')).toBeUndefined()
+    expect(getNextLessonInOrder('coordinate-compression')?.slug).toBe(
+      'inversion-count',
+    )
+    expect(getNextLessonInOrder('inversion-count')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -489,6 +492,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('mos-algorithm')?.href).toBe(
       '/learn/coordinate-compression',
     )
+    expect(getNextLessonInOrder('coordinate-compression')?.href).toBe(
+      '/learn/inversion-count',
+    )
 
     const afterAvl = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -699,21 +705,39 @@ describe('recommendNextLearningAction', () => {
       '/learn/prefix-sum',
     ]).toContain(afterMos.href)
 
-    const atEnd = recommendNextLearningAction({
+    const afterCompression = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'coordinate-compression',
+    })
+    expect(afterCompression.status).toBe('recommend')
+    if (afterCompression.status !== 'recommend') {
+      return
+    }
+    // Coordinate Compression lists Binary Search / Fenwick / Mo’s as soft
+    // prerequisites, so the recommend tip prefers a non-blocking review.
+    // Lesson order still continues to Counting Inversions.
+    expect(afterCompression.kind).toBe('review_prerequisite')
+    expect([
+      '/learn/binary-search',
+      '/learn/fenwick-tree',
+      '/learn/mos-algorithm',
+    ]).toContain(afterCompression.href)
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'inversion-count',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Coordinate Compression lists Binary Search / Fenwick / Mo’s as soft
-    // prerequisites, so the end-of-order action prefers a review tip.
+    // Counting Inversions lists Merge Sort / Fenwick / Coordinate Compression
+    // as soft prerequisites, so the end-of-order action prefers a review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
     expect([
-      '/learn/binary-search',
+      '/learn/merge-sort',
       '/learn/fenwick-tree',
-      '/learn/mos-algorithm',
+      '/learn/coordinate-compression',
     ]).toContain(atEnd.href)
   })
 

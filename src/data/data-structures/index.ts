@@ -28,6 +28,7 @@ export type DataStructureId =
   | 'sqrt-decomposition'
   | 'mos-algorithm'
   | 'coordinate-compression'
+  | 'inversion-count'
 
 export type DataStructureOperation = {
   name: string
@@ -1039,6 +1040,54 @@ export const dataStructures: DataStructure[] = [
     hrefLabel: 'Learn Coordinate Compression',
     accent: 'violet',
   },
+  {
+    id: 'inversion-count',
+    name: 'Counting Inversions',
+    description:
+      'Count pairs (i, j) with i < j and arr[i] > arr[j] using brute force, Merge Sort, or a Fenwick frequency tree over compressed ranks.',
+    organization:
+      'Brute force scans every pair. Merge Sort counts cross inversions while merging. Fenwick + compression processes right to left with strictly-smaller prefix queries.',
+    useCase: 'Measure disorder and count out-of-order pairs in O(n log n)',
+    useCases: [
+      'Interview and contest inversion-count problems',
+      '“Count smaller elements to the right” with a frequency BIT',
+      'Teaching Merge Sort merge statistics and Fenwick ranking',
+      'Comparing O(n²) vs O(n log n) on the same task',
+    ],
+    operations: [
+      {
+        name: 'Brute force count',
+        complexity: 'O(n²)',
+        note: 'Nested loops; O(1) extra space',
+      },
+      {
+        name: 'Merge Sort count',
+        complexity: 'O(n log n)',
+        note: 'Add mid − leftPointer + 1 when taking from the right',
+      },
+      {
+        name: 'Fenwick + compression',
+        complexity: 'O(n log n)',
+        note: 'Right-to-left strictly-smaller queries on ranks',
+      },
+    ],
+    advantages: [
+      'Two independent O(n log n) methods that cross-check each other',
+      'Connects sorting (Merge Sort) with order-statistic trees (Fenwick)',
+      'Handles negatives, duplicates, and large values via compression',
+    ],
+    limitations: [
+      'Brute force is too slow for large n',
+      'Optimized methods need O(n) auxiliary memory',
+      'Fenwick ranking assumes a total order and safe integer coordinates in JS',
+    ],
+    complexityNote:
+      'Brute force is Θ(n²). Merge Sort and Fenwick + compression are O(n log n) time and O(n) extra space. Equal values are never inversions.',
+    availability: 'available',
+    href: '/learn/inversion-count',
+    hrefLabel: 'Learn Counting Inversions',
+    accent: 'purple',
+  },
 ]
 
 export const structureScenarios: StructureScenario[] = [
@@ -1210,6 +1259,14 @@ export const structureScenarios: StructureScenario[] = [
     rationale:
       'Sorting unique values and assigning dense indices shrinks Fenwick / Segment Tree universes from max-value size down to distinct-count size.',
   },
+  {
+    id: 'count-inversions',
+    need: 'Need to count out-of-order pairs efficiently',
+    structureId: 'inversion-count',
+    structureName: 'Counting Inversions',
+    rationale:
+      'Merge Sort counts cross inversions during merges, or a Fenwick frequency tree over compressed ranks answers strictly-smaller queries right-to-left in O(n log n).',
+  },
 ]
 
 export const dataStructureLearningPath: DataStructureLearningStep[] = [
@@ -1257,7 +1314,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'trees-heaps',
     title: 'Trees, Heaps, and Priority Queues',
     description:
-      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, Lazy Propagation for range updates, Sparse Table for static O(1) idempotent queries, Square Root Decomposition for simple O(√n) block-based range work, Mo’s Algorithm for offline queries, and Coordinate Compression for ranking sparse values.',
+      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, Lazy Propagation for range updates, Sparse Table for static O(1) idempotent queries, Square Root Decomposition for simple O(√n) block-based range work, Mo’s Algorithm for offline queries, Coordinate Compression for ranking sparse values, and Counting Inversions with Merge Sort or Fenwick + compression.',
     availability: 'available',
     href: '/learn/binary-search-tree',
   },
@@ -1273,7 +1330,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'specialized',
     title: 'Specialized Structures such as Tries',
     description:
-      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1); Square Root Decomposition offers simple O(√n) block queries with updates; Mo’s Algorithm reorders offline queries with the same √n block idea; Coordinate Compression ranks sparse values for those structures.',
+      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1); Square Root Decomposition offers simple O(√n) block queries with updates; Mo’s Algorithm reorders offline queries with the same √n block idea; Coordinate Compression ranks sparse values; Counting Inversions applies Merge Sort and Fenwick ranking to out-of-order pairs.',
     availability: 'available',
     href: '/learn/trie',
   },
