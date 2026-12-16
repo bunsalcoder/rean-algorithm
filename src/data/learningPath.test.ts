@@ -199,7 +199,10 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('lazy-propagation')?.slug).toBe('sparse-table')
     expect(getNextLessonInOrder('sparse-table')?.slug).toBe('sqrt-decomposition')
     expect(getNextLessonInOrder('sqrt-decomposition')?.slug).toBe('mos-algorithm')
-    expect(getNextLessonInOrder('mos-algorithm')).toBeUndefined()
+    expect(getNextLessonInOrder('mos-algorithm')?.slug).toBe(
+      'coordinate-compression',
+    )
+    expect(getNextLessonInOrder('coordinate-compression')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -483,6 +486,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('sqrt-decomposition')?.href).toBe(
       '/learn/mos-algorithm',
     )
+    expect(getNextLessonInOrder('mos-algorithm')?.href).toBe(
+      '/learn/coordinate-compression',
+    )
 
     const afterAvl = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -570,6 +576,9 @@ describe('recommendNextLearningAction', () => {
     )
     expect(getNextLessonInOrder('sqrt-decomposition')?.href).toBe(
       '/learn/mos-algorithm',
+    )
+    expect(getNextLessonInOrder('mos-algorithm')?.href).toBe(
+      '/learn/coordinate-compression',
     )
 
     const afterGraph = recommendNextLearningAction({
@@ -673,20 +682,38 @@ describe('recommendNextLearningAction', () => {
       '/learn/sparse-table',
     ]).toContain(afterSqrt.href)
 
-    const atEnd = recommendNextLearningAction({
+    const afterMos = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'mos-algorithm',
+    })
+    expect(afterMos.status).toBe('recommend')
+    if (afterMos.status !== 'recommend') {
+      return
+    }
+    // Mo's Algorithm lists Square Root Decomposition / Prefix Sum as soft
+    // prerequisites, so the recommend tip prefers a non-blocking review.
+    // Lesson order still continues to Coordinate Compression.
+    expect(afterMos.kind).toBe('review_prerequisite')
+    expect([
+      '/learn/sqrt-decomposition',
+      '/learn/prefix-sum',
+    ]).toContain(afterMos.href)
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'coordinate-compression',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Mo's Algorithm lists Square Root Decomposition / Prefix Sum as soft
+    // Coordinate Compression lists Binary Search / Fenwick / Mo’s as soft
     // prerequisites, so the end-of-order action prefers a review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
     expect([
-      '/learn/sqrt-decomposition',
-      '/learn/prefix-sum',
+      '/learn/binary-search',
+      '/learn/fenwick-tree',
+      '/learn/mos-algorithm',
     ]).toContain(atEnd.href)
   })
 

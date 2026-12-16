@@ -187,6 +187,7 @@ export const roadmapStages: RoadmapStage[] = [
       'Sparse Table',
       'Square Root Decomposition',
       "Mo's Algorithm",
+      'Coordinate Compression',
     ],
     icon: 'trees',
     href: '/roadmap/trees',

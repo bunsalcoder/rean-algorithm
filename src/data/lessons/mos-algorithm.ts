@@ -113,7 +113,7 @@ export const mosAlgorithm: Lesson = {
         'Snake ordering can reduce right-pointer zigzag between blocks; movement counts in the playground are educational simulations.',
       ],
       space: [
-        'Store the array O(N), queries O(Q), frequency map O(universe size) — typically O(N) after coordinate compression in practice.',
+        'Store the array O(N), queries O(Q), frequency map O(universe size) — typically O(N) after coordinate compression (/learn/coordinate-compression) in practice.',
         'Answers array O(Q) restores original order.',
       ],
     },
@@ -430,8 +430,8 @@ console.log(mosDistinct(arr, qs)) // [3, 3, 4, 3, 4]`,
   },
 
   nextLesson: {
-    title: 'Segment Tree',
-    href: '/learn/segment-tree',
+    title: 'Coordinate Compression',
+    href: '/learn/coordinate-compression',
   },
 
   categoryHref: '/data-structures',

@@ -1112,4 +1112,188 @@ function groupAnagrams(words: string[]): string[][] {
     relatedLessonHref: '/learn/group-anagrams',
     tags: ['anagram', 'grouping', 'hash-map', 'sorting'],
   },
+  {
+    id: 'practice-compress-coordinates',
+    slug: 'compress-coordinates',
+    title: 'Compress Coordinates',
+    difficulty: 'Intermediate',
+    category: 'Data Structures',
+    description:
+      'Given an array of integers (possibly large, negative, or duplicated), return the zero-based compressed ranks of each element. Equal values must share the same rank. Also be able to restore an original value from a rank and answer lower/upper bound queries on the sorted unique coordinates.',
+    examples: [
+      {
+        input: 'values = [1000000000, -50, 500, 1000000000, 7]',
+        output: 'compressed = [3, 0, 2, 3, 1]',
+        explanation:
+          'Sorted unique = [-50, 7, 500, 1000000000]. Both 1000000000 values map to rank 3.',
+      },
+      {
+        input: 'values = [5, 1, 5, 3, 1]',
+        output: 'compressed = [2, 0, 2, 1, 0]',
+        explanation: 'Duplicates share ranks: both 5s → 2, both 1s → 0.',
+      },
+      {
+        input: 'values = [-100, 0, 50, -100, 7]',
+        output: 'compressed = [0, 1, 3, 0, 2]',
+        explanation: 'Negatives and zero sort normally before positive values.',
+      },
+      {
+        input:
+          'unique = [-50, 7, 500, 1000000000], restore index = 3; lowerBound(8); upperBound(7)',
+        output: '1000000000; 2; 2',
+        explanation:
+          'Reverse map uses sorted unique. lowerBound is first ≥ target; upperBound is first > target.',
+      },
+      {
+        input: 'Do 1000000000 and 500 share a compressed index in the lesson example?',
+        output: 'false',
+        explanation: 'Only equal original values share a rank.',
+      },
+      {
+        input:
+          'Why can compression not preserve the numeric gap between -50 and 1000000000?',
+        output:
+          'Ranks only encode order among distinct values; adjacent ranks can replace arbitrarily large gaps.',
+        explanation:
+          'Distance in rank space is unrelated to distance in value space.',
+      },
+    ],
+    constraints: [
+      '0 ≤ values.length ≤ 10^5',
+      'values[i] are safe integers (within Number.MIN_SAFE_INTEGER … Number.MAX_SAFE_INTEGER when using JavaScript number)',
+      'Use zero-based ranks',
+      'Do not mutate the input array',
+    ],
+    hints: [
+      'Copy the values, sort ascending, then drop consecutive duplicates.',
+      'Build a Map from unique value → index, then rewrite the original array.',
+      'Keep the sorted unique list so restoreValue(i) is unique[i].',
+      'lowerBound: first i with unique[i] ≥ target. upperBound: first i with unique[i] > target.',
+    ],
+    approach: [
+      'Collect all values and sort a copy ascending.',
+      'Remove duplicates to obtain sortedUnique.',
+      'Assign each unique value a compact zero-based index in a Map.',
+      'Map every original value through the Map to build the compressed array.',
+      'Use sortedUnique for reverse mapping and binary-search bounds.',
+    ],
+    complexity: {
+      time: 'O(n log n)',
+      space: 'O(n)',
+      notes: [
+        'Sorting dominates. Map construction and rewriting are O(n) expected afterward.',
+      ],
+    },
+    solutions: {
+      python: `def compress(values):
+    sorted_unique = sorted(set(values))
+    value_to_index = {value: i for i, value in enumerate(sorted_unique)}
+    return [value_to_index[v] for v in values]
+
+def restore(sorted_unique, index):
+    if 0 <= index < len(sorted_unique):
+        return sorted_unique[index]
+    return None
+
+def lower_bound(sorted_values, target):
+    lo, hi = 0, len(sorted_values)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if sorted_values[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+
+def upper_bound(sorted_values, target):
+    lo, hi = 0, len(sorted_values)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if sorted_values[mid] <= target:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo`,
+      javascript: `function compress(values) {
+  const sortedUnique = [...new Set(values)].sort((a, b) => a - b);
+  const valueToIndex = new Map(sortedUnique.map((v, i) => [v, i]));
+  return values.map((v) => valueToIndex.get(v));
+}
+
+function restore(sortedUnique, index) {
+  if (!Number.isInteger(index) || index < 0 || index >= sortedUnique.length) {
+    return null;
+  }
+  return sortedUnique[index];
+}
+
+function lowerBound(sortedValues, target) {
+  let lo = 0;
+  let hi = sortedValues.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sortedValues[mid] < target) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+function upperBound(sortedValues, target) {
+  let lo = 0;
+  let hi = sortedValues.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sortedValues[mid] <= target) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}`,
+      typescript: `function compress(values: readonly number[]): number[] {
+  const sortedUnique = [...new Set(values)].sort((a, b) => a - b)
+  const valueToIndex = new Map(sortedUnique.map((v, i) => [v, i]))
+  return values.map((v) => valueToIndex.get(v)!)
+}
+
+function restore(
+  sortedUnique: readonly number[],
+  index: number,
+): number | null {
+  if (!Number.isInteger(index) || index < 0 || index >= sortedUnique.length) {
+    return null
+  }
+  return sortedUnique[index]!
+}
+
+function lowerBound(sortedValues: readonly number[], target: number): number {
+  let lo = 0
+  let hi = sortedValues.length
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1
+    if (sortedValues[mid]! < target) lo = mid + 1
+    else hi = mid
+  }
+  return lo
+}
+
+function upperBound(sortedValues: readonly number[], target: number): number {
+  let lo = 0
+  let hi = sortedValues.length
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1
+    if (sortedValues[mid]! <= target) lo = mid + 1
+    else hi = mid
+  }
+  return lo
+}`,
+    },
+    relatedLessonSlug: 'coordinate-compression',
+    relatedLessonHref: '/learn/coordinate-compression',
+    tags: [
+      'coordinate-compression',
+      'ranking',
+      'binary-search',
+      'fenwick-tree',
+      'segment-tree',
+    ],
+  },
 ]

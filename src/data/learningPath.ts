@@ -94,6 +94,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'sparse-table',
   'sqrt-decomposition',
   'mos-algorithm',
+  'coordinate-compression',
 ] as const
 
 /**
@@ -441,6 +442,24 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       "Mo's incremental add/remove pattern mirrors prefix-sum and sliding-interval thinking on static arrays.",
   },
+  {
+    lessonSlug: 'coordinate-compression',
+    prerequisiteSlug: 'binary-search',
+    reason:
+      'Lower/upper bound on sorted unique coordinates reuse Binary Search ideas.',
+  },
+  {
+    lessonSlug: 'coordinate-compression',
+    prerequisiteSlug: 'fenwick-tree',
+    reason:
+      'Fenwick Trees show why large value universes need compact ranks before indexing a BIT.',
+  },
+  {
+    lessonSlug: 'coordinate-compression',
+    prerequisiteSlug: 'mos-algorithm',
+    reason:
+      'Mo’s frequency maps often assume a manageable universe — compression is the usual preprocessing step.',
+  },
 ] as const
 
 /**
@@ -556,8 +575,9 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'sparse-table',
       'sqrt-decomposition',
       'mos-algorithm',
+      'coordinate-compression',
     ],
-    practiceSlugs: [],
+    practiceSlugs: ['compress-coordinates'],
     hubHref: '/data-structures',
   },
   {

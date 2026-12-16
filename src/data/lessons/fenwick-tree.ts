@@ -35,7 +35,7 @@ export const fenwickTree: Lesson = {
     'Why prefix sums? Many problems ask for the sum of the first k elements, cumulative frequencies, or range sums that reduce to two prefixes. Scanning the array for every query is O(n). A static prefix array answers queries in O(1) but forces an O(n) rebuild after each update. A Fenwick Tree keeps both point updates and prefix queries at O(log n).',
     'Running example: [2, 1, 3, 4, 5, 2, 1, 6]. After a linear build, tree[4] stores 2+1+3+4 = 10 (covers one-based [1, 4]), while tree[5] stores only 5 (covers [5, 5]). The structure stores carefully chosen partial sums — not simply a copy of every original element.',
     'Public APIs in this lesson use zero-based indices (prefixSum(4) sums values[0..4]). Internally the BIT is one-based so textbook formulas apply directly: start at i = index + 1, then move with ± lowbit(i).',
-    'Fenwick Trees shine for cumulative frequency tables, dynamic range sums, inversion counting with coordinate compression, and other sum-centric problems. For range minimum/maximum or lazy range updates, prefer a Segment Tree (/learn/segment-tree) or Lazy Propagation (/learn/lazy-propagation).',
+    'Fenwick Trees shine for cumulative frequency tables, dynamic range sums, inversion counting with coordinate compression (/learn/coordinate-compression), and other sum-centric problems. For range minimum/maximum or lazy range updates, prefer a Segment Tree (/learn/segment-tree) or Lazy Propagation (/learn/lazy-propagation).',
   ],
 
   whyItMatters: [
