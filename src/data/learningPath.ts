@@ -93,6 +93,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'lazy-propagation',
   'sparse-table',
   'sqrt-decomposition',
+  'mos-algorithm',
 ] as const
 
 /**
@@ -428,6 +429,18 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Sparse Tables cover static O(1) RMQ; Square Root Decomposition handles updates with block aggregates at O(√n).',
   },
+  {
+    lessonSlug: 'mos-algorithm',
+    prerequisiteSlug: 'sqrt-decomposition',
+    reason:
+      "Mo's Algorithm is an offline application of √n block ordering — learn Square Root Decomposition blocks first.",
+  },
+  {
+    lessonSlug: 'mos-algorithm',
+    prerequisiteSlug: 'prefix-sum',
+    reason:
+      "Mo's incremental add/remove pattern mirrors prefix-sum and sliding-interval thinking on static arrays.",
+  },
 ] as const
 
 /**
@@ -542,6 +555,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'lazy-propagation',
       'sparse-table',
       'sqrt-decomposition',
+      'mos-algorithm',
     ],
     practiceSlugs: [],
     hubHref: '/data-structures',

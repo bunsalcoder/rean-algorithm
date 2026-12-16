@@ -26,6 +26,7 @@ export type DataStructureId =
   | 'lazy-propagation'
   | 'sparse-tables'
   | 'sqrt-decomposition'
+  | 'mos-algorithm'
 
 export type DataStructureOperation = {
   name: string
@@ -946,6 +947,49 @@ export const dataStructures: DataStructure[] = [
     hrefLabel: 'Learn Square Root Decomposition',
     accent: 'teal',
   },
+  {
+    id: 'mos-algorithm',
+    name: "Mo's Algorithm",
+    description:
+      'An offline range-query technique that sorts queries by √n blocks and answers them by sliding left/right pointers with incremental add/remove state.',
+    organization:
+      'Queries are reordered by left-block (ordinary or snake). A single active interval [currentL, currentR] expands and shrinks while a frequency map (or sum) is maintained.',
+    useCase: 'Many static offline range queries in O((n+q)√n)',
+    useCases: [
+      'Counting distinct values in many ranges',
+      'Frequency queries and “exactly k occurrences” counts',
+      'Offline query processing when add/remove is efficient',
+      'Teaching block ordering after Square Root Decomposition',
+    ],
+    operations: [
+      {
+        name: 'Sort queries',
+        complexity: 'O(q log q)',
+        note: 'By left-block, then right (ordinary or snake)',
+      },
+      {
+        name: 'Process all queries',
+        complexity: 'O((n + q)√n)',
+        note: 'Typical bound with B ≈ √n — driven by pointer movement',
+      },
+    ],
+    advantages: [
+      'Handles statistics that are awkward for simple tree aggregates when add/remove is easy',
+      'Builds directly on √n block intuition from Square Root Decomposition',
+      'Returns answers in original order after offline reordering',
+    ],
+    limitations: [
+      'Requires offline queries — cannot answer before seeing the full query list',
+      'Basic version does not support point updates between queries',
+      'Only fits problems with efficient one-element add/remove — not arbitrary range functions',
+    ],
+    complexityNote:
+      'Sorting is O(q log q). With block size B ≈ √n, total pointer movement is commonly bounded by O((n + q)√n). Space is O(n + q). Prefer Segment Trees or √decomp for online queries or updates; prefer Mo’s when many static offline queries share an incremental state.',
+    availability: 'available',
+    href: '/learn/mos-algorithm',
+    hrefLabel: "Learn Mo's Algorithm",
+    accent: 'teal',
+  },
 ]
 
 export const structureScenarios: StructureScenario[] = [
@@ -1101,6 +1145,14 @@ export const structureScenarios: StructureScenario[] = [
     rationale:
       'Block aggregates answer inclusive range queries in about O(√n) and keep point updates local — a practical middle ground when Segment Trees feel heavy.',
   },
+  {
+    id: 'offline-range-queries',
+    need: 'Need to answer many offline range queries efficiently',
+    structureId: 'mos-algorithm',
+    structureName: "Mo's Algorithm",
+    rationale:
+      'Sorting queries by block order and moving pointers incrementally answers q static queries in about O((n+q)√n) when add/remove is cheap.',
+  },
 ]
 
 export const dataStructureLearningPath: DataStructureLearningStep[] = [
@@ -1164,7 +1216,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'specialized',
     title: 'Specialized Structures such as Tries',
     description:
-      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1); Square Root Decomposition offers simple O(√n) block queries with updates.',
+      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1); Square Root Decomposition offers simple O(√n) block queries with updates; Mo’s Algorithm reorders offline queries with the same √n block idea.',
     availability: 'available',
     href: '/learn/trie',
   },

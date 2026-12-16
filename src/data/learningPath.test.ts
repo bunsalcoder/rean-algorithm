@@ -198,7 +198,8 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('segment-tree')?.slug).toBe('lazy-propagation')
     expect(getNextLessonInOrder('lazy-propagation')?.slug).toBe('sparse-table')
     expect(getNextLessonInOrder('sparse-table')?.slug).toBe('sqrt-decomposition')
-    expect(getNextLessonInOrder('sqrt-decomposition')).toBeUndefined()
+    expect(getNextLessonInOrder('sqrt-decomposition')?.slug).toBe('mos-algorithm')
+    expect(getNextLessonInOrder('mos-algorithm')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -479,6 +480,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('sparse-table')?.href).toBe(
       '/learn/sqrt-decomposition',
     )
+    expect(getNextLessonInOrder('sqrt-decomposition')?.href).toBe(
+      '/learn/mos-algorithm',
+    )
 
     const afterAvl = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -564,6 +568,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('sparse-table')?.href).toBe(
       '/learn/sqrt-decomposition',
     )
+    expect(getNextLessonInOrder('sqrt-decomposition')?.href).toBe(
+      '/learn/mos-algorithm',
+    )
 
     const afterGraph = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -648,21 +655,38 @@ describe('recommendNextLearningAction', () => {
       afterSparse.href,
     )
 
-    const atEnd = recommendNextLearningAction({
+    const afterSqrt = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'sqrt-decomposition',
+    })
+    expect(afterSqrt.status).toBe('recommend')
+    if (afterSqrt.status !== 'recommend') {
+      return
+    }
+    // Square Root Decomposition lists Segment Tree / Prefix Sum / Sparse Table
+    // as soft prerequisites, so the recommend tip prefers a non-blocking review.
+    // Order continues to Mo's Algorithm.
+    expect(afterSqrt.kind).toBe('review_prerequisite')
+    expect([
+      '/learn/segment-tree',
+      '/learn/prefix-sum',
+      '/learn/sparse-table',
+    ]).toContain(afterSqrt.href)
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'mos-algorithm',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Square Root Decomposition lists Segment Tree / Prefix Sum / Sparse Table
-    // as soft prerequisites, so the end-of-order action prefers a review tip.
+    // Mo's Algorithm lists Square Root Decomposition / Prefix Sum as soft
+    // prerequisites, so the end-of-order action prefers a review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
     expect([
-      '/learn/segment-tree',
+      '/learn/sqrt-decomposition',
       '/learn/prefix-sum',
-      '/learn/sparse-table',
     ]).toContain(atEnd.href)
   })
 

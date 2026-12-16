@@ -186,6 +186,7 @@ export const roadmapStages: RoadmapStage[] = [
       'Lazy Propagation',
       'Sparse Table',
       'Square Root Decomposition',
+      "Mo's Algorithm",
     ],
     icon: 'trees',
     href: '/roadmap/trees',

@@ -60,6 +60,7 @@ export type LessonVisualizationType =
   | 'lazy-propagation'
   | 'sparse-table'
   | 'sqrt-decomposition'
+  | 'mos-algorithm'
 
 export type LessonVisualization = {
   title: string

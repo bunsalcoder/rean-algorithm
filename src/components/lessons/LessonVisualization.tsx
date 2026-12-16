@@ -21,6 +21,7 @@ import { SegmentTreeVisualization } from '../visualizations/SegmentTreeVisualiza
 import { LazyPropagationVisualization } from '../visualizations/LazyPropagationVisualization'
 import { SparseTableVisualization } from '../visualizations/SparseTableVisualization'
 import { SqrtDecompositionVisualization } from '../visualizations/SqrtDecompositionVisualization'
+import { MosAlgorithmVisualization } from '../visualizations/MosAlgorithmVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -320,6 +321,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <SqrtDecompositionVisualization />
   }
 
+  if (visualization.type === 'mos-algorithm') {
+    return <MosAlgorithmVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -374,7 +379,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'segment-tree' ||
     visualization.type === 'lazy-propagation' ||
     visualization.type === 'sparse-table' ||
-    visualization.type === 'sqrt-decomposition'
+    visualization.type === 'sqrt-decomposition' ||
+    visualization.type === 'mos-algorithm'
 
   return (
     <LessonSection id="visualization">
