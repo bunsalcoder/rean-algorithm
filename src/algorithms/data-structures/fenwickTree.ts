@@ -7,6 +7,8 @@
  * visualization history stays scrub-safe. Independent of React.
  */
 
+import { compressWithMapping } from './coordinateCompression'
+
 /** Immutable Fenwick Tree snapshot. */
 export type FenwickTreeSnapshot = {
   /** Zero-based original values (length n). */
@@ -493,23 +495,19 @@ export function formatTreeSummary(snapshot: FenwickTreeSnapshot): string {
 /**
  * Count inversions with a Fenwick frequency tree over compressed ranks.
  * An inversion is a pair (i, j) with i < j and values[i] > values[j].
+ * Uses Coordinate Compression for ranks; does not mutate `values`.
  */
 export function countInversions(values: readonly number[]): number {
   if (values.length <= 1) {
     return 0
   }
 
-  const sortedUnique = [...new Set(values)].sort((a, b) => a - b)
-  const rank = new Map<number, number>()
-  for (let i = 0; i < sortedUnique.length; i += 1) {
-    rank.set(sortedUnique[i]!, i)
-  }
-
-  let snapshot = build(new Array<number>(sortedUnique.length).fill(0))
+  const mapping = compressWithMapping(values)
+  let snapshot = build(new Array<number>(mapping.sortedUnique.length).fill(0))
   let inversions = 0
 
   for (let i = values.length - 1; i >= 0; i -= 1) {
-    const r = rank.get(values[i]!)!
+    const r = mapping.compressed[i]!
     if (r > 0) {
       const smaller = prefixSum(snapshot, r - 1)
       inversions += smaller.value ?? 0

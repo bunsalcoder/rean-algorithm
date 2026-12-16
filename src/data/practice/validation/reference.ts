@@ -9,6 +9,8 @@ import {
 import { maxSumSubarray } from '../../../algorithms/array-string/slidingWindow'
 import { twoSumSorted } from '../../../algorithms/array-string/twoPointers'
 import { isValidAnagram } from '../../../algorithms/array-string/validAnagram'
+import { compress } from '../../../algorithms/data-structures/coordinateCompression'
+import { countInversionsMergeSort } from '../../../algorithms/data-structures/inversionCount'
 import { binarySearch } from '../../../lib/binarySearch'
 import { linearSearch } from '../../../lib/linearSearch'
 import type { PracticeComparableValue, PracticeTestCaseInput } from './types'
@@ -127,6 +129,12 @@ export function runTrustedReference(
     case 'group-anagrams':
       return groupAnagrams(asStringArray(input.words))
 
+    case 'compress-coordinates':
+      return compress(asNumberArray(input.values ?? input.arr))
+
+    case 'count-inversions':
+      return countInversionsMergeSort(asNumberArray(input.arr)).count
+
     default:
       throw new Error(
         `No trusted reference implementation is registered for “${problemSlug}”.`,
@@ -148,6 +156,8 @@ export function hasTrustedReference(problemSlug: string): boolean {
       case 'longest-substring-no-repeat':
       case 'valid-anagram':
       case 'group-anagrams':
+      case 'compress-coordinates':
+      case 'count-inversions':
         return true
       default:
         return false

@@ -95,6 +95,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'sqrt-decomposition',
   'mos-algorithm',
   'coordinate-compression',
+  'inversion-count',
 ] as const
 
 /**
@@ -460,6 +461,24 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Mo’s frequency maps often assume a manageable universe — compression is the usual preprocessing step.',
   },
+  {
+    lessonSlug: 'inversion-count',
+    prerequisiteSlug: 'merge-sort',
+    reason:
+      'Merge Sort’s merge step is the classic place to count cross-half inversions in O(n log n).',
+  },
+  {
+    lessonSlug: 'inversion-count',
+    prerequisiteSlug: 'fenwick-tree',
+    reason:
+      'Fenwick frequency trees answer “how many smaller ranks are already present?” while scanning.',
+  },
+  {
+    lessonSlug: 'inversion-count',
+    prerequisiteSlug: 'coordinate-compression',
+    reason:
+      'Large or sparse values must be ranked before they can index a Fenwick frequency tree.',
+  },
 ] as const
 
 /**
@@ -576,8 +595,9 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'sqrt-decomposition',
       'mos-algorithm',
       'coordinate-compression',
+      'inversion-count',
     ],
-    practiceSlugs: ['compress-coordinates'],
+    practiceSlugs: ['compress-coordinates', 'count-inversions'],
     hubHref: '/data-structures',
   },
   {

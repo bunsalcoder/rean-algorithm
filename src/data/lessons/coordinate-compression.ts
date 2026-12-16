@@ -364,8 +364,8 @@ console.log(lowerBound(sortedUnique, 8), upperBound(sortedUnique, 7)) // 2 2`,
   },
 
   nextLesson: {
-    title: 'Fenwick Tree',
-    href: '/learn/fenwick-tree',
+    title: 'Counting Inversions',
+    href: '/learn/inversion-count',
   },
 
   categoryHref: '/data-structures',
