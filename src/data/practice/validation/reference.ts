@@ -10,6 +10,7 @@ import { maxSumSubarray } from '../../../algorithms/array-string/slidingWindow'
 import { twoSumSorted } from '../../../algorithms/array-string/twoPointers'
 import { isValidAnagram } from '../../../algorithms/array-string/validAnagram'
 import { compress } from '../../../algorithms/data-structures/coordinateCompression'
+import { countSmallerMergeSort } from '../../../algorithms/data-structures/countSmallerElements'
 import { countInversionsMergeSort } from '../../../algorithms/data-structures/inversionCount'
 import { binarySearch } from '../../../lib/binarySearch'
 import { linearSearch } from '../../../lib/linearSearch'
@@ -135,6 +136,9 @@ export function runTrustedReference(
     case 'count-inversions':
       return countInversionsMergeSort(asNumberArray(input.arr)).count
 
+    case 'count-smaller-elements':
+      return countSmallerMergeSort(asNumberArray(input.arr))
+
     default:
       throw new Error(
         `No trusted reference implementation is registered for “${problemSlug}”.`,
@@ -158,6 +162,7 @@ export function hasTrustedReference(problemSlug: string): boolean {
       case 'group-anagrams':
       case 'compress-coordinates':
       case 'count-inversions':
+      case 'count-smaller-elements':
         return true
       default:
         return false

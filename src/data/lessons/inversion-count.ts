@@ -476,5 +476,10 @@ function countInversionsFenwick(arr: readonly number[]): number {
     href: '/learn/coordinate-compression',
   },
 
+  nextLesson: {
+    title: 'Counting Smaller Elements to the Right',
+    href: '/learn/count-smaller-elements',
+  },
+
   categoryHref: '/data-structures',
 }

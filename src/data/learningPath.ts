@@ -96,6 +96,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'mos-algorithm',
   'coordinate-compression',
   'inversion-count',
+  'count-smaller-elements',
 ] as const
 
 /**
@@ -479,6 +480,30 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Large or sparse values must be ranked before they can index a Fenwick frequency tree.',
   },
+  {
+    lessonSlug: 'count-smaller-elements',
+    prerequisiteSlug: 'inversion-count',
+    reason:
+      'Counting smaller elements to the right is the per-index form of inversion counting — the same pairs, reported as an array.',
+  },
+  {
+    lessonSlug: 'count-smaller-elements',
+    prerequisiteSlug: 'merge-sort',
+    reason:
+      'Indexed Merge Sort counts already-moved right-half values while merging, using the same divide-and-conquer split.',
+  },
+  {
+    lessonSlug: 'count-smaller-elements',
+    prerequisiteSlug: 'fenwick-tree',
+    reason:
+      'Fenwick frequency trees answer “how many smaller ranks are already present?” while scanning right to left.',
+  },
+  {
+    lessonSlug: 'count-smaller-elements',
+    prerequisiteSlug: 'coordinate-compression',
+    reason:
+      'Large, negative, or sparse values must be ranked before they can index a Fenwick frequency tree.',
+  },
 ] as const
 
 /**
@@ -596,8 +621,13 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'mos-algorithm',
       'coordinate-compression',
       'inversion-count',
+      'count-smaller-elements',
     ],
-    practiceSlugs: ['compress-coordinates', 'count-inversions'],
+    practiceSlugs: [
+      'compress-coordinates',
+      'count-inversions',
+      'count-smaller-elements',
+    ],
     hubHref: '/data-structures',
   },
   {

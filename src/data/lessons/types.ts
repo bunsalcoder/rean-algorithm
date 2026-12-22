@@ -63,6 +63,7 @@ export type LessonVisualizationType =
   | 'mos-algorithm'
   | 'coordinate-compression'
   | 'inversion-count'
+  | 'count-smaller-elements'
 
 export type LessonVisualization = {
   title: string

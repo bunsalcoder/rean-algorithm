@@ -122,6 +122,16 @@ const SUPPORT_BY_SLUG: Record<string, ProblemValidationSupport> = {
     conceptHint:
       'Count pairs (i, j) with i < j and arr[i] > arr[j]. Equals are not inversions. Use Merge Sort or Fenwick + compression for O(n log n).',
   },
+  'count-smaller-elements': {
+    slug: 'count-smaller-elements',
+    candidateMode: 'check_example_answer',
+    referenceSupported: true,
+    answerKind: 'number_array',
+    answerLabel: 'Counts array',
+    answerPlaceholder: 'e.g. [2, 1, 1, 0]',
+    conceptHint:
+      'result[i] is the number of strictly smaller values to the right of arr[i]. Equals do not count. Use Merge Sort or Fenwick + compression for O(n log n).',
+  },
 }
 
 export const VALIDATION_MODE_LABEL =

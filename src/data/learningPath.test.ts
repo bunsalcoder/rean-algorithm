@@ -205,7 +205,10 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('coordinate-compression')?.slug).toBe(
       'inversion-count',
     )
-    expect(getNextLessonInOrder('inversion-count')).toBeUndefined()
+    expect(getNextLessonInOrder('inversion-count')?.slug).toBe(
+      'count-smaller-elements',
+    )
+    expect(getNextLessonInOrder('count-smaller-elements')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -495,6 +498,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('coordinate-compression')?.href).toBe(
       '/learn/inversion-count',
     )
+    expect(getNextLessonInOrder('inversion-count')?.href).toBe(
+      '/learn/count-smaller-elements',
+    )
 
     const afterAvl = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -585,6 +591,12 @@ describe('recommendNextLearningAction', () => {
     )
     expect(getNextLessonInOrder('mos-algorithm')?.href).toBe(
       '/learn/coordinate-compression',
+    )
+    expect(getNextLessonInOrder('coordinate-compression')?.href).toBe(
+      '/learn/inversion-count',
+    )
+    expect(getNextLessonInOrder('inversion-count')?.href).toBe(
+      '/learn/count-smaller-elements',
     )
 
     const afterGraph = recommendNextLearningAction({
@@ -723,18 +735,41 @@ describe('recommendNextLearningAction', () => {
       '/learn/mos-algorithm',
     ]).toContain(afterCompression.href)
 
-    const atEnd = recommendNextLearningAction({
+    const afterInversions = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'inversion-count',
+    })
+    expect(afterInversions.status).toBe('recommend')
+    if (afterInversions.status !== 'recommend') {
+      return
+    }
+    // Counting Inversions lists Merge Sort / Fenwick / Coordinate Compression
+    // as soft prerequisites, so the recommend tip prefers a review.
+    // Lesson order still continues to Counting Smaller Elements.
+    expect(afterInversions.kind).toBe('review_prerequisite')
+    expect([
+      '/learn/merge-sort',
+      '/learn/fenwick-tree',
+      '/learn/coordinate-compression',
+    ]).toContain(afterInversions.href)
+    expect(getNextLessonInOrder('inversion-count')?.href).toBe(
+      '/learn/count-smaller-elements',
+    )
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'count-smaller-elements',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Counting Inversions lists Merge Sort / Fenwick / Coordinate Compression
-    // as soft prerequisites, so the end-of-order action prefers a review tip.
+    // Counting Smaller Elements lists Inversion Count / Merge Sort / Fenwick /
+    // Coordinate Compression as soft prerequisites, so the end-of-order action
+    // prefers a review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
     expect([
+      '/learn/inversion-count',
       '/learn/merge-sort',
       '/learn/fenwick-tree',
       '/learn/coordinate-compression',
