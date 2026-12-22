@@ -26,6 +26,7 @@ import { CoordinateCompressionVisualization } from '../visualizations/Coordinate
 import { InversionCountVisualization } from '../visualizations/InversionCountVisualization'
 import { CountSmallerElementsVisualization } from '../visualizations/CountSmallerElementsVisualization'
 import { OrderStatisticsVisualization } from '../visualizations/OrderStatisticsVisualization'
+import { QuickselectDeepDiveVisualization } from '../visualizations/QuickselectDeepDiveVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -345,6 +346,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <OrderStatisticsVisualization />
   }
 
+  if (visualization.type === 'quickselect-deep-dive') {
+    return <QuickselectDeepDiveVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -404,7 +409,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'coordinate-compression' ||
     visualization.type === 'inversion-count' ||
     visualization.type === 'count-smaller-elements' ||
-    visualization.type === 'order-statistics'
+    visualization.type === 'order-statistics' ||
+    visualization.type === 'quickselect-deep-dive'
 
   return (
     <LessonSection id="visualization">

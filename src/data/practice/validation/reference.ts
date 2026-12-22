@@ -13,6 +13,7 @@ import { compress } from '../../../algorithms/data-structures/coordinateCompress
 import { countSmallerMergeSort } from '../../../algorithms/data-structures/countSmallerElements'
 import { countInversionsMergeSort } from '../../../algorithms/data-structures/inversionCount'
 import { kthSmallest } from '../../../algorithms/sorting/orderStatistics'
+import { kthSmallestByScheme } from '../../../algorithms/sorting/quickselectDeepDive'
 import { binarySearch } from '../../../lib/binarySearch'
 import { linearSearch } from '../../../lib/linearSearch'
 import type { PracticeComparableValue, PracticeTestCaseInput } from './types'
@@ -143,6 +144,12 @@ export function runTrustedReference(
     case 'kth-smallest-element':
       return kthSmallest(asNumberArray(input.arr), asNumber(input.k, 'k'))
 
+    case 'quickselect-partition-strategies':
+      return kthSmallestByScheme(asNumberArray(input.arr), asNumber(input.k, 'k'), {
+        scheme: 'lomuto',
+        pivotStrategy: 'last',
+      })
+
     default:
       throw new Error(
         `No trusted reference implementation is registered for “${problemSlug}”.`,
@@ -168,6 +175,7 @@ export function hasTrustedReference(problemSlug: string): boolean {
       case 'count-inversions':
       case 'count-smaller-elements':
       case 'kth-smallest-element':
+      case 'quickselect-partition-strategies':
         return true
       default:
         return false

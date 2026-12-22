@@ -142,6 +142,16 @@ const SUPPORT_BY_SLUG: Record<string, ProblemValidationSupport> = {
     conceptHint:
       'Select by sorted position, including duplicates. Rank k is one-based, so the kth smallest value sits at sorted index k − 1.',
   },
+  'quickselect-partition-strategies': {
+    slug: 'quickselect-partition-strategies',
+    candidateMode: 'check_example_answer',
+    referenceSupported: true,
+    answerKind: 'number',
+    answerLabel: 'Kth smallest value',
+    answerPlaceholder: 'e.g. 7',
+    conceptHint:
+      'Partition, then narrow with the scheme’s contract. Lomuto returns the pivot index; Hoare returns a boundary; three-way returns an equal-value region.',
+  },
 }
 
 export const VALIDATION_MODE_LABEL =

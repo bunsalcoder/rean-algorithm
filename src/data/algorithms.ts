@@ -180,6 +180,17 @@ export const algorithms: AlgorithmItem[] = [
     status: 'available',
   },
   {
+    id: 'quickselect-deep-dive',
+    title: 'Quickselect Deep Dive',
+    description:
+      'Compare Lomuto, Hoare, and three-way partitioning, plus randomized pivot selection.',
+    href: '/learn/quickselect-deep-dive',
+    lessonSlug: 'quickselect-deep-dive',
+    categoryId: 'sorting',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
+  {
     id: 'quick-sort',
     title: 'Quick Sort',
     description:

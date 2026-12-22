@@ -1894,4 +1894,191 @@ function upperBound(sortedValues: readonly number[], target: number): number {
       'selection',
     ],
   },
+  {
+    id: 'practice-quickselect-partition-strategies',
+    slug: 'quickselect-partition-strategies',
+    title: 'Quickselect Partition Strategies',
+    difficulty: 'Intermediate',
+    category: 'Sorting',
+    description:
+      'Select the kth smallest value with Quickselect. You may use Lomuto, Hoare, or three-way partitioning, and you may randomize the pivot. Do not mutate the input. The returned value must match selection by sorted position, including duplicates. Trace the partition contract carefully: Hoare returns a boundary, not necessarily the pivot’s final index.',
+    examples: [
+      {
+        input:
+          'Trace a Lomuto partition of [7, 10, 4, 3, 20, 15] with last-element pivot 15.',
+        output: 'index 4, array [7, 10, 4, 3, 15, 20]',
+        explanation:
+          'Every value except 20 is ≤ 15, so Lomuto places 15 at index 4. Values left of 4 are ≤ 15.',
+      },
+      {
+        input:
+          'Trace a Hoare partition of [7, 10, 4, 3, 20, 15] with first-element pivot 7.',
+        output: 'boundary 1, array [3, 4, 10, 7, 20, 15]',
+        explanation:
+          'After the pointers cross, index 1 holds 4. The pivot 7 sits at index 3, so the returned boundary is not the pivot’s final position.',
+      },
+      {
+        input:
+          'Identify the three regions after partitioning [5, 5, 2, 5, 8, 5, 5, 1] around pivot 5.',
+        output: 'less: 1 and 2 · equal: five 5s · greater: 8',
+        explanation:
+          'Three-way partitioning groups values < 5, = 5, and > 5. Exact order inside the outer groups can vary.',
+      },
+      {
+        input: 'arr = [7, 10, 4, 3, 20, 15], k = 3, kth smallest',
+        output: '7',
+        explanation:
+          'Target index is 2. Sorted order is [3, 4, 7, 10, 15, 20], so the 3rd smallest value is 7.',
+      },
+      {
+        input:
+          'Why is Hoare’s returned boundary not necessarily the pivot’s final position?',
+        output:
+          'Hoare only guarantees a split: left values ≤ pivot and right values ≥ pivot.',
+        explanation:
+          'The pivot may remain anywhere that still satisfies those inequalities. Lomuto is the scheme that places the pivot in its final partition index.',
+      },
+      {
+        input: 'arr = [5, 5, 2, 5, 8, 5, 5, 1], k = 4, kth smallest',
+        output: '5',
+        explanation:
+          'Sorted: [1, 2, 5, 5, 5, 5, 5, 8]. The 4th smallest is 5. Three-way partitioning around 5 returns immediately because target index 3 sits in the equal region.',
+      },
+      {
+        input:
+          'Compare deterministic last-element pivots with randomized pivots.',
+        output:
+          'Last-element pivots can be O(n²) on sorted input; random pivots are O(n) expected and still O(n²) worst.',
+        explanation:
+          'A consistently poor pivot discards only one element per partition. Random choice makes that streak unlikely without forbidding it.',
+      },
+      {
+        input:
+          'After the Lomuto trace, pivot index 4 and target index 2, what is the remaining search interval? After the Hoare trace, boundary 1 and target index 2?',
+        output: 'Lomuto: [0..3]. Hoare: [2..5].',
+        explanation:
+          'Lomuto excludes the placed pivot. Hoare keeps the boundary on the left side when the target is ≤ the boundary, and otherwise searches to the right of the boundary.',
+      },
+    ],
+    constraints: [
+      '1 ≤ arr.length ≤ 10^5 for the efficient methods',
+      '1 ≤ k ≤ arr.length',
+      'Values are integers and may be negative or duplicated',
+      'Do not mutate the input array',
+      'Select by sorted position, including duplicates',
+    ],
+    hints: [
+      'Copy the array, convert rank k to target index k − 1, then partition.',
+      'Lomuto: if the pivot index equals the target, return it; otherwise search the side that still contains the target.',
+      'Hoare: if the target is ≤ the boundary, keep [low..boundary]; otherwise keep [boundary+1..high].',
+      'Three-way: if the target is inside the equal region, return the pivot value.',
+    ],
+    approach: [
+      'Validate k and copy the input.',
+      'Choose a partition scheme and a pivot strategy.',
+      'Partition the current interval and narrow it with that scheme’s contract.',
+      'Stop when the remaining interval holds only the target rank, or when three-way grouping already covers the target.',
+    ],
+    complexity: {
+      time: 'O(n) average · O(n²) worst, including randomized pivots',
+      space: 'O(n) copy · O(1) auxiliary for the iterative scan',
+      notes: [
+        'Randomized pivots improve expected performance; they do not guarantee linear worst-case time.',
+        'Three-way partitioning is especially useful on duplicate-heavy input.',
+      ],
+    },
+    solutions: {
+      python: `def kth_smallest(arr, k):
+    if k < 1 or k > len(arr):
+        raise ValueError("k out of range")
+    a = list(arr)
+    target = k - 1
+    low, high = 0, len(a) - 1
+
+    def partition(lo, hi):
+        pivot = a[hi]
+        i = lo - 1
+        for j in range(lo, hi):
+            if a[j] <= pivot:
+                i += 1
+                a[i], a[j] = a[j], a[i]
+        a[i + 1], a[hi] = a[hi], a[i + 1]
+        return i + 1
+
+    while low < high:
+        p = partition(low, high)
+        if p == target:
+            return a[p]
+        if p < target:
+            low = p + 1
+        else:
+            high = p - 1
+    return a[low]`,
+      javascript: `function kthSmallest(arr, k) {
+  if (k < 1 || k > arr.length) throw new Error('k out of range');
+  const a = [...arr];
+  const target = k - 1;
+  let low = 0, high = a.length - 1;
+
+  function partition(lo, hi) {
+    const pivot = a[hi];
+    let i = lo - 1;
+    for (let j = lo; j < hi; j++) {
+      if (a[j] <= pivot) {
+        i++;
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+    }
+    [a[i + 1], a[hi]] = [a[hi], a[i + 1]];
+    return i + 1;
+  }
+
+  while (low < high) {
+    const p = partition(low, high);
+    if (p === target) return a[p];
+    if (p < target) low = p + 1;
+    else high = p - 1;
+  }
+  return a[low];
+}`,
+      typescript: `function kthSmallest(arr: readonly number[], k: number): number {
+  if (k < 1 || k > arr.length) throw new Error('k out of range')
+  const a = [...arr]
+  const target = k - 1
+  let low = 0
+  let high = a.length - 1
+
+  function partition(lo: number, hi: number): number {
+    const pivot = a[hi]!
+    let i = lo - 1
+    for (let j = lo; j < hi; j += 1) {
+      if (a[j]! <= pivot) {
+        i += 1
+        ;[a[i], a[j]] = [a[j]!, a[i]!]
+      }
+    }
+    ;[a[i + 1], a[hi]] = [a[hi]!, a[i + 1]!]
+    return i + 1
+  }
+
+  while (low < high) {
+    const p = partition(low, high)
+    if (p === target) return a[p]!
+    if (p < target) low = p + 1
+    else high = p - 1
+  }
+  return a[low]!
+}`,
+    },
+    relatedLessonSlug: 'quickselect-deep-dive',
+    relatedLessonHref: '/learn/quickselect-deep-dive',
+    tags: [
+      'quickselect',
+      'partition',
+      'lomuto',
+      'hoare',
+      'three-way',
+      'randomized',
+    ],
+  },
 ]

@@ -98,6 +98,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'inversion-count',
   'count-smaller-elements',
   'order-statistics',
+  'quickselect-deep-dive',
 ] as const
 
 /**
@@ -529,6 +530,18 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Frequency maps and arrays select a rank by accumulating counts across distinct integer values.',
   },
+  {
+    lessonSlug: 'quickselect-deep-dive',
+    prerequisiteSlug: 'order-statistics',
+    reason:
+      'Order Statistics introduces kth-rank selection; this lesson then inspects the partition contracts Quickselect depends on.',
+  },
+  {
+    lessonSlug: 'quickselect-deep-dive',
+    prerequisiteSlug: 'quick-sort',
+    reason:
+      'Lomuto partitioning and pivot selection are the same building blocks used by Quick Sort.',
+  },
 ] as const
 
 /**
@@ -597,8 +610,9 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'quick-sort',
       'heap-sort',
       'order-statistics',
+      'quickselect-deep-dive',
     ],
-    practiceSlugs: ['kth-smallest-element'],
+    practiceSlugs: ['kth-smallest-element', 'quickselect-partition-strategies'],
     hubHref: '/algorithms/sorting',
     comparisonHref: '/algorithms/sorting/comparison',
     comparisonTitle: 'Sorting Comparison',
