@@ -586,6 +586,58 @@ export const practiceTestCases: PracticeTestCase[] = [
     input: { arr: [1, 2, 3] },
     expected: [0, 0, 0],
   },
+
+  // —— Kth Smallest Element ——
+  {
+    id: 'kth-smallest-sample',
+    problemSlug: 'kth-smallest-element',
+    kind: 'sample',
+    description: 'Lesson example: 3rd smallest of [7, 10, 4, 3, 20, 15].',
+    input: { arr: [7, 10, 4, 3, 20, 15], k: 3 },
+    expected: 7,
+    feedback: 'Sorted [3, 4, 7, 10, 15, 20]; index k − 1 = 2 holds 7.',
+  },
+  {
+    id: 'kth-smallest-normal-first',
+    problemSlug: 'kth-smallest-element',
+    kind: 'normal',
+    description: 'k = 1 returns the minimum.',
+    input: { arr: [7, 10, 4, 3, 20, 15], k: 1 },
+    expected: 3,
+  },
+  {
+    id: 'kth-smallest-normal-duplicates',
+    problemSlug: 'kth-smallest-element',
+    kind: 'normal',
+    description: 'Duplicates occupy consecutive ranks.',
+    input: { arr: [2, 2, 5, 8], k: 2 },
+    expected: 2,
+    feedback: 'The 2nd smallest of [2, 2, 5, 8] is still 2.',
+  },
+  {
+    id: 'kth-smallest-normal-negatives',
+    problemSlug: 'kth-smallest-element',
+    kind: 'normal',
+    description: 'Negatives sort before zero and positives.',
+    input: { arr: [-5, -1, -3, 0, 2], k: 2 },
+    expected: -3,
+  },
+  {
+    id: 'kth-smallest-edge-last',
+    problemSlug: 'kth-smallest-element',
+    kind: 'edge',
+    description: 'k = n returns the maximum.',
+    input: { arr: [7, 10, 4, 3, 20, 15], k: 6 },
+    expected: 20,
+  },
+  {
+    id: 'kth-smallest-edge-equals',
+    problemSlug: 'kth-smallest-element',
+    kind: 'edge',
+    description: 'All equal values share the same selected value.',
+    input: { arr: [4, 4, 4, 4], k: 3 },
+    expected: 4,
+  },
 ]
 
 const casesBySlug = new Map<string, PracticeTestCase[]>()

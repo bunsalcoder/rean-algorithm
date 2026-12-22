@@ -50,6 +50,7 @@ import { mosAlgorithm } from './mos-algorithm'
 import { coordinateCompression } from './coordinate-compression'
 import { inversionCount } from './inversion-count'
 import { countSmallerElements } from './count-smaller-elements'
+import { orderStatistics } from './order-statistics'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
 
@@ -129,6 +130,7 @@ export const lessons: Lesson[] = [
   coordinateCompression,
   inversionCount,
   countSmallerElements,
+  orderStatistics,
 ]
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]))

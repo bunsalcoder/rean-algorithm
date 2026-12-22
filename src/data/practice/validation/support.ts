@@ -132,6 +132,16 @@ const SUPPORT_BY_SLUG: Record<string, ProblemValidationSupport> = {
     conceptHint:
       'result[i] is the number of strictly smaller values to the right of arr[i]. Equals do not count. Use Merge Sort or Fenwick + compression for O(n log n).',
   },
+  'kth-smallest-element': {
+    slug: 'kth-smallest-element',
+    candidateMode: 'check_example_answer',
+    referenceSupported: true,
+    answerKind: 'number',
+    answerLabel: 'Kth smallest value',
+    answerPlaceholder: 'e.g. 7',
+    conceptHint:
+      'Select by sorted position, including duplicates. Rank k is one-based, so the kth smallest value sits at sorted index k − 1.',
+  },
 }
 
 export const VALIDATION_MODE_LABEL =

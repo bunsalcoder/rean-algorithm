@@ -169,6 +169,17 @@ export const algorithms: AlgorithmItem[] = [
     status: 'available',
   },
   {
+    id: 'order-statistics',
+    title: 'Order Statistics',
+    description:
+      'Find the kth smallest or kth largest value with sorting, Quickselect, heaps, or frequency counting.',
+    href: '/learn/order-statistics',
+    lessonSlug: 'order-statistics',
+    categoryId: 'sorting',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
+  {
     id: 'quick-sort',
     title: 'Quick Sort',
     description:

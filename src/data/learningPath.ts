@@ -97,6 +97,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'coordinate-compression',
   'inversion-count',
   'count-smaller-elements',
+  'order-statistics',
 ] as const
 
 /**
@@ -504,6 +505,30 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Large, negative, or sparse values must be ranked before they can index a Fenwick frequency tree.',
   },
+  {
+    lessonSlug: 'order-statistics',
+    prerequisiteSlug: 'quick-sort',
+    reason:
+      'Quickselect reuses Quick Sort partitioning, then keeps only the side that still contains the target rank.',
+  },
+  {
+    lessonSlug: 'order-statistics',
+    prerequisiteSlug: 'heap',
+    reason:
+      'Heap extraction and bounded heaps of size k are standard ways to select the kth smallest or kth largest value.',
+  },
+  {
+    lessonSlug: 'order-statistics',
+    prerequisiteSlug: 'priority-queue',
+    reason:
+      'A bounded heap is a priority queue that retains only the k most relevant candidates.',
+  },
+  {
+    lessonSlug: 'order-statistics',
+    prerequisiteSlug: 'frequency-counting',
+    reason:
+      'Frequency maps and arrays select a rank by accumulating counts across distinct integer values.',
+  },
 ] as const
 
 /**
@@ -571,8 +596,9 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'merge-sort',
       'quick-sort',
       'heap-sort',
+      'order-statistics',
     ],
-    practiceSlugs: [],
+    practiceSlugs: ['kth-smallest-element'],
     hubHref: '/algorithms/sorting',
     comparisonHref: '/algorithms/sorting/comparison',
     comparisonTitle: 'Sorting Comparison',

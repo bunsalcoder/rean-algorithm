@@ -1711,4 +1711,187 @@ function upperBound(sortedValues: readonly number[], target: number): number {
       'coordinate-compression',
     ],
   },
+  {
+    id: 'practice-kth-smallest-element',
+    slug: 'kth-smallest-element',
+    title: 'Kth Smallest Element',
+    difficulty: 'Intermediate',
+    category: 'Sorting',
+    description:
+      'Given an integer array and a one-based rank k, return the kth smallest value by sorted position, including duplicates. Do not mutate the input. You may sort a copy, use Quickselect, a heap, or frequency counting. Validate that k is between 1 and the array length.',
+    examples: [
+      {
+        input: 'arr = [7, 10, 4, 3, 20, 15], k = 3',
+        output: '7',
+        explanation:
+          'Sorted: [3, 4, 7, 10, 15, 20]. The 3rd smallest value is 7.',
+      },
+      {
+        input: 'arr = [7, 10, 4, 3, 20, 15], find the 2nd largest',
+        output: '15',
+        explanation:
+          'The 2nd largest is at sorted index n − 2 = 4, which holds 15.',
+      },
+      {
+        input: 'arr = [2, 2, 5, 8], k = 2 and k = 3',
+        output: '2, then 5',
+        explanation:
+          'Duplicates occupy consecutive ranks. The 2nd smallest is 2; the 3rd smallest is 5.',
+      },
+      {
+        input:
+          'Trace Quickselect on [7, 10, 4, 3, 20, 15] with last-element pivot 15. Where does the pivot land?',
+        output: 'index 4, array [7, 10, 4, 3, 15, 20]',
+        explanation:
+          'Every value except 20 is ≤ 15, so Lomuto places 15 at index 4. For the 3rd smallest, continue in [0..3].',
+      },
+      {
+        input: 'For n = 6 and k = 3, what are the target indices for kth smallest and kth largest?',
+        output: '2 and 3',
+        explanation:
+          'Kth smallest uses k − 1. Kth largest uses n − k. Rank is one-based; index is zero-based.',
+      },
+      {
+        input:
+          'When is a bounded heap of size k a better choice than Quickselect?',
+        output:
+          'When values arrive as a stream or extra memory must stay O(k).',
+        explanation:
+          'Quickselect is average O(n) on an in-memory array. A bounded heap is O(n log k) time and O(k) space, and it works online.',
+      },
+      {
+        input: 'Why is Quickselect O(n) on average but O(n²) in the worst case?',
+        output:
+          'Balanced pivots shrink the range geometrically; poor pivots discard only one element each time.',
+        explanation:
+          'Average work n + n/2 + n/4 + … is O(n). Worst-case work n + (n−1) + … is O(n²).',
+      },
+      {
+        input: 'arr = [4, 1, 4, 2, 1, 4], k = 4, kth smallest by frequency',
+        output: '4',
+        explanation:
+          'Frequencies 1→2, 2→1, 4→3. Cumulative counts 2, 3, 6. Rank 4 lands on 4.',
+      },
+    ],
+    constraints: [
+      '1 ≤ arr.length ≤ 10^5 for the efficient methods',
+      '1 ≤ k ≤ arr.length',
+      'Values are integers and may be negative or duplicated',
+      'Do not mutate the input array',
+      'Select by sorted position, including duplicates',
+    ],
+    hints: [
+      'Sort a copy and read index k − 1.',
+      'Quickselect: partition, then keep only the side that still contains index k − 1.',
+      'A max-heap of size k stores the k smallest values; its root is the kth smallest.',
+      'Frequency: accumulate counts in ascending value order until the total reaches k.',
+    ],
+    approach: [
+      'Validate k, then convert the one-based rank into a zero-based sorted index.',
+      'For a simple solution, copy and sort, then return the value at that index.',
+      'For average linear time, run iterative Quickselect on a copy.',
+      'For streaming or O(k) memory, maintain a bounded heap of size k.',
+      'If the integer range is modest, count frequencies and scan until the cumulative count reaches k.',
+    ],
+    complexity: {
+      time: 'O(n) average Quickselect · O(n log n) sorting · O(n log k) bounded heap',
+      space: 'O(n) copy · O(k) bounded heap · O(u) frequency map',
+      notes: [
+        'Quickselect worst case is O(n²) with a consistently poor pivot.',
+        'Frequency arrays are O(n + R) only when the value range R is modest.',
+      ],
+    },
+    solutions: {
+      python: `def kth_smallest(arr, k):
+    if k < 1 or k > len(arr):
+        raise ValueError("k out of range")
+    a = list(arr)
+    target = k - 1
+    low, high = 0, len(a) - 1
+
+    def partition(lo, hi):
+        pivot = a[hi]
+        i = lo - 1
+        for j in range(lo, hi):
+            if a[j] <= pivot:
+                i += 1
+                a[i], a[j] = a[j], a[i]
+        a[i + 1], a[hi] = a[hi], a[i + 1]
+        return i + 1
+
+    while low < high:
+        p = partition(low, high)
+        if p == target:
+            return a[p]
+        if p < target:
+            low = p + 1
+        else:
+            high = p - 1
+    return a[low]`,
+      javascript: `function kthSmallest(arr, k) {
+  if (k < 1 || k > arr.length) throw new Error('k out of range');
+  const a = [...arr];
+  const target = k - 1;
+  let low = 0, high = a.length - 1;
+
+  function partition(lo, hi) {
+    const pivot = a[hi];
+    let i = lo - 1;
+    for (let j = lo; j < hi; j++) {
+      if (a[j] <= pivot) {
+        i++;
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+    }
+    [a[i + 1], a[hi]] = [a[hi], a[i + 1]];
+    return i + 1;
+  }
+
+  while (low < high) {
+    const p = partition(low, high);
+    if (p === target) return a[p];
+    if (p < target) low = p + 1;
+    else high = p - 1;
+  }
+  return a[low];
+}`,
+      typescript: `function kthSmallest(arr: readonly number[], k: number): number {
+  if (k < 1 || k > arr.length) throw new Error('k out of range')
+  const a = [...arr]
+  const target = k - 1
+  let low = 0
+  let high = a.length - 1
+
+  function partition(lo: number, hi: number): number {
+    const pivot = a[hi]!
+    let i = lo - 1
+    for (let j = lo; j < hi; j += 1) {
+      if (a[j]! <= pivot) {
+        i += 1
+        ;[a[i], a[j]] = [a[j]!, a[i]!]
+      }
+    }
+    ;[a[i + 1], a[hi]] = [a[hi]!, a[i + 1]!]
+    return i + 1
+  }
+
+  while (low < high) {
+    const p = partition(low, high)
+    if (p === target) return a[p]!
+    if (p < target) low = p + 1
+    else high = p - 1
+  }
+  return a[low]!
+}`,
+    },
+    relatedLessonSlug: 'order-statistics',
+    relatedLessonHref: '/learn/order-statistics',
+    tags: [
+      'order-statistics',
+      'quickselect',
+      'heap',
+      'kth-smallest',
+      'selection',
+    ],
+  },
 ]

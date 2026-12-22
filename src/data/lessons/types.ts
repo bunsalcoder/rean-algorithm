@@ -64,6 +64,7 @@ export type LessonVisualizationType =
   | 'coordinate-compression'
   | 'inversion-count'
   | 'count-smaller-elements'
+  | 'order-statistics'
 
 export type LessonVisualization = {
   title: string
