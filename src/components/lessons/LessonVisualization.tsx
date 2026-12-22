@@ -27,6 +27,7 @@ import { InversionCountVisualization } from '../visualizations/InversionCountVis
 import { CountSmallerElementsVisualization } from '../visualizations/CountSmallerElementsVisualization'
 import { OrderStatisticsVisualization } from '../visualizations/OrderStatisticsVisualization'
 import { QuickselectDeepDiveVisualization } from '../visualizations/QuickselectDeepDiveVisualization'
+import { MedianOfTwoSortedArraysVisualization } from '../visualizations/MedianOfTwoSortedArraysVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -350,6 +351,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <QuickselectDeepDiveVisualization />
   }
 
+  if (visualization.type === 'median-of-two-sorted-arrays') {
+    return <MedianOfTwoSortedArraysVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -410,7 +415,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'inversion-count' ||
     visualization.type === 'count-smaller-elements' ||
     visualization.type === 'order-statistics' ||
-    visualization.type === 'quickselect-deep-dive'
+    visualization.type === 'quickselect-deep-dive' ||
+    visualization.type === 'median-of-two-sorted-arrays'
 
   return (
     <LessonSection id="visualization">

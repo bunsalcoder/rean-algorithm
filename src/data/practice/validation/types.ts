@@ -55,6 +55,7 @@ export type ValidationMode =
 
 export type CandidateAnswerKind =
   | 'number'
+  | 'finite_number'
   | 'boolean'
   | 'nullish_number'
   | 'number_array'

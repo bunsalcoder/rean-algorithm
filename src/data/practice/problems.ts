@@ -2081,4 +2081,186 @@ function upperBound(sortedValues: readonly number[], target: number): number {
       'randomized',
     ],
   },
+  {
+    id: 'practice-median-of-two-sorted-arrays',
+    slug: 'median-of-two-sorted-arrays',
+    title: 'Median of Two Sorted Arrays',
+    difficulty: 'Advanced',
+    category: 'Searching',
+    description:
+      'Given two arrays that are already sorted in non-decreasing order, return the median of their combined sorted values. If the combined length is odd, return the middle element. If it is even, return the average of the two middle elements. Either array may be empty, but not both. Do not mutate the inputs. You may use brute force, a two-pointer merge, or binary-search partition.',
+    examples: [
+      {
+        input: 'A = [1, 3], B = [2]',
+        output: '2',
+        explanation: 'Combined sorted array: [1, 2, 3]. The middle value is 2.',
+      },
+      {
+        input: 'A = [1, 2], B = [3, 4]',
+        output: '2.5',
+        explanation:
+          'Combined sorted array: [1, 2, 3, 4]. The median is (2 + 3) / 2 = 2.5.',
+      },
+      {
+        input: 'A = [], B = [1, 2, 3]',
+        output: '2',
+        explanation:
+          'One empty array is allowed. The median is the median of the remaining values.',
+      },
+      {
+        input: 'A = [1, 2, 2], B = [2, 3]',
+        output: '2',
+        explanation:
+          'Duplicates occupy consecutive ranks. Combined: [1, 2, 2, 2, 3].',
+      },
+      {
+        input:
+          'Trace a binary-search partition of A = [1, 3] and B = [2]. What is half, and what are the four boundary values for a valid cut?',
+        output: 'half = 2; a valid cut can use leftA=1, rightA=3, leftB=2, rightB=+∞',
+        explanation:
+          'm+n = 3, so half = floor((3+1)/2) = 2. With i = 1 and j = 1 the partition is valid and the odd median is max(1, 2) = 2.',
+      },
+      {
+        input:
+          'A partition has leftA > rightB. Which way should the binary search move?',
+        output: 'Move left: set hi = i − 1',
+        explanation:
+          'leftA is too large, so the cut in the searched array is too far right.',
+      },
+      {
+        input: 'Why must binary search run on the smaller array?',
+        output:
+          'j = half − i stays inside the larger array only when i ranges over the smaller length.',
+        explanation:
+          'If i searched the larger array, j could become negative or exceed the smaller array length.',
+      },
+      {
+        input: 'A = [1, 3], B = [2], i = 1, j = 1. What are leftA, rightA, leftB, and rightB?',
+        output: '1, 3, 2, +∞',
+        explanation:
+          'leftA is A[0], rightA is A[1], leftB is B[0], and B has no value after the cut so rightB is +∞.',
+      },
+      {
+        input: 'Why does the left partition use Math.floor((m+n+1)/2)?',
+        output:
+          'The +1 puts the extra middle value on the left when the total length is odd.',
+        explanation:
+          'Then an odd median is simply max(leftA, leftB), without a separate odd/even index formula.',
+      },
+    ],
+    constraints: [
+      '0 ≤ m, n ≤ 10^5 for the efficient methods',
+      'm + n ≥ 1',
+      'A and B are sorted in non-decreasing order',
+      'Values are finite numbers and may be negative or duplicated',
+      'Do not mutate either input array',
+    ],
+    hints: [
+      'Confirm both arrays are sorted, then decide whether the combined length is odd or even.',
+      'A merge can stop after the middle rank or ranks.',
+      'For the optimal method, binary-search a cut in the smaller array and check leftA ≤ rightB and leftB ≤ rightA.',
+    ],
+    approach: [
+      'Validate that both arrays are sorted and that they are not both empty.',
+      'Optionally concatenate and sort, or merge with two pointers through the middle ranks.',
+      'For O(log(min(m, n))) time, binary-search the smaller array for a valid partition.',
+      'Read the median from the partition boundaries, using real division when the total length is even.',
+    ],
+    complexity: {
+      time: 'O(log(min(m, n))) with binary-search partition',
+      space: 'O(1) auxiliary for the partition search',
+      notes: [
+        'Brute force is O((m+n) log(m+n)) time and O(m+n) extra space.',
+        'Merge is O(m+n) time. Partial merge can use O(1) extra space.',
+      ],
+    },
+    solutions: {
+      python: `def find_median_sorted_arrays(a, b):
+    if not a and not b:
+        raise ValueError("Both arrays are empty")
+    if len(a) > len(b):
+        a, b = b, a
+    m, n = len(a), len(b)
+    half = (m + n + 1) // 2
+    lo, hi = 0, m
+    while lo <= hi:
+        i = lo + (hi - lo) // 2
+        j = half - i
+        left_a = float("-inf") if i == 0 else a[i - 1]
+        right_a = float("inf") if i == m else a[i]
+        left_b = float("-inf") if j == 0 else b[j - 1]
+        right_b = float("inf") if j == n else b[j]
+        if left_a <= right_b and left_b <= right_a:
+            if (m + n) % 2 == 1:
+                return max(left_a, left_b)
+            return (max(left_a, left_b) + min(right_a, right_b)) / 2
+        if left_a > right_b:
+            hi = i - 1
+        else:
+            lo = i + 1
+    raise ValueError("No valid partition")`,
+      javascript: `function findMedianSortedArrays(a, b) {
+  if (a.length === 0 && b.length === 0) {
+    throw new Error('Both arrays are empty');
+  }
+  if (a.length > b.length) return findMedianSortedArrays(b, a);
+  const m = a.length, n = b.length;
+  const half = Math.floor((m + n + 1) / 2);
+  let lo = 0, hi = m;
+  while (lo <= hi) {
+    const i = lo + Math.floor((hi - lo) / 2);
+    const j = half - i;
+    const leftA = i === 0 ? -Infinity : a[i - 1];
+    const rightA = i === m ? Infinity : a[i];
+    const leftB = j === 0 ? -Infinity : b[j - 1];
+    const rightB = j === n ? Infinity : b[j];
+    if (leftA <= rightB && leftB <= rightA) {
+      if ((m + n) % 2 === 1) return Math.max(leftA, leftB);
+      return (Math.max(leftA, leftB) + Math.min(rightA, rightB)) / 2;
+    }
+    if (leftA > rightB) hi = i - 1;
+    else lo = i + 1;
+  }
+  throw new Error('No valid partition');
+}`,
+      typescript: `function findMedianSortedArrays(
+  a: readonly number[],
+  b: readonly number[],
+): number {
+  if (a.length === 0 && b.length === 0) {
+    throw new Error('Both arrays are empty')
+  }
+  if (a.length > b.length) return findMedianSortedArrays(b, a)
+  const m = a.length
+  const n = b.length
+  const half = Math.floor((m + n + 1) / 2)
+  let lo = 0
+  let hi = m
+  while (lo <= hi) {
+    const i = lo + Math.floor((hi - lo) / 2)
+    const j = half - i
+    const leftA = i === 0 ? Number.NEGATIVE_INFINITY : a[i - 1]!
+    const rightA = i === m ? Number.POSITIVE_INFINITY : a[i]!
+    const leftB = j === 0 ? Number.NEGATIVE_INFINITY : b[j - 1]!
+    const rightB = j === n ? Number.POSITIVE_INFINITY : b[j]!
+    if (leftA <= rightB && leftB <= rightA) {
+      if ((m + n) % 2 === 1) return Math.max(leftA, leftB)
+      return (Math.max(leftA, leftB) + Math.min(rightA, rightB)) / 2
+    }
+    if (leftA > rightB) hi = i - 1
+    else lo = i + 1
+  }
+  throw new Error('No valid partition')
+}`,
+    },
+    relatedLessonSlug: 'median-of-two-sorted-arrays',
+    relatedLessonHref: '/learn/median-of-two-sorted-arrays',
+    tags: [
+      'median',
+      'binary-search',
+      'sorted-arrays',
+      'partition',
+      'merge',
+    ],
+  },
 ]

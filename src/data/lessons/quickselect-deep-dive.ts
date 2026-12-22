@@ -551,5 +551,10 @@ function quickselect(
     href: '/learn/order-statistics',
   },
 
+  nextLesson: {
+    title: 'Median of Two Sorted Arrays',
+    href: '/learn/median-of-two-sorted-arrays',
+  },
+
   categoryHref: '/algorithms/sorting',
 }

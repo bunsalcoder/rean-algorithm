@@ -134,6 +134,24 @@ export const searchingAlgorithms: SearchingAlgorithm[] = [
     useCase: 'Unbounded or very large sorted sequences',
   },
   {
+    slug: 'median-of-two-sorted-arrays',
+    name: 'Median of Two Sorted Arrays',
+    description:
+      'Find the median of two already-sorted arrays with merge or binary-search partition.',
+    difficulty: 'Advanced',
+    bestTime: 'O(1)',
+    averageTime: 'O(log(min(m, n)))',
+    worstTime: 'O(log(min(m, n)))',
+    requiresSortedData: true,
+    href: '/learn/median-of-two-sorted-arrays',
+    available: true,
+    pathDescription:
+      'Use sorted order and a binary-search partition to find a combined median.',
+    pathComplexity: 'O(log(min(m, n)))',
+    mainIdea: 'Binary-search a valid partition of two sorted arrays',
+    useCase: 'Median of two ordered collections',
+  },
+  {
     slug: 'rotated-sorted-array',
     name: 'Search in Rotated Sorted Array',
     description:
@@ -282,6 +300,12 @@ export const searchingLearningOrder: SearchingLearningOrderItem[] = [
     id: 'exponential-search',
     title: 'Exponential Search',
     href: '/learn/exponential-search',
+    available: true,
+  },
+  {
+    id: 'median-of-two-sorted-arrays',
+    title: 'Median of Two Sorted Arrays',
+    href: '/learn/median-of-two-sorted-arrays',
     available: true,
   },
   {

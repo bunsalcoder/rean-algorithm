@@ -31,6 +31,29 @@ function parseInteger(raw: string): ParseAnswerResult {
   return { ok: true, value }
 }
 
+function parseFiniteNumber(raw: string): ParseAnswerResult {
+  const text = trimInput(raw)
+
+  if (text === '') {
+    return { ok: false, error: 'Enter a numeric answer.' }
+  }
+
+  if (!/^-?\d+(\.\d+)?$/.test(text)) {
+    return {
+      ok: false,
+      error: 'Answer must be a number (for example 2 or 2.5).',
+    }
+  }
+
+  const value = Number(text)
+
+  if (!Number.isFinite(value)) {
+    return { ok: false, error: 'Number is outside the finite range.' }
+  }
+
+  return { ok: true, value }
+}
+
 function parseNullishNumber(raw: string): ParseAnswerResult {
   const text = trimInput(raw).toLowerCase()
 
@@ -175,6 +198,8 @@ export function parseCandidateAnswer(
   switch (kind) {
     case 'number':
       return parseInteger(raw)
+    case 'finite_number':
+      return parseFiniteNumber(raw)
     case 'boolean':
       return parseBoolean(raw)
     case 'nullish_number':

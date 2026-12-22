@@ -103,7 +103,12 @@ export const roadmapStages: RoadmapStage[] = [
     number: 4,
     title: 'Searching',
     description: 'Learn how to efficiently find information in data.',
-    topics: ['Linear Search', 'Binary Search', 'Search Variations'],
+    topics: [
+      'Linear Search',
+      'Binary Search',
+      'Median of Two Sorted Arrays',
+      'Search Variations',
+    ],
     icon: 'searching',
     href: '/roadmap/searching',
     accent: 'sky',

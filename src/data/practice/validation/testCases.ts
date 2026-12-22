@@ -682,6 +682,51 @@ export const practiceTestCases: PracticeTestCase[] = [
     input: { arr: [4, 4, 4, 4], k: 3 },
     expected: 4,
   },
+
+  // —— Median of Two Sorted Arrays ——
+  {
+    id: 'median-two-sorted-sample',
+    problemSlug: 'median-of-two-sorted-arrays',
+    kind: 'sample',
+    description: 'Odd combined length: median of [1, 3] and [2].',
+    input: { a: [1, 3], b: [2] },
+    expected: 2,
+    feedback: 'Combined sorted array is [1, 2, 3], so the median is 2.',
+  },
+  {
+    id: 'median-two-sorted-normal-even',
+    problemSlug: 'median-of-two-sorted-arrays',
+    kind: 'normal',
+    description: 'Even combined length: median of [1, 2] and [3, 4].',
+    input: { a: [1, 2], b: [3, 4] },
+    expected: 2.5,
+    feedback: 'Combined [1, 2, 3, 4]; average the two middle values 2 and 3.',
+  },
+  {
+    id: 'median-two-sorted-normal-duplicates',
+    problemSlug: 'median-of-two-sorted-arrays',
+    kind: 'normal',
+    description: 'Duplicate values still occupy consecutive ranks.',
+    input: { a: [1, 2, 2], b: [2, 3] },
+    expected: 2,
+    feedback: 'Combined [1, 2, 2, 2, 3]; the middle value is 2.',
+  },
+  {
+    id: 'median-two-sorted-edge-empty-a',
+    problemSlug: 'median-of-two-sorted-arrays',
+    kind: 'edge',
+    description: 'One empty array uses the median of the remaining values.',
+    input: { a: [], b: [1, 2, 3] },
+    expected: 2,
+  },
+  {
+    id: 'median-two-sorted-edge-negatives',
+    problemSlug: 'median-of-two-sorted-arrays',
+    kind: 'edge',
+    description: 'Negative values keep the same sorted-median rule.',
+    input: { a: [-5, -3], b: [-4, -1, 0] },
+    expected: -3,
+  },
 ]
 
 const casesBySlug = new Map<string, PracticeTestCase[]>()
