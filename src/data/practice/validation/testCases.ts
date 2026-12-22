@@ -638,6 +638,50 @@ export const practiceTestCases: PracticeTestCase[] = [
     input: { arr: [4, 4, 4, 4], k: 3 },
     expected: 4,
   },
+
+  // —— Quickselect Partition Strategies ——
+  {
+    id: 'quickselect-partition-sample',
+    problemSlug: 'quickselect-partition-strategies',
+    kind: 'sample',
+    description: 'Lesson example: 3rd smallest of [7, 10, 4, 3, 20, 15].',
+    input: { arr: [7, 10, 4, 3, 20, 15], k: 3 },
+    expected: 7,
+    feedback: 'Target index 2 holds 7 after selection by sorted position.',
+  },
+  {
+    id: 'quickselect-partition-normal-duplicates',
+    problemSlug: 'quickselect-partition-strategies',
+    kind: 'normal',
+    description: 'Duplicate-heavy input still selects by sorted position.',
+    input: { arr: [5, 5, 2, 5, 8, 5, 5, 1], k: 4 },
+    expected: 5,
+    feedback: 'Sorted [1, 2, 5, 5, 5, 5, 5, 8]; the 4th smallest is 5.',
+  },
+  {
+    id: 'quickselect-partition-normal-negatives',
+    problemSlug: 'quickselect-partition-strategies',
+    kind: 'normal',
+    description: 'Negatives sort before zero and positives.',
+    input: { arr: [-5, -1, -3, 0, 2], k: 2 },
+    expected: -3,
+  },
+  {
+    id: 'quickselect-partition-edge-first',
+    problemSlug: 'quickselect-partition-strategies',
+    kind: 'edge',
+    description: 'k = 1 returns the minimum.',
+    input: { arr: [7, 10, 4, 3, 20, 15], k: 1 },
+    expected: 3,
+  },
+  {
+    id: 'quickselect-partition-edge-equals',
+    problemSlug: 'quickselect-partition-strategies',
+    kind: 'edge',
+    description: 'All equal values share the same selected value.',
+    input: { arr: [4, 4, 4, 4], k: 3 },
+    expected: 4,
+  },
 ]
 
 const casesBySlug = new Map<string, PracticeTestCase[]>()

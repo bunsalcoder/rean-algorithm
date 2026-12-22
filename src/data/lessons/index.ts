@@ -51,6 +51,7 @@ import { coordinateCompression } from './coordinate-compression'
 import { inversionCount } from './inversion-count'
 import { countSmallerElements } from './count-smaller-elements'
 import { orderStatistics } from './order-statistics'
+import { quickselectDeepDive } from './quickselect-deep-dive'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
 
@@ -131,6 +132,7 @@ export const lessons: Lesson[] = [
   inversionCount,
   countSmallerElements,
   orderStatistics,
+  quickselectDeepDive,
 ]
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]))

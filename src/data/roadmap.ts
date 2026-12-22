@@ -124,6 +124,7 @@ export const roadmapStages: RoadmapStage[] = [
       'Heap Sort',
       'Counting Sort',
       'Order Statistics',
+      'Quickselect',
     ],
     icon: 'sorting',
     href: '/roadmap/sorting',

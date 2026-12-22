@@ -65,6 +65,7 @@ export type LessonVisualizationType =
   | 'inversion-count'
   | 'count-smaller-elements'
   | 'order-statistics'
+  | 'quickselect-deep-dive'
 
 export type LessonVisualization = {
   title: string

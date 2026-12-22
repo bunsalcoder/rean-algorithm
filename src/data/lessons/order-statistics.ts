@@ -489,5 +489,10 @@ function kthByFrequency(
     href: '/learn/count-smaller-elements',
   },
 
+  nextLesson: {
+    title: 'Quickselect Deep Dive: Partition Strategies and Randomized Selection',
+    href: '/learn/quickselect-deep-dive',
+  },
+
   categoryHref: '/algorithms/sorting',
 }

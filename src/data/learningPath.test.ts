@@ -211,7 +211,10 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('count-smaller-elements')?.slug).toBe(
       'order-statistics',
     )
-    expect(getNextLessonInOrder('order-statistics')).toBeUndefined()
+    expect(getNextLessonInOrder('order-statistics')?.slug).toBe(
+      'quickselect-deep-dive',
+    )
+    expect(getNextLessonInOrder('quickselect-deep-dive')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -604,6 +607,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('count-smaller-elements')?.href).toBe(
       '/learn/order-statistics',
     )
+    expect(getNextLessonInOrder('order-statistics')?.href).toBe(
+      '/learn/quickselect-deep-dive',
+    )
 
     const afterGraph = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -784,24 +790,42 @@ describe('recommendNextLearningAction', () => {
       '/learn/order-statistics',
     )
 
-    const atEnd = recommendNextLearningAction({
+    const afterOrderStatistics = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'order-statistics',
     })
-    expect(atEnd.status).toBe('recommend')
-    if (atEnd.status !== 'recommend') {
+    expect(afterOrderStatistics.status).toBe('recommend')
+    if (afterOrderStatistics.status !== 'recommend') {
       return
     }
     // Order Statistics lists Quick Sort / Heap / Priority Queue /
-    // Frequency Counting as soft prerequisites, so the end-of-order action
-    // prefers a review tip.
-    expect(atEnd.kind).toBe('review_prerequisite')
+    // Frequency Counting as soft prerequisites, so the recommend tip
+    // prefers a review. Lesson order still continues to Quickselect Deep Dive.
+    expect(afterOrderStatistics.kind).toBe('review_prerequisite')
     expect([
       '/learn/quick-sort',
       '/learn/heap',
       '/learn/priority-queue',
       '/learn/frequency-counting',
-    ]).toContain(atEnd.href)
+    ]).toContain(afterOrderStatistics.href)
+    expect(getNextLessonInOrder('order-statistics')?.href).toBe(
+      '/learn/quickselect-deep-dive',
+    )
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'quickselect-deep-dive',
+    })
+    expect(atEnd.status).toBe('recommend')
+    if (atEnd.status !== 'recommend') {
+      return
+    }
+    // Quickselect Deep Dive lists Order Statistics / Quick Sort as soft
+    // prerequisites, so the end-of-order action prefers a review tip.
+    expect(atEnd.kind).toBe('review_prerequisite')
+    expect(['/learn/order-statistics', '/learn/quick-sort']).toContain(
+      atEnd.href,
+    )
   })
 
   it('treats prerequisites as review guidance when their practice is incomplete', () => {
