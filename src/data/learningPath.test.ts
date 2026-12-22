@@ -214,7 +214,12 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('order-statistics')?.slug).toBe(
       'quickselect-deep-dive',
     )
-    expect(getNextLessonInOrder('quickselect-deep-dive')).toBeUndefined()
+    expect(getNextLessonInOrder('quickselect-deep-dive')?.slug).toBe(
+      'median-of-two-sorted-arrays',
+    )
+    expect(
+      getNextLessonInOrder('median-of-two-sorted-arrays'),
+    ).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -610,6 +615,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('order-statistics')?.href).toBe(
       '/learn/quickselect-deep-dive',
     )
+    expect(getNextLessonInOrder('quickselect-deep-dive')?.href).toBe(
+      '/learn/median-of-two-sorted-arrays',
+    )
 
     const afterGraph = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -812,20 +820,42 @@ describe('recommendNextLearningAction', () => {
       '/learn/quickselect-deep-dive',
     )
 
-    const atEnd = recommendNextLearningAction({
+    const afterQuickselect = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'quickselect-deep-dive',
+    })
+    expect(afterQuickselect.status).toBe('recommend')
+    if (afterQuickselect.status !== 'recommend') {
+      return
+    }
+    // Quickselect Deep Dive lists Order Statistics / Quick Sort as soft
+    // prerequisites, so the recommend tip prefers a review.
+    // Lesson order still continues to Median of Two Sorted Arrays.
+    expect(afterQuickselect.kind).toBe('review_prerequisite')
+    expect(['/learn/order-statistics', '/learn/quick-sort']).toContain(
+      afterQuickselect.href,
+    )
+    expect(getNextLessonInOrder('quickselect-deep-dive')?.href).toBe(
+      '/learn/median-of-two-sorted-arrays',
+    )
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'median-of-two-sorted-arrays',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Quickselect Deep Dive lists Order Statistics / Quick Sort as soft
-    // prerequisites, so the end-of-order action prefers a review tip.
+    // Median of Two Sorted Arrays lists Binary Search / Merge Sort /
+    // Order Statistics as soft prerequisites, so the end-of-order action
+    // prefers a review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
-    expect(['/learn/order-statistics', '/learn/quick-sort']).toContain(
-      atEnd.href,
-    )
+    expect([
+      '/learn/binary-search',
+      '/learn/merge-sort',
+      '/learn/order-statistics',
+    ]).toContain(atEnd.href)
   })
 
   it('treats prerequisites as review guidance when their practice is incomplete', () => {

@@ -152,6 +152,16 @@ const SUPPORT_BY_SLUG: Record<string, ProblemValidationSupport> = {
     conceptHint:
       'Partition, then narrow with the scheme’s contract. Lomuto returns the pivot index; Hoare returns a boundary; three-way returns an equal-value region.',
   },
+  'median-of-two-sorted-arrays': {
+    slug: 'median-of-two-sorted-arrays',
+    candidateMode: 'check_example_answer',
+    referenceSupported: true,
+    answerKind: 'finite_number',
+    answerLabel: 'Median',
+    answerPlaceholder: 'e.g. 2 or 2.5',
+    conceptHint:
+      'Both arrays must already be sorted. Odd combined length uses the middle value; even length averages the two middle values.',
+  },
 }
 
 export const VALIDATION_MODE_LABEL =

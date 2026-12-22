@@ -268,6 +268,17 @@ export const algorithms: AlgorithmItem[] = [
     status: 'available',
   },
   {
+    id: 'median-of-two-sorted-arrays',
+    title: 'Median of Two Sorted Arrays',
+    description:
+      'Find the combined median with brute force, merge, or binary-search partition.',
+    href: '/learn/median-of-two-sorted-arrays',
+    lessonSlug: 'median-of-two-sorted-arrays',
+    categoryId: 'searching',
+    difficulty: 'Advanced',
+    status: 'available',
+  },
+  {
     id: 'search-variations',
     title: 'Search Variations',
     description:

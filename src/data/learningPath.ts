@@ -99,6 +99,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'count-smaller-elements',
   'order-statistics',
   'quickselect-deep-dive',
+  'median-of-two-sorted-arrays',
 ] as const
 
 /**
@@ -542,6 +543,24 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Lomuto partitioning and pivot selection are the same building blocks used by Quick Sort.',
   },
+  {
+    lessonSlug: 'median-of-two-sorted-arrays',
+    prerequisiteSlug: 'binary-search',
+    reason:
+      'The optimal median algorithm binary-searches a partition cut, using the same shrinking-interval idea as Binary Search.',
+  },
+  {
+    lessonSlug: 'median-of-two-sorted-arrays',
+    prerequisiteSlug: 'merge-sort',
+    reason:
+      'The merge-based median walk reuses the two-pointer merge of two already-sorted runs.',
+  },
+  {
+    lessonSlug: 'median-of-two-sorted-arrays',
+    prerequisiteSlug: 'order-statistics',
+    reason:
+      'A median is the middle order statistic of the combined sorted values.',
+  },
 ] as const
 
 /**
@@ -594,8 +613,13 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'jump-search',
       'interpolation-search',
       'exponential-search',
+      'median-of-two-sorted-arrays',
     ],
-    practiceSlugs: ['find-an-element', 'find-target-sorted-array'],
+    practiceSlugs: [
+      'find-an-element',
+      'find-target-sorted-array',
+      'median-of-two-sorted-arrays',
+    ],
     hubHref: '/algorithms/searching',
     comparisonHref: '/algorithms/searching/comparison',
     comparisonTitle: 'Searching Comparison',

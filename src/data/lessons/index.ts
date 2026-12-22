@@ -52,6 +52,7 @@ import { inversionCount } from './inversion-count'
 import { countSmallerElements } from './count-smaller-elements'
 import { orderStatistics } from './order-statistics'
 import { quickselectDeepDive } from './quickselect-deep-dive'
+import { medianOfTwoSortedArrays } from './median-of-two-sorted-arrays'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
 
@@ -133,6 +134,7 @@ export const lessons: Lesson[] = [
   countSmallerElements,
   orderStatistics,
   quickselectDeepDive,
+  medianOfTwoSortedArrays,
 ]
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]))

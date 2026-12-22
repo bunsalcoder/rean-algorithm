@@ -14,6 +14,7 @@ import { countSmallerMergeSort } from '../../../algorithms/data-structures/count
 import { countInversionsMergeSort } from '../../../algorithms/data-structures/inversionCount'
 import { kthSmallest } from '../../../algorithms/sorting/orderStatistics'
 import { kthSmallestByScheme } from '../../../algorithms/sorting/quickselectDeepDive'
+import { findMedianOfTwoSortedArrays } from '../../../algorithms/searching/medianOfTwoSortedArrays'
 import { binarySearch } from '../../../lib/binarySearch'
 import { linearSearch } from '../../../lib/linearSearch'
 import type { PracticeComparableValue, PracticeTestCaseInput } from './types'
@@ -150,6 +151,12 @@ export function runTrustedReference(
         pivotStrategy: 'last',
       })
 
+    case 'median-of-two-sorted-arrays':
+      return findMedianOfTwoSortedArrays(
+        asNumberArray(input.a),
+        asNumberArray(input.b),
+      )
+
     default:
       throw new Error(
         `No trusted reference implementation is registered for “${problemSlug}”.`,
@@ -176,6 +183,7 @@ export function hasTrustedReference(problemSlug: string): boolean {
       case 'count-smaller-elements':
       case 'kth-smallest-element':
       case 'quickselect-partition-strategies':
+      case 'median-of-two-sorted-arrays':
         return true
       default:
         return false
