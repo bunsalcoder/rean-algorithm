@@ -25,6 +25,7 @@ import { MosAlgorithmVisualization } from '../visualizations/MosAlgorithmVisuali
 import { CoordinateCompressionVisualization } from '../visualizations/CoordinateCompressionVisualization'
 import { InversionCountVisualization } from '../visualizations/InversionCountVisualization'
 import { CountSmallerElementsVisualization } from '../visualizations/CountSmallerElementsVisualization'
+import { OrderStatisticsVisualization } from '../visualizations/OrderStatisticsVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -340,6 +341,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <CountSmallerElementsVisualization />
   }
 
+  if (visualization.type === 'order-statistics') {
+    return <OrderStatisticsVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -398,7 +403,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'mos-algorithm' ||
     visualization.type === 'coordinate-compression' ||
     visualization.type === 'inversion-count' ||
-    visualization.type === 'count-smaller-elements'
+    visualization.type === 'count-smaller-elements' ||
+    visualization.type === 'order-statistics'
 
   return (
     <LessonSection id="visualization">

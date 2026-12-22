@@ -12,6 +12,7 @@ import { isValidAnagram } from '../../../algorithms/array-string/validAnagram'
 import { compress } from '../../../algorithms/data-structures/coordinateCompression'
 import { countSmallerMergeSort } from '../../../algorithms/data-structures/countSmallerElements'
 import { countInversionsMergeSort } from '../../../algorithms/data-structures/inversionCount'
+import { kthSmallest } from '../../../algorithms/sorting/orderStatistics'
 import { binarySearch } from '../../../lib/binarySearch'
 import { linearSearch } from '../../../lib/linearSearch'
 import type { PracticeComparableValue, PracticeTestCaseInput } from './types'
@@ -139,6 +140,9 @@ export function runTrustedReference(
     case 'count-smaller-elements':
       return countSmallerMergeSort(asNumberArray(input.arr))
 
+    case 'kth-smallest-element':
+      return kthSmallest(asNumberArray(input.arr), asNumber(input.k, 'k'))
+
     default:
       throw new Error(
         `No trusted reference implementation is registered for “${problemSlug}”.`,
@@ -163,6 +167,7 @@ export function hasTrustedReference(problemSlug: string): boolean {
       case 'compress-coordinates':
       case 'count-inversions':
       case 'count-smaller-elements':
+      case 'kth-smallest-element':
         return true
       default:
         return false

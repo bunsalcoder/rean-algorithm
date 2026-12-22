@@ -208,7 +208,10 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('inversion-count')?.slug).toBe(
       'count-smaller-elements',
     )
-    expect(getNextLessonInOrder('count-smaller-elements')).toBeUndefined()
+    expect(getNextLessonInOrder('count-smaller-elements')?.slug).toBe(
+      'order-statistics',
+    )
+    expect(getNextLessonInOrder('order-statistics')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -598,6 +601,9 @@ describe('recommendNextLearningAction', () => {
     expect(getNextLessonInOrder('inversion-count')?.href).toBe(
       '/learn/count-smaller-elements',
     )
+    expect(getNextLessonInOrder('count-smaller-elements')?.href).toBe(
+      '/learn/order-statistics',
+    )
 
     const afterGraph = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
@@ -756,23 +762,45 @@ describe('recommendNextLearningAction', () => {
       '/learn/count-smaller-elements',
     )
 
-    const atEnd = recommendNextLearningAction({
+    const afterCountSmaller = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'count-smaller-elements',
     })
-    expect(atEnd.status).toBe('recommend')
-    if (atEnd.status !== 'recommend') {
+    expect(afterCountSmaller.status).toBe('recommend')
+    if (afterCountSmaller.status !== 'recommend') {
       return
     }
     // Counting Smaller Elements lists Inversion Count / Merge Sort / Fenwick /
-    // Coordinate Compression as soft prerequisites, so the end-of-order action
-    // prefers a review tip.
-    expect(atEnd.kind).toBe('review_prerequisite')
+    // Coordinate Compression as soft prerequisites, so the recommend tip
+    // prefers a review. Lesson order still continues to Order Statistics.
+    expect(afterCountSmaller.kind).toBe('review_prerequisite')
     expect([
       '/learn/inversion-count',
       '/learn/merge-sort',
       '/learn/fenwick-tree',
       '/learn/coordinate-compression',
+    ]).toContain(afterCountSmaller.href)
+    expect(getNextLessonInOrder('count-smaller-elements')?.href).toBe(
+      '/learn/order-statistics',
+    )
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'order-statistics',
+    })
+    expect(atEnd.status).toBe('recommend')
+    if (atEnd.status !== 'recommend') {
+      return
+    }
+    // Order Statistics lists Quick Sort / Heap / Priority Queue /
+    // Frequency Counting as soft prerequisites, so the end-of-order action
+    // prefers a review tip.
+    expect(atEnd.kind).toBe('review_prerequisite')
+    expect([
+      '/learn/quick-sort',
+      '/learn/heap',
+      '/learn/priority-queue',
+      '/learn/frequency-counting',
     ]).toContain(atEnd.href)
   })
 

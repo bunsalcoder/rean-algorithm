@@ -506,5 +506,10 @@ function countSmallerFenwick(arr: readonly number[]): number[] {
     href: '/learn/inversion-count',
   },
 
+  nextLesson: {
+    title: 'Order Statistics: Kth Smallest and Kth Largest',
+    href: '/learn/order-statistics',
+  },
+
   categoryHref: '/data-structures',
 }
