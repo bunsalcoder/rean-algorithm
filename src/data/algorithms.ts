@@ -158,6 +158,17 @@ export const algorithms: AlgorithmItem[] = [
     status: 'available',
   },
   {
+    id: 'count-smaller-elements',
+    title: 'Counting Smaller Elements to the Right',
+    description:
+      'For each index, count strictly smaller values to the right with brute force, Merge Sort, or Fenwick Tree + compression.',
+    href: '/learn/count-smaller-elements',
+    lessonSlug: 'count-smaller-elements',
+    categoryId: 'sorting',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
+  {
     id: 'quick-sort',
     title: 'Quick Sort',
     description:

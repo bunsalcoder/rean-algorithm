@@ -542,6 +542,50 @@ export const practiceTestCases: PracticeTestCase[] = [
     expected: 0,
     feedback: 'Strict > is required; equal values contribute nothing.',
   },
+
+  // —— Count Smaller Elements ——
+  {
+    id: 'count-smaller-sample',
+    problemSlug: 'count-smaller-elements',
+    kind: 'sample',
+    description: 'Lesson example [5, 2, 6, 1].',
+    input: { arr: [5, 2, 6, 1] },
+    expected: [2, 1, 1, 0],
+    feedback: '5 sees 2 and 1; 2 sees 1; 6 sees 1; 1 sees nothing.',
+  },
+  {
+    id: 'count-smaller-normal-reversed',
+    problemSlug: 'count-smaller-elements',
+    kind: 'normal',
+    description: 'Reverse-sorted [3, 2, 1].',
+    input: { arr: [3, 2, 1] },
+    expected: [2, 1, 0],
+  },
+  {
+    id: 'count-smaller-normal-negatives',
+    problemSlug: 'count-smaller-elements',
+    kind: 'normal',
+    description: 'Negatives [-1, -2, 0].',
+    input: { arr: [-1, -2, 0] },
+    expected: [1, 0, 0],
+  },
+  {
+    id: 'count-smaller-edge-equals',
+    problemSlug: 'count-smaller-elements',
+    kind: 'edge',
+    description: 'All equal values contribute nothing.',
+    input: { arr: [2, 2, 2] },
+    expected: [0, 0, 0],
+    feedback: 'Strictly smaller is required; equals do not count.',
+  },
+  {
+    id: 'count-smaller-edge-sorted',
+    problemSlug: 'count-smaller-elements',
+    kind: 'edge',
+    description: 'Already sorted — every count is 0.',
+    input: { arr: [1, 2, 3] },
+    expected: [0, 0, 0],
+  },
 ]
 
 const casesBySlug = new Map<string, PracticeTestCase[]>()

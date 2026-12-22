@@ -1499,4 +1499,216 @@ function upperBound(sortedValues: readonly number[], target: number): number {
       'divide-and-conquer',
     ],
   },
+  {
+    id: 'practice-count-smaller-elements',
+    slug: 'count-smaller-elements',
+    title: 'Count Smaller Elements to the Right',
+    difficulty: 'Intermediate',
+    category: 'Data Structures',
+    description:
+      'Given an integer array, return an array where each position contains the number of strictly smaller elements appearing to the right of the corresponding original element. Equal values do not count. You may use brute force for tiny inputs, or Merge Sort / Fenwick Tree + coordinate compression for O(n log n). Do not mutate the input.',
+    examples: [
+      {
+        input: 'arr = [5, 2, 6, 1]',
+        output: '[2, 1, 1, 0]',
+        explanation:
+          '5 sees smaller 2 and 1; 2 sees 1; 6 sees 1; 1 sees nothing to the right.',
+      },
+      {
+        input: 'arr = [3, 2, 1]',
+        output: '[2, 1, 0]',
+        explanation: 'Reverse-sorted: every later value is smaller.',
+      },
+      {
+        input: 'arr = [2, 2, 2]',
+        output: '[0, 0, 0]',
+        explanation: 'Equal values are not strictly smaller.',
+      },
+      {
+        input: 'arr = [-1, -2, 0]',
+        output: '[1, 0, 0]',
+        explanation: '-1 sees smaller -2; -2 and 0 have no smaller values to the right.',
+      },
+      {
+        input: 'Why do equal elements not count?',
+        output:
+          'The problem asks for strictly smaller values. Equals fail arr[j] < arr[i].',
+        explanation:
+          'Merge Sort takes the left value when values are equal; Fenwick queries strictly smaller ranks.',
+      },
+      {
+        input:
+          'For Fenwick ranks, which prefix query counts strictly smaller already-seen values for rank r (r > 0)?',
+        output: 'prefixSum(r - 1)',
+        explanation:
+          'Querying up to r − 1 excludes the current rank, so equals do not contribute.',
+      },
+      {
+        input: 'How are original indices preserved in the Merge Sort approach?',
+        output:
+          'Each value travels as (value, originalIndex). Moved-right counts are added to result[originalIndex].',
+        explanation:
+          'After halves are sorted, working positions no longer match original order, so the stored index is required.',
+      },
+      {
+        input: 'Compare brute force and the optimized approaches.',
+        output:
+          'Brute force is O(n²) time and O(n) extra space. Merge Sort and Fenwick + compression are O(n log n) time and O(n) extra space.',
+        explanation:
+          'Use brute force to verify tiny arrays; use an optimized method as n grows. All three must agree.',
+      },
+    ],
+    constraints: [
+      '0 ≤ arr.length ≤ 10^5 for the O(n log n) methods',
+      'Values are safe integers when using JavaScript number',
+      'Do not mutate the input array',
+      'Equal values must not contribute to any count',
+      'Negative values are allowed',
+    ],
+    hints: [
+      'Brute force: for each i, scan j > i and count arr[j] < arr[i].',
+      'Merge Sort: keep original indices; when taking a left value, add how many right-half values already moved.',
+      'Fenwick: compress → walk right to left → query prefixSum(rank − 1) → store → update.',
+      'Cross-check all three approaches on small arrays.',
+    ],
+    approach: [
+      'Start from the definition: for each index, count strictly smaller later values.',
+      'For O(n log n), either extend Merge Sort with indexed values or maintain a Fenwick frequency tree over ranks.',
+      'Keep merges stable on equals and Fenwick queries strictly smaller so duplicates never count.',
+      'Work on copies / immutable snapshots so the original input is unchanged.',
+    ],
+    complexity: {
+      time: 'O(n log n) optimized · O(n²) brute force',
+      space: 'O(n)',
+      notes: [
+        'Compression for Fenwick is O(n log n). Each query/update is O(log n).',
+        'The result array itself uses O(n) space on every approach.',
+      ],
+    },
+    solutions: {
+      python: `def count_smaller(arr):
+    n = len(arr)
+    items = [(arr[i], i) for i in range(n)]
+    result = [0] * n
+
+    def merge(lo, mid, hi):
+        buf = []
+        left, right, moved = lo, mid + 1, 0
+        while left <= mid and right <= hi:
+            if items[right][0] < items[left][0]:
+                buf.append(items[right])
+                right += 1
+                moved += 1
+            else:
+                result[items[left][1]] += moved
+                buf.append(items[left])
+                left += 1
+        while left <= mid:
+            result[items[left][1]] += moved
+            buf.append(items[left])
+            left += 1
+        while right <= hi:
+            buf.append(items[right])
+            right += 1
+        items[lo:hi + 1] = buf
+
+    def sort_and_count(lo, hi):
+        if lo >= hi:
+            return
+        mid = (lo + hi) // 2
+        sort_and_count(lo, mid)
+        sort_and_count(mid + 1, hi)
+        merge(lo, mid, hi)
+
+    sort_and_count(0, n - 1)
+    return result`,
+      javascript: `function countSmaller(arr) {
+  const items = arr.map((value, index) => ({ value, index }));
+  const result = new Array(arr.length).fill(0);
+
+  function merge(lo, mid, hi) {
+    const buf = [];
+    let left = lo, right = mid + 1, moved = 0;
+    while (left <= mid && right <= hi) {
+      if (items[right].value < items[left].value) {
+        buf.push(items[right++]);
+        moved++;
+      } else {
+        result[items[left].index] += moved;
+        buf.push(items[left++]);
+      }
+    }
+    while (left <= mid) {
+      result[items[left].index] += moved;
+      buf.push(items[left++]);
+    }
+    while (right <= hi) buf.push(items[right++]);
+    for (let i = 0; i < buf.length; i++) items[lo + i] = buf[i];
+  }
+
+  function sortAndCount(lo, hi) {
+    if (lo >= hi) return;
+    const mid = (lo + hi) >> 1;
+    sortAndCount(lo, mid);
+    sortAndCount(mid + 1, hi);
+    merge(lo, mid, hi);
+  }
+
+  sortAndCount(0, arr.length - 1);
+  return result;
+}`,
+      typescript: `function countSmaller(arr: readonly number[]): number[] {
+  const items = arr.map((value, index) => ({ value, index }))
+  const result = new Array<number>(arr.length).fill(0)
+
+  function merge(lo: number, mid: number, hi: number): void {
+    const buf: { value: number; index: number }[] = []
+    let left = lo
+    let right = mid + 1
+    let moved = 0
+    while (left <= mid && right <= hi) {
+      if (items[right]!.value < items[left]!.value) {
+        buf.push(items[right]!)
+        right += 1
+        moved += 1
+      } else {
+        result[items[left]!.index] += moved
+        buf.push(items[left]!)
+        left += 1
+      }
+    }
+    while (left <= mid) {
+      result[items[left]!.index] += moved
+      buf.push(items[left]!)
+      left += 1
+    }
+    while (right <= hi) {
+      buf.push(items[right]!)
+      right += 1
+    }
+    for (let i = 0; i < buf.length; i += 1) items[lo + i] = buf[i]!
+  }
+
+  function sortAndCount(lo: number, hi: number): void {
+    if (lo >= hi) return
+    const mid = (lo + hi) >> 1
+    sortAndCount(lo, mid)
+    sortAndCount(mid + 1, hi)
+    merge(lo, mid, hi)
+  }
+
+  sortAndCount(0, arr.length - 1)
+  return result
+}`,
+    },
+    relatedLessonSlug: 'count-smaller-elements',
+    relatedLessonHref: '/learn/count-smaller-elements',
+    tags: [
+      'count-smaller-elements',
+      'inversion-count',
+      'merge-sort',
+      'fenwick-tree',
+      'coordinate-compression',
+    ],
+  },
 ]

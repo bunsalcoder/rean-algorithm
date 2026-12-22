@@ -29,6 +29,7 @@ export type DataStructureId =
   | 'mos-algorithm'
   | 'coordinate-compression'
   | 'inversion-count'
+  | 'count-smaller-elements'
 
 export type DataStructureOperation = {
   name: string
@@ -1088,6 +1089,54 @@ export const dataStructures: DataStructure[] = [
     hrefLabel: 'Learn Counting Inversions',
     accent: 'purple',
   },
+  {
+    id: 'count-smaller-elements',
+    name: 'Counting Smaller Elements to the Right',
+    description:
+      'For each index, count strictly smaller values appearing later, using brute force, indexed Merge Sort, or a Fenwick frequency tree over compressed ranks.',
+    organization:
+      'Brute force scans every later index. Merge Sort keeps original indices and adds already-moved right-half counts. Fenwick + compression processes right to left with strictly-smaller prefix queries.',
+    useCase: 'Report per-index smaller-to-the-right counts in O(n log n)',
+    useCases: [
+      'Interview and contest “count of smaller numbers after self” problems',
+      'Per-index form of inversion counting',
+      'Relative ranking by how many later values sit below each element',
+      'Teaching indexed Merge Sort and Fenwick ranking',
+    ],
+    operations: [
+      {
+        name: 'Brute force counts',
+        complexity: 'O(n²)',
+        note: 'Nested loops; O(n) extra space for the result',
+      },
+      {
+        name: 'Merge Sort counts',
+        complexity: 'O(n log n)',
+        note: 'Add already-moved strictly smaller right-half values',
+      },
+      {
+        name: 'Fenwick + compression',
+        complexity: 'O(n log n)',
+        note: 'Right-to-left strictly-smaller queries on ranks',
+      },
+    ],
+    advantages: [
+      'Two independent O(n log n) methods that cross-check each other',
+      'Connects sorting (Merge Sort) with order-statistic trees (Fenwick)',
+      'Handles negatives, duplicates, and large values via compression',
+    ],
+    limitations: [
+      'Brute force is too slow for large n',
+      'Optimized methods need O(n) auxiliary memory',
+      'Fenwick ranking assumes a total order and safe integer coordinates in JS',
+    ],
+    complexityNote:
+      'Brute force is Θ(n²). Merge Sort and Fenwick + compression are O(n log n) time and O(n) extra space. Equal values never count. Summing the result equals the inversion count.',
+    availability: 'available',
+    href: '/learn/count-smaller-elements',
+    hrefLabel: 'Learn Counting Smaller Elements',
+    accent: 'violet',
+  },
 ]
 
 export const structureScenarios: StructureScenario[] = [
@@ -1267,6 +1316,14 @@ export const structureScenarios: StructureScenario[] = [
     rationale:
       'Merge Sort counts cross inversions during merges, or a Fenwick frequency tree over compressed ranks answers strictly-smaller queries right-to-left in O(n log n).',
   },
+  {
+    id: 'count-smaller-to-the-right',
+    need: 'Need per-index counts of strictly smaller values to the right',
+    structureId: 'count-smaller-elements',
+    structureName: 'Counting Smaller Elements to the Right',
+    rationale:
+      'Indexed Merge Sort adds already-moved right-half counts, or a Fenwick frequency tree over compressed ranks answers strictly-smaller queries right-to-left. The result is the per-index form of inversion counting.',
+  },
 ]
 
 export const dataStructureLearningPath: DataStructureLearningStep[] = [
@@ -1314,7 +1371,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'trees-heaps',
     title: 'Trees, Heaps, and Priority Queues',
     description:
-      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, Lazy Propagation for range updates, Sparse Table for static O(1) idempotent queries, Square Root Decomposition for simple O(√n) block-based range work, Mo’s Algorithm for offline queries, Coordinate Compression for ranking sparse values, and Counting Inversions with Merge Sort or Fenwick + compression.',
+      'Start with Binary Search Tree, continue to AVL and Red-Black, then Heap mechanics, Priority Queue, Trie, Fenwick Tree for dynamic prefix sums, Segment Tree for range queries with point updates, Lazy Propagation for range updates, Sparse Table for static O(1) idempotent queries, Square Root Decomposition for simple O(√n) block-based range work, Mo’s Algorithm for offline queries, Coordinate Compression for ranking sparse values, Counting Inversions with Merge Sort or Fenwick + compression, and Counting Smaller Elements to the Right as the per-index form of that count.',
     availability: 'available',
     href: '/learn/binary-search-tree',
   },
@@ -1330,7 +1387,7 @@ export const dataStructureLearningPath: DataStructureLearningStep[] = [
     id: 'specialized',
     title: 'Specialized Structures such as Tries',
     description:
-      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1); Square Root Decomposition offers simple O(√n) block queries with updates; Mo’s Algorithm reorders offline queries with the same √n block idea; Coordinate Compression ranks sparse values; Counting Inversions applies Merge Sort and Fenwick ranking to out-of-order pairs.',
+      'Explore prefix trees for autocomplete-style string dictionaries once the core structures click. Union-Find lives on the graphs path after MST. Fenwick Trees cover dynamic prefix sums; Segment Trees add general range aggregates; Lazy Propagation extends them to range updates; Sparse Tables answer static min / max / GCD in O(1); Square Root Decomposition offers simple O(√n) block queries with updates; Mo’s Algorithm reorders offline queries with the same √n block idea; Coordinate Compression ranks sparse values; Counting Inversions applies Merge Sort and Fenwick ranking to out-of-order pairs; Counting Smaller Elements to the Right reports those pairs per index.',
     availability: 'available',
     href: '/learn/trie',
   },
