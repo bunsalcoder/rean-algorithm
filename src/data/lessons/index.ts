@@ -55,6 +55,7 @@ import { quickselectDeepDive } from './quickselect-deep-dive'
 import { medianOfTwoSortedArrays } from './median-of-two-sorted-arrays'
 import { binarySearchOnAnswer } from './binary-search-on-answer'
 import { aggressiveCows } from './aggressive-cows'
+import { bookAllocation } from './book-allocation'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
 
@@ -139,6 +140,7 @@ export const lessons: Lesson[] = [
   medianOfTwoSortedArrays,
   binarySearchOnAnswer,
   aggressiveCows,
+  bookAllocation,
 ]
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]))

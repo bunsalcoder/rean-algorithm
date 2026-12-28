@@ -813,6 +813,50 @@ export const practiceTestCases: PracticeTestCase[] = [
     input: { positions: [1, 2, 4], k: 1 },
     expected: 0,
   },
+
+  // —— Book Allocation ——
+  {
+    id: 'book-allocation-sample',
+    problemSlug: 'book-allocation',
+    kind: 'sample',
+    description: 'Lesson pages [12, 34, 67, 90] with 2 students.',
+    input: { pages: [12, 34, 67, 90], k: 2 },
+    expected: 113,
+    feedback:
+      'Allocation [12, 34, 67] and [90] has maximum 113. Limit 112 is infeasible.',
+  },
+  {
+    id: 'book-allocation-normal-second-example',
+    problemSlug: 'book-allocation',
+    kind: 'normal',
+    description: 'Second lesson array [10, 20, 30, 40] with 2 students.',
+    input: { pages: [10, 20, 30, 40], k: 2 },
+    expected: 60,
+  },
+  {
+    id: 'book-allocation-normal-one-student',
+    problemSlug: 'book-allocation',
+    kind: 'normal',
+    description: 'One student receives every book, so the answer is the total sum.',
+    input: { pages: [12, 34, 67, 90], k: 1 },
+    expected: 203,
+  },
+  {
+    id: 'book-allocation-edge-one-book-each',
+    problemSlug: 'book-allocation',
+    kind: 'edge',
+    description: 'When k equals the number of books, the answer is the largest book.',
+    input: { pages: [12, 34, 67, 90], k: 4 },
+    expected: 90,
+  },
+  {
+    id: 'book-allocation-edge-zeros',
+    problemSlug: 'book-allocation',
+    kind: 'edge',
+    description: 'Zero-page books may share a student without increasing the maximum.',
+    input: { pages: [0, 0, 10], k: 2 },
+    expected: 10,
+  },
 ]
 
 const casesBySlug = new Map<string, PracticeTestCase[]>()

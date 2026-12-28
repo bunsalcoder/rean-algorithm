@@ -30,6 +30,7 @@ import { QuickselectDeepDiveVisualization } from '../visualizations/QuickselectD
 import { MedianOfTwoSortedArraysVisualization } from '../visualizations/MedianOfTwoSortedArraysVisualization'
 import { BinarySearchOnAnswerVisualization } from '../visualizations/BinarySearchOnAnswerVisualization'
 import { AggressiveCowsVisualization } from '../visualizations/AggressiveCowsVisualization'
+import { BookAllocationVisualization } from '../visualizations/BookAllocationVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -365,6 +366,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <AggressiveCowsVisualization />
   }
 
+  if (visualization.type === 'book-allocation') {
+    return <BookAllocationVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -428,7 +433,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'quickselect-deep-dive' ||
     visualization.type === 'median-of-two-sorted-arrays' ||
     visualization.type === 'binary-search-on-answer' ||
-    visualization.type === 'aggressive-cows'
+    visualization.type === 'aggressive-cows' ||
+    visualization.type === 'book-allocation'
 
   return (
     <LessonSection id="visualization">

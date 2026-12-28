@@ -182,6 +182,16 @@ const SUPPORT_BY_SLUG: Record<string, ProblemValidationSupport> = {
     conceptHint:
       'Sort the stalls, then binary-search the last distance that still lets a greedy scan place at least k objects.',
   },
+  'book-allocation': {
+    slug: 'book-allocation',
+    candidateMode: 'check_example_answer',
+    referenceSupported: true,
+    answerKind: 'number',
+    answerLabel: 'Minimum maximum pages',
+    answerPlaceholder: 'e.g. 113',
+    conceptHint:
+      'Search page limits from the thickest book to the total sum, and keep the first limit that greedy packing can finish with at most k students.',
+  },
 }
 
 export const VALIDATION_MODE_LABEL =
