@@ -56,6 +56,7 @@ import { medianOfTwoSortedArrays } from './median-of-two-sorted-arrays'
 import { binarySearchOnAnswer } from './binary-search-on-answer'
 import { aggressiveCows } from './aggressive-cows'
 import { bookAllocation } from './book-allocation'
+import { paintersPartition } from './painters-partition'
 import { validAnagram } from './valid-anagram'
 import type { Lesson, LessonTocItem } from './types'
 
@@ -141,6 +142,7 @@ export const lessons: Lesson[] = [
   binarySearchOnAnswer,
   aggressiveCows,
   bookAllocation,
+  paintersPartition,
 ]
 
 const lessonsBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]))

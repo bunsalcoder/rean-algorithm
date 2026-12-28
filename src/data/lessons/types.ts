@@ -70,6 +70,7 @@ export type LessonVisualizationType =
   | 'binary-search-on-answer'
   | 'aggressive-cows'
   | 'book-allocation'
+  | 'painters-partition'
 
 export type LessonVisualization = {
   title: string

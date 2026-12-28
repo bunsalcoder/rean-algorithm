@@ -103,6 +103,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'binary-search-on-answer',
   'aggressive-cows',
   'book-allocation',
+  'painters-partition',
 ] as const
 
 /**
@@ -600,6 +601,18 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Aggressive Cows already combines a greedy check with binary search on a candidate answer, in the opposite direction.',
   },
+  {
+    lessonSlug: 'painters-partition',
+    prerequisiteSlug: 'binary-search-on-answer',
+    reason:
+      "Painter's Partition uses the minimum-feasible binary-search pattern from Binary Search on Answer.",
+  },
+  {
+    lessonSlug: 'painters-partition',
+    prerequisiteSlug: 'book-allocation',
+    reason:
+      'Book Allocation already minimizes a maximum contiguous workload with greedy packing and binary search on a candidate limit.',
+  },
 ] as const
 
 /**
@@ -656,6 +669,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'binary-search-on-answer',
       'aggressive-cows',
       'book-allocation',
+      'painters-partition',
     ],
     practiceSlugs: [
       'find-an-element',

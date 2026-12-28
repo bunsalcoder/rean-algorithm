@@ -563,6 +563,11 @@ function splitArrayLargestSum(nums: readonly number[], k: number): number {
         description:
           'The comparison page shows how Linear, Binary, Jump, Interpolation, and Exponential search discard candidates. Binary search on answer is the same elimination idea applied to answers rather than stored keys.',
       },
+      {
+        title: "Painter's Partition (/learn/painters-partition)",
+        description:
+          "Painter's Partition minimizes the maximum contiguous board workload of k painters. It is the same minimum-feasible search as Split Array Largest Sum, told with boards and painters.",
+      },
     ],
   },
 
