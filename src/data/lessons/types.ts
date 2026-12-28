@@ -67,6 +67,7 @@ export type LessonVisualizationType =
   | 'order-statistics'
   | 'quickselect-deep-dive'
   | 'median-of-two-sorted-arrays'
+  | 'binary-search-on-answer'
 
 export type LessonVisualization = {
   title: string

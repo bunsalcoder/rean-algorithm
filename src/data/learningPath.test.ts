@@ -217,8 +217,11 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('quickselect-deep-dive')?.slug).toBe(
       'median-of-two-sorted-arrays',
     )
+    expect(getNextLessonInOrder('median-of-two-sorted-arrays')?.slug).toBe(
+      'binary-search-on-answer',
+    )
     expect(
-      getNextLessonInOrder('median-of-two-sorted-arrays'),
+      getNextLessonInOrder('binary-search-on-answer'),
     ).toBeUndefined()
   })
 
@@ -839,22 +842,42 @@ describe('recommendNextLearningAction', () => {
       '/learn/median-of-two-sorted-arrays',
     )
 
-    const atEnd = recommendNextLearningAction({
+    const afterMedian = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'median-of-two-sorted-arrays',
+    })
+    expect(afterMedian.status).toBe('recommend')
+    if (afterMedian.status !== 'recommend') {
+      return
+    }
+    // Median of Two Sorted Arrays lists Binary Search / Merge Sort /
+    // Order Statistics as soft prerequisites, so the recommend tip
+    // prefers a review. Lesson order still continues to Binary Search
+    // on Answer.
+    expect(afterMedian.kind).toBe('review_prerequisite')
+    expect([
+      '/learn/binary-search',
+      '/learn/merge-sort',
+      '/learn/order-statistics',
+    ]).toContain(afterMedian.href)
+    expect(getNextLessonInOrder('median-of-two-sorted-arrays')?.href).toBe(
+      '/learn/binary-search-on-answer',
+    )
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'binary-search-on-answer',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Median of Two Sorted Arrays lists Binary Search / Merge Sort /
-    // Order Statistics as soft prerequisites, so the end-of-order action
-    // prefers a review tip.
+    // Binary Search on Answer lists Binary Search / Median as soft
+    // prerequisites, so the end-of-order action prefers a review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
     expect([
       '/learn/binary-search',
-      '/learn/merge-sort',
-      '/learn/order-statistics',
+      '/learn/median-of-two-sorted-arrays',
     ]).toContain(atEnd.href)
   })
 

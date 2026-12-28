@@ -100,6 +100,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'order-statistics',
   'quickselect-deep-dive',
   'median-of-two-sorted-arrays',
+  'binary-search-on-answer',
 ] as const
 
 /**
@@ -561,6 +562,18 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'A median is the middle order statistic of the combined sorted values.',
   },
+  {
+    lessonSlug: 'binary-search-on-answer',
+    prerequisiteSlug: 'binary-search',
+    reason:
+      'Binary Search on Answer reuses the shrinking-interval idea from Binary Search, applied to candidate answers instead of array indices.',
+  },
+  {
+    lessonSlug: 'binary-search-on-answer',
+    prerequisiteSlug: 'median-of-two-sorted-arrays',
+    reason:
+      'Median of Two Sorted Arrays already searches a derived space rather than a stored target value.',
+  },
 ] as const
 
 /**
@@ -614,11 +627,13 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'interpolation-search',
       'exponential-search',
       'median-of-two-sorted-arrays',
+      'binary-search-on-answer',
     ],
     practiceSlugs: [
       'find-an-element',
       'find-target-sorted-array',
       'median-of-two-sorted-arrays',
+      'minimum-eating-speed',
     ],
     hubHref: '/algorithms/searching',
     comparisonHref: '/algorithms/searching/comparison',

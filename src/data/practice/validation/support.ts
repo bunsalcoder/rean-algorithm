@@ -162,6 +162,16 @@ const SUPPORT_BY_SLUG: Record<string, ProblemValidationSupport> = {
     conceptHint:
       'Both arrays must already be sorted. Odd combined length uses the middle value; even length averages the two middle values.',
   },
+  'minimum-eating-speed': {
+    slug: 'minimum-eating-speed',
+    candidateMode: 'check_example_answer',
+    referenceSupported: true,
+    answerKind: 'number',
+    answerLabel: 'Minimum speed',
+    answerPlaceholder: 'e.g. 4',
+    conceptHint:
+      'Binary-search the first speed whose ceiling hours do not exceed the available hours.',
+  },
 }
 
 export const VALIDATION_MODE_LABEL =

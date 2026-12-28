@@ -427,5 +427,10 @@ function binarySearchPartition(A, B):
     href: '/learn/quickselect-deep-dive',
   },
 
+  nextLesson: {
+    title: 'Binary Search on Answer',
+    href: '/learn/binary-search-on-answer',
+  },
+
   categoryHref: '/algorithms/searching',
 }

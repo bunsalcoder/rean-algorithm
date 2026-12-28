@@ -15,6 +15,7 @@ import { countInversionsMergeSort } from '../../../algorithms/data-structures/in
 import { kthSmallest } from '../../../algorithms/sorting/orderStatistics'
 import { kthSmallestByScheme } from '../../../algorithms/sorting/quickselectDeepDive'
 import { findMedianOfTwoSortedArrays } from '../../../algorithms/searching/medianOfTwoSortedArrays'
+import { minEatingSpeed } from '../../../algorithms/searching/binarySearchOnAnswer'
 import { binarySearch } from '../../../lib/binarySearch'
 import { linearSearch } from '../../../lib/linearSearch'
 import type { PracticeComparableValue, PracticeTestCaseInput } from './types'
@@ -157,6 +158,12 @@ export function runTrustedReference(
         asNumberArray(input.b),
       )
 
+    case 'minimum-eating-speed':
+      return minEatingSpeed(
+        asNumberArray(input.piles),
+        asNumber(input.hours, 'hours'),
+      )
+
     default:
       throw new Error(
         `No trusted reference implementation is registered for “${problemSlug}”.`,
@@ -184,6 +191,7 @@ export function hasTrustedReference(problemSlug: string): boolean {
       case 'kth-smallest-element':
       case 'quickselect-partition-strategies':
       case 'median-of-two-sorted-arrays':
+      case 'minimum-eating-speed':
         return true
       default:
         return false
