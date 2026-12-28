@@ -402,12 +402,22 @@ function allocateBooks(
         description:
           'Coordinate compression replaces large values with ranks while preserving order and ties. Book Allocation still needs actual page counts, because a workload is a sum of pages, not a rank.',
       },
+      {
+        title: "Painter's Partition (/learn/painters-partition)",
+        description:
+          "Painter's Partition is the same minimize-the-maximum contiguous partition. Painters and board lengths replace students and pages. The feasibility condition is still a greedy count of groups needed for a candidate limit.",
+      },
     ],
   },
 
   previousLesson: {
     title: 'Aggressive Cows: Maximum Minimum Distance',
     href: '/learn/aggressive-cows',
+  },
+
+  nextLesson: {
+    title: "Painter's Partition: Minimize the Maximum Workload",
+    href: '/learn/painters-partition',
   },
 
   categoryHref: '/algorithms/searching',

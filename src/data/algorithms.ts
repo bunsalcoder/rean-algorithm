@@ -312,6 +312,17 @@ export const algorithms: AlgorithmItem[] = [
     status: 'available',
   },
   {
+    id: 'painters-partition',
+    title: "Painter's Partition",
+    description:
+      'Minimize the maximum board workload assigned to any painter with greedy packing and binary search.',
+    href: '/learn/painters-partition',
+    lessonSlug: 'painters-partition',
+    categoryId: 'searching',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
+  {
     id: 'search-variations',
     title: 'Search Variations',
     description:

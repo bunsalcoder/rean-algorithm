@@ -206,6 +206,24 @@ export const searchingAlgorithms: SearchingAlgorithm[] = [
     useCase: 'Fair contiguous allocation of ordered work',
   },
   {
+    slug: 'painters-partition',
+    name: "Painter's Partition",
+    description:
+      'Assign boards in original order so the busiest painter finishes as early as possible.',
+    difficulty: 'Intermediate',
+    bestTime: 'O(n)',
+    averageTime: 'O(n log S)',
+    worstTime: 'O(n log S)',
+    requiresSortedData: false,
+    href: '/learn/painters-partition',
+    available: true,
+    pathDescription:
+      'Guess a workload limit, test greedy painting, and keep the first feasible maximum workload.',
+    pathComplexity: 'O(n log S)',
+    mainIdea: 'Binary-search the minimum feasible maximum workload',
+    useCase: 'Fair contiguous assignment of ordered boards',
+  },
+  {
     slug: 'rotated-sorted-array',
     name: 'Search in Rotated Sorted Array',
     description:
@@ -378,6 +396,12 @@ export const searchingLearningOrder: SearchingLearningOrderItem[] = [
     id: 'book-allocation',
     title: 'Book Allocation',
     href: '/learn/book-allocation',
+    available: true,
+  },
+  {
+    id: 'painters-partition',
+    title: "Painter's Partition",
+    href: '/learn/painters-partition',
     available: true,
   },
   {

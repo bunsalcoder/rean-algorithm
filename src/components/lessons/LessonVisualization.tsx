@@ -31,6 +31,7 @@ import { MedianOfTwoSortedArraysVisualization } from '../visualizations/MedianOf
 import { BinarySearchOnAnswerVisualization } from '../visualizations/BinarySearchOnAnswerVisualization'
 import { AggressiveCowsVisualization } from '../visualizations/AggressiveCowsVisualization'
 import { BookAllocationVisualization } from '../visualizations/BookAllocationVisualization'
+import { PaintersPartitionVisualization } from '../visualizations/PaintersPartitionVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -370,6 +371,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <BookAllocationVisualization />
   }
 
+  if (visualization.type === 'painters-partition') {
+    return <PaintersPartitionVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -434,7 +439,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'median-of-two-sorted-arrays' ||
     visualization.type === 'binary-search-on-answer' ||
     visualization.type === 'aggressive-cows' ||
-    visualization.type === 'book-allocation'
+    visualization.type === 'book-allocation' ||
+    visualization.type === 'painters-partition'
 
   return (
     <LessonSection id="visualization">

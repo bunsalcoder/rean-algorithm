@@ -226,7 +226,10 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('aggressive-cows')?.slug).toBe(
       'book-allocation',
     )
-    expect(getNextLessonInOrder('book-allocation')).toBeUndefined()
+    expect(getNextLessonInOrder('book-allocation')?.slug).toBe(
+      'painters-partition',
+    )
+    expect(getNextLessonInOrder('painters-partition')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -892,20 +895,32 @@ describe('recommendNextLearningAction', () => {
       '/learn/book-allocation',
     )
 
-    const atEnd = recommendNextLearningAction({
+    const afterBookAllocation = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'book-allocation',
+    })
+    expect(afterBookAllocation.status).toBe('recommend')
+    if (afterBookAllocation.status !== 'recommend') {
+      return
+    }
+    expect(getNextLessonInOrder('book-allocation')?.href).toBe(
+      '/learn/painters-partition',
+    )
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'painters-partition',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Book Allocation lists Binary Search on Answer / Aggressive Cows as
+    // Painter's Partition lists Binary Search on Answer / Book Allocation as
     // soft prerequisites, so the end-of-order action prefers a review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
     expect([
       '/learn/binary-search-on-answer',
-      '/learn/aggressive-cows',
+      '/learn/book-allocation',
     ]).toContain(atEnd.href)
   })
 
