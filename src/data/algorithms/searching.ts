@@ -152,6 +152,24 @@ export const searchingAlgorithms: SearchingAlgorithm[] = [
     useCase: 'Median of two ordered collections',
   },
   {
+    slug: 'binary-search-on-answer',
+    name: 'Binary Search on Answer',
+    description:
+      'Search a range of candidate answers with a monotonic feasibility check.',
+    difficulty: 'Intermediate',
+    bestTime: 'O(n)',
+    averageTime: 'O(n log R)',
+    worstTime: 'O(n log R)',
+    requiresSortedData: false,
+    href: '/learn/binary-search-on-answer',
+    available: true,
+    pathDescription:
+      'Guess a candidate answer, test feasibility, and discard half of the remaining range.',
+    pathComplexity: 'O(n log R)',
+    mainIdea: 'Binary-search a monotonic answer range',
+    useCase: 'Minimum or maximum feasible numeric answers',
+  },
+  {
     slug: 'rotated-sorted-array',
     name: 'Search in Rotated Sorted Array',
     description:
@@ -306,6 +324,12 @@ export const searchingLearningOrder: SearchingLearningOrderItem[] = [
     id: 'median-of-two-sorted-arrays',
     title: 'Median of Two Sorted Arrays',
     href: '/learn/median-of-two-sorted-arrays',
+    available: true,
+  },
+  {
+    id: 'binary-search-on-answer',
+    title: 'Binary Search on Answer',
+    href: '/learn/binary-search-on-answer',
     available: true,
   },
   {

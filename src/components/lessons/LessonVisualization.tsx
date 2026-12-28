@@ -28,6 +28,7 @@ import { CountSmallerElementsVisualization } from '../visualizations/CountSmalle
 import { OrderStatisticsVisualization } from '../visualizations/OrderStatisticsVisualization'
 import { QuickselectDeepDiveVisualization } from '../visualizations/QuickselectDeepDiveVisualization'
 import { MedianOfTwoSortedArraysVisualization } from '../visualizations/MedianOfTwoSortedArraysVisualization'
+import { BinarySearchOnAnswerVisualization } from '../visualizations/BinarySearchOnAnswerVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -355,6 +356,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <MedianOfTwoSortedArraysVisualization />
   }
 
+  if (visualization.type === 'binary-search-on-answer') {
+    return <BinarySearchOnAnswerVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -416,7 +421,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'count-smaller-elements' ||
     visualization.type === 'order-statistics' ||
     visualization.type === 'quickselect-deep-dive' ||
-    visualization.type === 'median-of-two-sorted-arrays'
+    visualization.type === 'median-of-two-sorted-arrays' ||
+    visualization.type === 'binary-search-on-answer'
 
   return (
     <LessonSection id="visualization">

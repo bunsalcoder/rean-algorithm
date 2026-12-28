@@ -727,6 +727,41 @@ export const practiceTestCases: PracticeTestCase[] = [
     input: { a: [-5, -3], b: [-4, -1, 0] },
     expected: -3,
   },
+
+  // —— Minimum Eating Speed ——
+  {
+    id: 'minimum-eating-speed-sample',
+    problemSlug: 'minimum-eating-speed',
+    kind: 'sample',
+    description: 'Lesson piles [3, 6, 7, 11] with 8 hours.',
+    input: { piles: [3, 6, 7, 11], hours: 8 },
+    expected: 4,
+    feedback: 'Speed 4 uses 8 hours. Speed 3 uses 10 hours.',
+  },
+  {
+    id: 'minimum-eating-speed-normal-one-hour-each',
+    problemSlug: 'minimum-eating-speed',
+    kind: 'normal',
+    description: 'One hour per pile forces the largest pile speed.',
+    input: { piles: [30, 11, 23, 4, 20], hours: 5 },
+    expected: 30,
+  },
+  {
+    id: 'minimum-eating-speed-normal-extra-hour',
+    problemSlug: 'minimum-eating-speed',
+    kind: 'normal',
+    description: 'One extra hour allows a slower speed than the largest pile.',
+    input: { piles: [30, 11, 23, 4, 20], hours: 6 },
+    expected: 23,
+  },
+  {
+    id: 'minimum-eating-speed-edge-single-pile',
+    problemSlug: 'minimum-eating-speed',
+    kind: 'edge',
+    description: 'A single pile can be split across the available hours.',
+    input: { piles: [12], hours: 4 },
+    expected: 3,
+  },
 ]
 
 const casesBySlug = new Map<string, PracticeTestCase[]>()

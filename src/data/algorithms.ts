@@ -279,6 +279,17 @@ export const algorithms: AlgorithmItem[] = [
     status: 'available',
   },
   {
+    id: 'binary-search-on-answer',
+    title: 'Binary Search on Answer',
+    description:
+      'Search a range of answers with a monotonic feasibility check.',
+    href: '/learn/binary-search-on-answer',
+    lessonSlug: 'binary-search-on-answer',
+    categoryId: 'searching',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
+  {
     id: 'search-variations',
     title: 'Search Variations',
     description:

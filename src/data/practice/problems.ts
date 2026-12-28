@@ -2263,4 +2263,154 @@ function upperBound(sortedValues: readonly number[], target: number): number {
       'merge',
     ],
   },
+  {
+    id: 'practice-minimum-eating-speed',
+    slug: 'minimum-eating-speed',
+    title: 'Minimum Eating Speed',
+    difficulty: 'Intermediate',
+    category: 'Searching',
+    description:
+      'A worker must finish several piles within a given number of hours. Each hour the worker chooses one pile and eats up to k items from it. Return the minimum integer speed k that finishes every pile on time. Do not mutate the input. Use binary search on the answer range, with a monotonic feasibility check.',
+    examples: [
+      {
+        input: 'piles = [3, 6, 7, 11], hours = 8',
+        output: '4',
+        explanation:
+          'At speed 4 the hours are 1+2+2+3 = 8. Speed 3 needs 10 hours.',
+      },
+      {
+        input: 'piles = [30, 11, 23, 4, 20], hours = 5',
+        output: '30',
+        explanation:
+          'There is one hour per pile, so the speed must be at least the largest pile.',
+      },
+      {
+        input: 'piles = [30, 11, 23, 4, 20], hours = 6',
+        output: '23',
+        explanation:
+          'One extra hour lets the worker split the largest pile. Speed 23 finishes in 6 hours.',
+      },
+      {
+        input: 'What is the monotonic feasibility pattern for this problem?',
+        output: 'false … false true … true; the first true speed is the answer',
+        explanation:
+          'A faster speed never needs more hours, so once a speed works every larger speed also works.',
+      },
+      {
+        input: 'What are the correct lower and upper bounds for piles [3, 6, 7, 11]?',
+        output: 'low = 1, high = 11',
+        explanation:
+          'The slowest positive speed is 1. The fastest useful speed is the largest pile.',
+      },
+      {
+        input:
+          'Trace minimum-feasible search on [3, 6, 7, 11] with 8 hours. What is the first midpoint, and is it feasible?',
+        output: 'mid = 6, feasible',
+        explanation:
+          'Range [1, 11], lower midpoint 6. Speed 6 finishes in 6 hours, so high becomes 6.',
+      },
+      {
+        input:
+          'Why is the upper midpoint required in a maximum-feasible search?',
+        output:
+          'With two remaining values, a lower midpoint equals low and low = mid would not advance.',
+        explanation:
+          'The upper midpoint is high when only two candidates remain, so a feasible update still moves.',
+      },
+      {
+        input:
+          'Is can(x) true only at x = 3 and again for x ≥ 11 a valid binary-search feasibility function?',
+        output: 'No. The labels are not monotonic.',
+        explanation:
+          'Binary search may discard the isolated feasible value 3 if it keeps only one side of a midpoint.',
+      },
+      {
+        input:
+          'Design can(rate) for the smallest daily rate that finishes jobs work[i] in d days.',
+        output: 'sum(ceil(work[i] / rate)) ≤ d',
+        explanation:
+          'Each job needs ceil(work[i] / rate) days at that rate. The check is monotonic in rate.',
+      },
+      {
+        input: 'piles = [12], hours = 4',
+        output: '3',
+        explanation: 'ceil(12 / 3) = 4, and speed 2 needs 6 hours.',
+      },
+    ],
+    constraints: [
+      '1 ≤ piles.length ≤ 10^4 for the efficient method',
+      'piles.length ≤ hours',
+      '1 ≤ piles[i] ≤ 10^9',
+      'Do not mutate the piles array',
+      'Return the minimum integer eating speed',
+    ],
+    hints: [
+      'The answer is a speed, not an index in the piles array.',
+      'Search speeds from 1 to the largest pile.',
+      'For a candidate speed k, add ceil(pile / k) over every pile and compare with the hour limit.',
+    ],
+    approach: [
+      'Reject impossible inputs, such as fewer hours than piles.',
+      'Set low = 1 and high = max(piles).',
+      'Binary-search the first speed whose required hours do not exceed the limit.',
+      'Use integer ceiling division so large piles stay exact.',
+    ],
+    complexity: {
+      time: 'O(n log M), where M is the largest pile',
+      space: 'O(1) extra space',
+      notes: [
+        'Each feasibility check scans every pile: O(n).',
+        'Binary search needs O(log M) checks.',
+      ],
+    },
+    solutions: {
+      python: `def min_eating_speed(piles, hours):
+    def can(speed):
+        return sum((pile + speed - 1) // speed for pile in piles) <= hours
+
+    low, high = 1, max(piles)
+    while low < high:
+        mid = low + (high - low) // 2
+        if can(mid):
+            high = mid
+        else:
+            low = mid + 1
+    return low`,
+      javascript: `function minEatingSpeed(piles, hours) {
+  const can = (speed) =>
+    piles.reduce((sum, pile) => sum + Math.floor((pile + speed - 1) / speed), 0) <= hours;
+  let low = 1;
+  let high = Math.max(...piles);
+  while (low < high) {
+    const mid = low + Math.floor((high - low) / 2);
+    if (can(mid)) high = mid;
+    else low = mid + 1;
+  }
+  return low;
+}`,
+      typescript: `function minEatingSpeed(piles: readonly number[], hours: number): number {
+  const can = (speed: number) =>
+    piles.reduce(
+      (sum, pile) => sum + Math.floor((pile + speed - 1) / speed),
+      0,
+    ) <= hours
+  let low = 1
+  let high = Math.max(...piles)
+  while (low < high) {
+    const mid = low + Math.floor((high - low) / 2)
+    if (can(mid)) high = mid
+    else low = mid + 1
+  }
+  return low
+}`,
+    },
+    relatedLessonSlug: 'binary-search-on-answer',
+    relatedLessonHref: '/learn/binary-search-on-answer',
+    tags: [
+      'binary-search',
+      'binary-search-on-answer',
+      'feasibility',
+      'monotonic',
+    ],
+  },
 ]
