@@ -2413,4 +2413,200 @@ function upperBound(sortedValues: readonly number[], target: number): number {
       'monotonic',
     ],
   },
+  {
+    id: 'practice-aggressive-cows',
+    slug: 'aggressive-cows',
+    title: 'Aggressive Cows',
+    difficulty: 'Intermediate',
+    category: 'Searching',
+    description:
+      'Given stall positions and k, place exactly k objects in distinct stalls so that the smallest pairwise distance is as large as possible. Return that maximum minimum distance. Do not mutate the input. Sort a copy, test a candidate distance with greedy placement, and binary-search the last feasible distance.',
+    examples: [
+      {
+        input: 'positions = [1, 2, 4, 8, 9], k = 3',
+        output: '3',
+        explanation:
+          'Placement [1, 4, 8] has minimum gap 3. Distance 4 cannot place three objects.',
+      },
+      {
+        input: 'positions = [1, 2, 8, 12, 17], k = 3',
+        output: '7',
+        explanation:
+          'Placement [1, 8, 17] has gaps 7 and 9. Distance 8 is infeasible.',
+      },
+      {
+        input: 'positions = [1, 1, 4, 8], k = 3',
+        output: '3',
+        explanation:
+          'The duplicate stall at 1 cannot be used for a positive distance. Placement [1, 4, 8] still works.',
+      },
+      {
+        input: 'positions = [-10, -5, 0, 6], k = 3',
+        output: '6',
+        explanation:
+          'Placement [-10, 0, 6] has minimum gap 6. Negative coordinates do not change the greedy rule.',
+      },
+      {
+        input:
+          'Trace greedy placement on [1, 2, 4, 8, 9] for candidate distance 3 and k = 3. Which stalls are chosen?',
+        output: '[1, 4, 8]',
+        explanation:
+          'Place 1, skip 2, accept 4 because the gap is 3, then accept 8 because the gap is 4.',
+      },
+      {
+        input:
+          'Is candidate distance 4 feasible for positions [1, 2, 4, 8, 9] and k = 3?',
+        output: 'false',
+        explanation:
+          'Greedy placement can take only 1 and 8. Stall 9 is only 1 away from 8.',
+      },
+      {
+        input: 'Why does earliest-valid greedy placement work?',
+        output:
+          'Each object takes the leftmost stall that meets the distance, leaving the longest remaining suffix.',
+        explanation:
+          'A later stall would only reduce the room left for the objects still to place.',
+      },
+      {
+        input:
+          'If candidate distance mid is feasible, how should a maximum-feasible search update the bounds?',
+        output: 'low = mid',
+        explanation:
+          'A feasible mid may be the last true value, so the search tries larger distances.',
+      },
+      {
+        input: 'Why is the feasibility condition “at least k” rather than “exactly k”?',
+        output:
+          'The greedy scan returns the maximum number of objects that fit; extras can be discarded.',
+        explanation:
+          'If more than k objects fit, any k of those stalls still satisfy the distance.',
+      },
+      {
+        input: 'positions = [4, 4, 4], k = 2',
+        output: '0',
+        explanation:
+          'The only possible gap between two identical coordinates is 0.',
+      },
+    ],
+    constraints: [
+      '1 ≤ positions.length ≤ 10^5 for the efficient method',
+      '1 ≤ k ≤ positions.length',
+      'positions[i] is a safe integer and may be negative',
+      'Duplicate coordinates are allowed',
+      'Do not mutate the positions array',
+      'Return the maximum minimum distance',
+    ],
+    hints: [
+      'The answer is a distance, not a stall index.',
+      'Sort a copy of the positions before placing objects.',
+      'For a candidate distance d, place each next object at the earliest stall that is at least d away from the previous placement.',
+      'Binary-search the last feasible distance with an upper midpoint.',
+    ],
+    approach: [
+      'Reject empty positions and impossible k values.',
+      'If k = 1, return 0 because there is no pair.',
+      'Sort a copy of the stalls.',
+      'Search distances from 0 to max − min. If the midpoint is feasible, keep it and search larger values.',
+      'A candidate is feasible when the greedy scan places at least k objects.',
+    ],
+    complexity: {
+      time: 'O(n log n + n log D), where D is the coordinate range',
+      space: 'O(n) for the sorted copy',
+      notes: [
+        'Sorting costs O(n log n).',
+        'Each feasibility check scans the stalls once: O(n).',
+        'Binary search needs O(log D) checks.',
+      ],
+    },
+    solutions: {
+      python: `def can_place_with_distance(positions, k, distance):
+    stalls = sorted(positions)
+    placed, last = 1, stalls[0]
+    for position in stalls[1:]:
+        if placed == k:
+            break
+        if position - last >= distance:
+            placed += 1
+            last = position
+    return placed >= k
+
+def aggressive_cows(positions, k):
+    if k == 1:
+        return 0
+    stalls = sorted(positions)
+    low, high = 0, stalls[-1] - stalls[0]
+    while low < high:
+        mid = low + (high - low + 1) // 2
+        if can_place_with_distance(stalls, k, mid):
+            low = mid
+        else:
+            high = mid - 1
+    return low`,
+      javascript: `function canPlaceWithDistance(positions, k, distance) {
+  const stalls = [...positions].sort((a, b) => a - b);
+  let placed = 1;
+  let last = stalls[0];
+  for (let i = 1; i < stalls.length; i += 1) {
+    if (placed === k) break;
+    if (stalls[i] - last >= distance) {
+      placed += 1;
+      last = stalls[i];
+    }
+  }
+  return placed >= k;
+}
+
+function aggressiveCows(positions, k) {
+  if (k === 1) return 0;
+  const stalls = [...positions].sort((a, b) => a - b);
+  let low = 0;
+  let high = stalls[stalls.length - 1] - stalls[0];
+  while (low < high) {
+    const mid = low + Math.ceil((high - low) / 2);
+    if (canPlaceWithDistance(stalls, k, mid)) low = mid;
+    else high = mid - 1;
+  }
+  return low;
+}`,
+      typescript: `function canPlaceWithDistance(
+  positions: readonly number[],
+  k: number,
+  distance: number,
+): boolean {
+  const stalls = [...positions].sort((left, right) => left - right)
+  let placed = 1
+  let last = stalls[0]!
+  for (let i = 1; i < stalls.length; i += 1) {
+    if (placed === k) break
+    if (stalls[i]! - last >= distance) {
+      placed += 1
+      last = stalls[i]!
+    }
+  }
+  return placed >= k
+}
+
+function aggressiveCows(positions: readonly number[], k: number): number {
+  if (k === 1) return 0
+  const stalls = [...positions].sort((left, right) => left - right)
+  let low = 0
+  let high = stalls[stalls.length - 1]! - stalls[0]!
+  while (low < high) {
+    const mid = low + Math.ceil((high - low) / 2)
+    if (canPlaceWithDistance(stalls, k, mid)) low = mid
+    else high = mid - 1
+  }
+  return low
+}`,
+    },
+    relatedLessonSlug: 'aggressive-cows',
+    relatedLessonHref: '/learn/aggressive-cows',
+    tags: [
+      'binary-search',
+      'binary-search-on-answer',
+      'greedy',
+      'aggressive-cows',
+      'maximum-feasible',
+    ],
+  },
 ]

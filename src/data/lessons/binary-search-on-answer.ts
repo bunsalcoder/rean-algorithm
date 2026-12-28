@@ -571,5 +571,10 @@ function splitArrayLargestSum(nums: readonly number[], k: number): number {
     href: '/learn/median-of-two-sorted-arrays',
   },
 
+  nextLesson: {
+    title: 'Aggressive Cows: Maximum Minimum Distance',
+    href: '/learn/aggressive-cows',
+  },
+
   categoryHref: '/algorithms/searching',
 }

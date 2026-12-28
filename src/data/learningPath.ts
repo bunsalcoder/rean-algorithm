@@ -101,6 +101,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'quickselect-deep-dive',
   'median-of-two-sorted-arrays',
   'binary-search-on-answer',
+  'aggressive-cows',
 ] as const
 
 /**
@@ -574,6 +575,18 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'Median of Two Sorted Arrays already searches a derived space rather than a stored target value.',
   },
+  {
+    lessonSlug: 'aggressive-cows',
+    prerequisiteSlug: 'binary-search-on-answer',
+    reason:
+      'Aggressive Cows uses the maximum-feasible binary-search pattern from Binary Search on Answer.',
+  },
+  {
+    lessonSlug: 'aggressive-cows',
+    prerequisiteSlug: 'binary-search',
+    reason:
+      'The distance search reuses the shrinking-interval idea from Binary Search.',
+  },
 ] as const
 
 /**
@@ -628,12 +641,14 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'exponential-search',
       'median-of-two-sorted-arrays',
       'binary-search-on-answer',
+      'aggressive-cows',
     ],
     practiceSlugs: [
       'find-an-element',
       'find-target-sorted-array',
       'median-of-two-sorted-arrays',
       'minimum-eating-speed',
+      'aggressive-cows',
     ],
     hubHref: '/algorithms/searching',
     comparisonHref: '/algorithms/searching/comparison',

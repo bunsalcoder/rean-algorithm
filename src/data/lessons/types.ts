@@ -68,6 +68,7 @@ export type LessonVisualizationType =
   | 'quickselect-deep-dive'
   | 'median-of-two-sorted-arrays'
   | 'binary-search-on-answer'
+  | 'aggressive-cows'
 
 export type LessonVisualization = {
   title: string

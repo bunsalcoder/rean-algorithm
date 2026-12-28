@@ -170,6 +170,24 @@ export const searchingAlgorithms: SearchingAlgorithm[] = [
     useCase: 'Minimum or maximum feasible numeric answers',
   },
   {
+    slug: 'aggressive-cows',
+    name: 'Aggressive Cows',
+    description:
+      'Place k objects in stalls so the smallest gap is as large as possible.',
+    difficulty: 'Intermediate',
+    bestTime: 'O(n)',
+    averageTime: 'O(n log n + n log D)',
+    worstTime: 'O(n log n + n log D)',
+    requiresSortedData: false,
+    href: '/learn/aggressive-cows',
+    available: true,
+    pathDescription:
+      'Sort the stalls, test a candidate gap with greedy placement, and keep the last feasible distance.',
+    pathComplexity: 'O(n log n + n log D)',
+    mainIdea: 'Binary-search the maximum feasible minimum distance',
+    useCase: 'Maximum-minimum spacing of k chosen positions',
+  },
+  {
     slug: 'rotated-sorted-array',
     name: 'Search in Rotated Sorted Array',
     description:
@@ -330,6 +348,12 @@ export const searchingLearningOrder: SearchingLearningOrderItem[] = [
     id: 'binary-search-on-answer',
     title: 'Binary Search on Answer',
     href: '/learn/binary-search-on-answer',
+    available: true,
+  },
+  {
+    id: 'aggressive-cows',
+    title: 'Aggressive Cows',
+    href: '/learn/aggressive-cows',
     available: true,
   },
   {

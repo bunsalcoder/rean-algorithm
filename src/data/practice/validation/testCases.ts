@@ -762,6 +762,57 @@ export const practiceTestCases: PracticeTestCase[] = [
     input: { piles: [12], hours: 4 },
     expected: 3,
   },
+
+  // —— Aggressive Cows ——
+  {
+    id: 'aggressive-cows-sample',
+    problemSlug: 'aggressive-cows',
+    kind: 'sample',
+    description: 'Lesson stalls [1, 2, 4, 8, 9] with k = 3.',
+    input: { positions: [1, 2, 4, 8, 9], k: 3 },
+    expected: 3,
+    feedback: 'Placement [1, 4, 8] has minimum gap 3. Distance 4 is infeasible.',
+  },
+  {
+    id: 'aggressive-cows-normal-second-example',
+    problemSlug: 'aggressive-cows',
+    kind: 'normal',
+    description: 'Second lesson array [1, 2, 8, 12, 17] with k = 3.',
+    input: { positions: [1, 2, 8, 12, 17], k: 3 },
+    expected: 7,
+  },
+  {
+    id: 'aggressive-cows-normal-duplicates',
+    problemSlug: 'aggressive-cows',
+    kind: 'normal',
+    description: 'Duplicate stall coordinates still allow placement [1, 4, 8].',
+    input: { positions: [1, 1, 4, 8], k: 3 },
+    expected: 3,
+  },
+  {
+    id: 'aggressive-cows-normal-negatives',
+    problemSlug: 'aggressive-cows',
+    kind: 'normal',
+    description: 'Negative coordinates keep the same greedy distance rule.',
+    input: { positions: [-10, -5, 0, 6], k: 3 },
+    expected: 6,
+  },
+  {
+    id: 'aggressive-cows-edge-identical',
+    problemSlug: 'aggressive-cows',
+    kind: 'edge',
+    description: 'Identical coordinates force a minimum distance of 0.',
+    input: { positions: [4, 4, 4], k: 2 },
+    expected: 0,
+  },
+  {
+    id: 'aggressive-cows-edge-k-one',
+    problemSlug: 'aggressive-cows',
+    kind: 'edge',
+    description: 'A single object has no pairwise distance.',
+    input: { positions: [1, 2, 4], k: 1 },
+    expected: 0,
+  },
 ]
 
 const casesBySlug = new Map<string, PracticeTestCase[]>()

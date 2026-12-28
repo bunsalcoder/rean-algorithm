@@ -172,6 +172,16 @@ const SUPPORT_BY_SLUG: Record<string, ProblemValidationSupport> = {
     conceptHint:
       'Binary-search the first speed whose ceiling hours do not exceed the available hours.',
   },
+  'aggressive-cows': {
+    slug: 'aggressive-cows',
+    candidateMode: 'check_example_answer',
+    referenceSupported: true,
+    answerKind: 'number',
+    answerLabel: 'Maximum minimum distance',
+    answerPlaceholder: 'e.g. 3',
+    conceptHint:
+      'Sort the stalls, then binary-search the last distance that still lets a greedy scan place at least k objects.',
+  },
 }
 
 export const VALIDATION_MODE_LABEL =

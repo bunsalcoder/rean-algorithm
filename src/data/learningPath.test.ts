@@ -220,9 +220,10 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('median-of-two-sorted-arrays')?.slug).toBe(
       'binary-search-on-answer',
     )
-    expect(
-      getNextLessonInOrder('binary-search-on-answer'),
-    ).toBeUndefined()
+    expect(getNextLessonInOrder('binary-search-on-answer')?.slug).toBe(
+      'aggressive-cows',
+    )
+    expect(getNextLessonInOrder('aggressive-cows')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -864,20 +865,32 @@ describe('recommendNextLearningAction', () => {
       '/learn/binary-search-on-answer',
     )
 
-    const atEnd = recommendNextLearningAction({
+    const afterBinarySearchOnAnswer = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'binary-search-on-answer',
+    })
+    expect(afterBinarySearchOnAnswer.status).toBe('recommend')
+    if (afterBinarySearchOnAnswer.status !== 'recommend') {
+      return
+    }
+    expect(getNextLessonInOrder('binary-search-on-answer')?.href).toBe(
+      '/learn/aggressive-cows',
+    )
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'aggressive-cows',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Binary Search on Answer lists Binary Search / Median as soft
-    // prerequisites, so the end-of-order action prefers a review tip.
+    // Aggressive Cows lists Binary Search on Answer / Binary Search as
+    // soft prerequisites, so the end-of-order action prefers a review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
     expect([
       '/learn/binary-search',
-      '/learn/median-of-two-sorted-arrays',
+      '/learn/binary-search-on-answer',
     ]).toContain(atEnd.href)
   })
 
