@@ -17,6 +17,7 @@ import { kthSmallestByScheme } from '../../../algorithms/sorting/quickselectDeep
 import { findMedianOfTwoSortedArrays } from '../../../algorithms/searching/medianOfTwoSortedArrays'
 import { minEatingSpeed } from '../../../algorithms/searching/binarySearchOnAnswer'
 import { aggressiveCows } from '../../../algorithms/searching/aggressiveCows'
+import { allocateBooks } from '../../../algorithms/searching/bookAllocation'
 import { binarySearch } from '../../../lib/binarySearch'
 import { linearSearch } from '../../../lib/linearSearch'
 import type { PracticeComparableValue, PracticeTestCaseInput } from './types'
@@ -171,6 +172,12 @@ export function runTrustedReference(
         asNumber(input.k, 'k'),
       )
 
+    case 'book-allocation':
+      return allocateBooks(
+        asNumberArray(input.pages),
+        asNumber(input.k, 'k'),
+      )
+
     default:
       throw new Error(
         `No trusted reference implementation is registered for “${problemSlug}”.`,
@@ -200,6 +207,7 @@ export function hasTrustedReference(problemSlug: string): boolean {
       case 'median-of-two-sorted-arrays':
       case 'minimum-eating-speed':
       case 'aggressive-cows':
+      case 'book-allocation':
         return true
       default:
         return false

@@ -2609,4 +2609,191 @@ function aggressiveCows(positions: readonly number[], k: number): number {
       'maximum-feasible',
     ],
   },
+  {
+    id: 'practice-book-allocation',
+    slug: 'book-allocation',
+    title: 'Book Allocation',
+    difficulty: 'Intermediate',
+    category: 'Searching',
+    description:
+      'Given page counts and k students, allocate every book in original contiguous order so each student receives at least one book. Minimize the maximum pages assigned to any student. Do not mutate the input. Test a candidate limit with greedy packing, then binary-search the first feasible limit.',
+    examples: [
+      {
+        input: 'pages = [12, 34, 67, 90], k = 2',
+        output: '113',
+        explanation:
+          'Allocation [12, 34, 67] and [90] has maximum 113. Limit 112 needs three students.',
+      },
+      {
+        input: 'pages = [10, 20, 30, 40], k = 2',
+        output: '60',
+        explanation:
+          'Allocation [10, 20, 30] and [40] has maximum 60. Other contiguous splits leave a larger maximum.',
+      },
+      {
+        input: 'pages = [12, 34, 67, 90], k = 1',
+        output: '203',
+        explanation:
+          'One student receives every book, so the maximum workload is the total sum.',
+      },
+      {
+        input: 'pages = [12, 34, 67, 90], k = 4',
+        output: '90',
+        explanation:
+          'Each student receives one book, so the answer is the largest single book.',
+      },
+      {
+        input:
+          'Trace greedy allocation on [12, 34, 67, 90] for candidate limit 113 and k = 2.',
+        output: '[12, 34, 67] | [90]',
+        explanation:
+          'Student 1 takes 12, 34, and 67. Book 90 would overflow 113, so it starts student 2.',
+      },
+      {
+        input:
+          'What are the lower and upper bounds for pages [12, 34, 67, 90]?',
+        output: '90 203',
+        explanation: 'The thickest book is 90. The total sum is 203.',
+      },
+      {
+        input: 'Why is at most k groups sufficient in the greedy check?',
+        output:
+          'A feasible packing into fewer than k groups can be split into exactly k non-empty groups without increasing the maximum sum.',
+        explanation:
+          'With k ≤ n and non-negative pages, extra students can take a book from a longer group.',
+      },
+      {
+        input:
+          'What is the first infeasible candidate below 113 for pages [12, 34, 67, 90] and k = 2?',
+        output: '112',
+        explanation:
+          'Limit 112 cannot keep 12, 34, and 67 together, and the remaining books then need a third student.',
+      },
+      {
+        input:
+          'How does Book Allocation compare with Split Array Largest Sum?',
+        output:
+          'Both minimize the largest contiguous group sum after splitting a non-negative array into k parts.',
+        explanation:
+          'The search bounds and greedy feasibility check are the same; only the story changes.',
+      },
+    ],
+    constraints: [
+      '1 ≤ pages.length ≤ 10^5 for the efficient method',
+      '1 ≤ k ≤ pages.length',
+      'pages[i] is a non-negative safe integer',
+      'Books stay in original order',
+      'Do not mutate the pages array',
+      'Return the minimum maximum pages assigned to any student',
+    ],
+    hints: [
+      'The answer is a page limit, not a book index.',
+      'The lower bound is the thickest book. The upper bound is the total sum.',
+      'For a candidate limit, keep giving books to the current student until the next book would overflow.',
+      'Binary-search the first feasible limit with a lower midpoint. Feasibility needs at most k groups.',
+    ],
+    approach: [
+      'Reject an empty array and impossible k values.',
+      'Search page limits from max(pages) to sum(pages).',
+      'If the midpoint is feasible, keep it and search smaller values.',
+      'A candidate is feasible when greedy packing needs at most k students.',
+    ],
+    complexity: {
+      time: 'O(n log S), where S is the sum of pages',
+      space: 'O(1) auxiliary space',
+      notes: [
+        'Each feasibility check scans the books once: O(n).',
+        'Binary search needs O(log S) checks.',
+      ],
+    },
+    solutions: {
+      python: `def can_allocate_books(pages, students, max_pages):
+    used = 1
+    current = 0
+    for pages_in_book in pages:
+        if pages_in_book > max_pages:
+            return False
+        if current + pages_in_book <= max_pages:
+            current += pages_in_book
+        else:
+            used += 1
+            current = pages_in_book
+    return used <= students
+
+def allocate_books(pages, students):
+    low, high = max(pages), sum(pages)
+    while low < high:
+        mid = low + (high - low) // 2
+        if can_allocate_books(pages, students, mid):
+            high = mid
+        else:
+            low = mid + 1
+    return low`,
+      javascript: `function canAllocateBooks(pages, students, maxPages) {
+  let used = 1;
+  let current = 0;
+  for (const pagesInBook of pages) {
+    if (pagesInBook > maxPages) return false;
+    if (current + pagesInBook <= maxPages) current += pagesInBook;
+    else {
+      used += 1;
+      current = pagesInBook;
+    }
+  }
+  return used <= students;
+}
+
+function allocateBooks(pages, students) {
+  let low = Math.max(...pages);
+  let high = pages.reduce((sum, value) => sum + value, 0);
+  while (low < high) {
+    const mid = low + Math.floor((high - low) / 2);
+    if (canAllocateBooks(pages, students, mid)) high = mid;
+    else low = mid + 1;
+  }
+  return low;
+}`,
+      typescript: `function canAllocateBooks(
+  pages: readonly number[],
+  students: number,
+  maxPages: number,
+): boolean {
+  let used = 1
+  let current = 0
+  for (const pagesInBook of pages) {
+    if (pagesInBook > maxPages) return false
+    if (current + pagesInBook <= maxPages) current += pagesInBook
+    else {
+      used += 1
+      current = pagesInBook
+    }
+  }
+  return used <= students
+}
+
+function allocateBooks(pages: readonly number[], students: number): number {
+  let low = pages[0]!
+  let high = 0
+  for (const pagesInBook of pages) {
+    if (pagesInBook > low) low = pagesInBook
+    high += pagesInBook
+  }
+  while (low < high) {
+    const mid = low + Math.floor((high - low) / 2)
+    if (canAllocateBooks(pages, students, mid)) high = mid
+    else low = mid + 1
+  }
+  return low
+}`,
+    },
+    relatedLessonSlug: 'book-allocation',
+    relatedLessonHref: '/learn/book-allocation',
+    tags: [
+      'binary-search',
+      'binary-search-on-answer',
+      'greedy',
+      'book-allocation',
+      'minimum-feasible',
+    ],
+  },
 ]

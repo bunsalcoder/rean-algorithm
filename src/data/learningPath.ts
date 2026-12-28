@@ -102,6 +102,7 @@ export const recommendedLessonOrder: readonly string[] = [
   'median-of-two-sorted-arrays',
   'binary-search-on-answer',
   'aggressive-cows',
+  'book-allocation',
 ] as const
 
 /**
@@ -587,6 +588,18 @@ export const lessonPrerequisites: readonly LessonPrerequisite[] = [
     reason:
       'The distance search reuses the shrinking-interval idea from Binary Search.',
   },
+  {
+    lessonSlug: 'book-allocation',
+    prerequisiteSlug: 'binary-search-on-answer',
+    reason:
+      'Book Allocation uses the minimum-feasible binary-search pattern from Binary Search on Answer.',
+  },
+  {
+    lessonSlug: 'book-allocation',
+    prerequisiteSlug: 'aggressive-cows',
+    reason:
+      'Aggressive Cows already combines a greedy check with binary search on a candidate answer, in the opposite direction.',
+  },
 ] as const
 
 /**
@@ -642,6 +655,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'median-of-two-sorted-arrays',
       'binary-search-on-answer',
       'aggressive-cows',
+      'book-allocation',
     ],
     practiceSlugs: [
       'find-an-element',
@@ -649,6 +663,7 @@ export const stageLearningContent: readonly LearningPathStageContent[] = [
       'median-of-two-sorted-arrays',
       'minimum-eating-speed',
       'aggressive-cows',
+      'book-allocation',
     ],
     hubHref: '/algorithms/searching',
     comparisonHref: '/algorithms/searching/comparison',

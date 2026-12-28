@@ -188,6 +188,24 @@ export const searchingAlgorithms: SearchingAlgorithm[] = [
     useCase: 'Maximum-minimum spacing of k chosen positions',
   },
   {
+    slug: 'book-allocation',
+    name: 'Book Allocation',
+    description:
+      'Allocate books in original order so the busiest student receives as few pages as possible.',
+    difficulty: 'Intermediate',
+    bestTime: 'O(n)',
+    averageTime: 'O(n log S)',
+    worstTime: 'O(n log S)',
+    requiresSortedData: false,
+    href: '/learn/book-allocation',
+    available: true,
+    pathDescription:
+      'Guess a page limit, test greedy packing, and keep the first feasible maximum workload.',
+    pathComplexity: 'O(n log S)',
+    mainIdea: 'Binary-search the minimum feasible maximum pages',
+    useCase: 'Fair contiguous allocation of ordered work',
+  },
+  {
     slug: 'rotated-sorted-array',
     name: 'Search in Rotated Sorted Array',
     description:
@@ -354,6 +372,12 @@ export const searchingLearningOrder: SearchingLearningOrderItem[] = [
     id: 'aggressive-cows',
     title: 'Aggressive Cows',
     href: '/learn/aggressive-cows',
+    available: true,
+  },
+  {
+    id: 'book-allocation',
+    title: 'Book Allocation',
+    href: '/learn/book-allocation',
     available: true,
   },
   {

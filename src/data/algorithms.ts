@@ -301,6 +301,17 @@ export const algorithms: AlgorithmItem[] = [
     status: 'available',
   },
   {
+    id: 'book-allocation',
+    title: 'Book Allocation',
+    description:
+      'Minimize the maximum pages assigned to any student with greedy packing and binary search.',
+    href: '/learn/book-allocation',
+    lessonSlug: 'book-allocation',
+    categoryId: 'searching',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
+  {
     id: 'search-variations',
     title: 'Search Variations',
     description:

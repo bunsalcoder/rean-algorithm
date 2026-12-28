@@ -404,5 +404,10 @@ function aggressiveCows(positions: readonly number[], k: number): number {
     href: '/learn/binary-search-on-answer',
   },
 
+  nextLesson: {
+    title: 'Book Allocation: Minimize the Maximum Pages',
+    href: '/learn/book-allocation',
+  },
+
   categoryHref: '/algorithms/searching',
 }

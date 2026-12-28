@@ -223,7 +223,10 @@ describe('learning path content integrity', () => {
     expect(getNextLessonInOrder('binary-search-on-answer')?.slug).toBe(
       'aggressive-cows',
     )
-    expect(getNextLessonInOrder('aggressive-cows')).toBeUndefined()
+    expect(getNextLessonInOrder('aggressive-cows')?.slug).toBe(
+      'book-allocation',
+    )
+    expect(getNextLessonInOrder('book-allocation')).toBeUndefined()
   })
 
   it('exposes comparison pages only where they exist', () => {
@@ -877,20 +880,32 @@ describe('recommendNextLearningAction', () => {
       '/learn/aggressive-cows',
     )
 
-    const atEnd = recommendNextLearningAction({
+    const afterAggressiveCows = recommendNextLearningAction({
       completedPracticeSlugs: new Set(),
       currentLessonSlug: 'aggressive-cows',
+    })
+    expect(afterAggressiveCows.status).toBe('recommend')
+    if (afterAggressiveCows.status !== 'recommend') {
+      return
+    }
+    expect(getNextLessonInOrder('aggressive-cows')?.href).toBe(
+      '/learn/book-allocation',
+    )
+
+    const atEnd = recommendNextLearningAction({
+      completedPracticeSlugs: new Set(),
+      currentLessonSlug: 'book-allocation',
     })
     expect(atEnd.status).toBe('recommend')
     if (atEnd.status !== 'recommend') {
       return
     }
-    // Aggressive Cows lists Binary Search on Answer / Binary Search as
+    // Book Allocation lists Binary Search on Answer / Aggressive Cows as
     // soft prerequisites, so the end-of-order action prefers a review tip.
     expect(atEnd.kind).toBe('review_prerequisite')
     expect([
-      '/learn/binary-search',
       '/learn/binary-search-on-answer',
+      '/learn/aggressive-cows',
     ]).toContain(atEnd.href)
   })
 

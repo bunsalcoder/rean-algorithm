@@ -69,6 +69,7 @@ export type LessonVisualizationType =
   | 'median-of-two-sorted-arrays'
   | 'binary-search-on-answer'
   | 'aggressive-cows'
+  | 'book-allocation'
 
 export type LessonVisualization = {
   title: string

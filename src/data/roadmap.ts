@@ -109,6 +109,7 @@ export const roadmapStages: RoadmapStage[] = [
       'Median of Two Sorted Arrays',
       'Binary Search on Answer',
       'Aggressive Cows',
+      'Book Allocation',
       'Search Variations',
     ],
     icon: 'searching',
