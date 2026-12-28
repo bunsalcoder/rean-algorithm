@@ -290,6 +290,17 @@ export const algorithms: AlgorithmItem[] = [
     status: 'available',
   },
   {
+    id: 'aggressive-cows',
+    title: 'Aggressive Cows',
+    description:
+      'Maximize the minimum stall distance with greedy placement and binary search.',
+    href: '/learn/aggressive-cows',
+    lessonSlug: 'aggressive-cows',
+    categoryId: 'searching',
+    difficulty: 'Intermediate',
+    status: 'available',
+  },
+  {
     id: 'search-variations',
     title: 'Search Variations',
     description:

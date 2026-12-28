@@ -29,6 +29,7 @@ import { OrderStatisticsVisualization } from '../visualizations/OrderStatisticsV
 import { QuickselectDeepDiveVisualization } from '../visualizations/QuickselectDeepDiveVisualization'
 import { MedianOfTwoSortedArraysVisualization } from '../visualizations/MedianOfTwoSortedArraysVisualization'
 import { BinarySearchOnAnswerVisualization } from '../visualizations/BinarySearchOnAnswerVisualization'
+import { AggressiveCowsVisualization } from '../visualizations/AggressiveCowsVisualization'
 import { InsertionSortVisualization } from '../visualizations/InsertionSortVisualization'
 import { InterpolationSearchVisualization } from '../visualizations/InterpolationSearchVisualization'
 import { JumpSearchVisualization } from '../visualizations/JumpSearchVisualization'
@@ -360,6 +361,10 @@ function VisualizationBody({ visualization }: LessonVisualizationProps) {
     return <BinarySearchOnAnswerVisualization />
   }
 
+  if (visualization.type === 'aggressive-cows') {
+    return <AggressiveCowsVisualization />
+  }
+
   return <PlaceholderVisualization visualization={visualization} />
 }
 
@@ -422,7 +427,8 @@ export function LessonVisualizationPanel({
     visualization.type === 'order-statistics' ||
     visualization.type === 'quickselect-deep-dive' ||
     visualization.type === 'median-of-two-sorted-arrays' ||
-    visualization.type === 'binary-search-on-answer'
+    visualization.type === 'binary-search-on-answer' ||
+    visualization.type === 'aggressive-cows'
 
   return (
     <LessonSection id="visualization">
